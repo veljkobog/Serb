@@ -74,19 +74,19 @@ Alpine shows up under HVAC, Commercial MEP and IT.
 ### Engagement letters — the source of truth
 
 Partner status comes from the **HubSpot Client Pipeline, `Closed (Won)` stage**
-(pipeline `772899739`, stage `1128447549`). As of **9 Oct 2026** that stage holds
-**73 deal records**, which the tool reconciles exactly.
+(pipeline `772899739`, stage `1128447549`). As of **28 Oct 2026** that stage holds
+**74 deal records**, which the tool reconciles exactly.
 
 Every partner carries one of three states, shown as a chip on the card and as the
 first section of the drawer:
 
 | State | Count | Meaning |
 | --- | --- | --- |
-| **EL signed** | 71 | Has a Closed (Won) record. Drawer shows the EL date and links to the deal. |
+| **EL signed** | 72 | Has a Closed (Won) record. Drawer shows the EL date, the owner, and links to the deal. |
 | **Under parent EL** | 3 | Apex and Orion (under `Alpine Investors; Apex & Orion`) and Percheron (under `Alloy Roofing (Percheron Capital)`). In scope through the parent, no standalone EL. |
 | **Approved, not signed** | 1 | Heartland Paving Partners — EL approved 14 Aug 2026, no Closed (Won) record. |
 
-71 signed partners plus 2 duplicate records = the 73 records in the stage.
+72 signed partners plus 2 duplicate records = the 74 records in the stage.
 
 **Why the tool says 71 and the deal board says ~65 partners.** It is a counting
 convention, not missing data. The board groups a sponsor and its platform as one
@@ -102,9 +102,16 @@ other dates in the drawer, each linking to its own deal: **Solidaire** (2 Mar an
 **Retainers** (Atlas Facilities Maintenance, Evergreen, Netstock, SubSplit) are marked
 with a blue chip on the card and noted beside the status in the drawer.
 
-All **73 deal IDs are on file** and every EL row links straight to its HubSpot record.
-Verified against the 8 Oct export: no date mismatches and no orphans in either
+All **74 deal IDs are on file** and every EL row links straight to its HubSpot record.
+Verified against the 28 Oct export: no date mismatches and no orphans in either
 direction.
+
+### Relationship owners
+
+Each signed partner carries the deal owner from HubSpot — **Brennan Liu (38)** and
+**Christian Sampson (34)**. It shows on the card, sits in the drawer's engagement
+section, and has its own filter next to the sponsor dropdown, so anyone can pull up
+just the partners they own.
 
 Sort by **Most recent EL** to see the newest signings first. American Landscaping
 Partners is the most recent (11 Aug 2026). There is no Engagement filter in the rail —
