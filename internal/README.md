@@ -118,11 +118,37 @@ Partners is the most recent (11 Aug 2026). There is no Engagement filter in the 
 with 68 of 72 signed, the distinction did not earn a filter; it lives on the card chip
 and in the drawer instead.
 
-**Heartland Paving Partners** was approved for an EL on 14 Aug 2026 but has no Closed
-(Won) record — either it was never signed or the deal was never moved. The drawer says
-so plainly; its research is retained but must not be presented to a seller as a live
-mandate. Separately, `Heartland Home Services` (Grand Rapids, MI) is a different
-company at a different stage.
+**Heartland Paving Partners** — resolved. Nothing is missing: the relationship is in
+the Client Pipeline under a deal named **Soundcore Capital** (its sponsor), sitting at
+**"Shopping Deals To Before EL"**, two stages short of Closed Won. So deals are being
+shopped to them with no signed engagement. Two fixes in the CRM: move the stage if the
+EL really was signed, and rename the deal, since filing a partner under its sponsor's
+name is why this looked missing. Heartland is in Osseo, MN. Separately,
+`Heartland Home Services` (Grand Rapids, MI) is a different company.
+
+### Client Pipeline stages
+
+For reference when reading a partner's state: Potential Clients → Approaching →
+Connected → Intro Call Scheduled → Intro Call Completed → **Shopping Deals To Before
+EL** → **EL Sent** → **Closed Won** → Closed Lost, plus Retainer Follow Ups.
+
+**Solidaire and Pine Services Group** — both resolved as true duplicates rather than
+separate scopes. Solidaire's two deals point at the *same* company record, which
+reports two associated deals, and neither deal carries an amount, type or description
+to tell them apart. Pine's two deals are a duplicate *and* the older one is an orphan:
+the 4 May 2026 deal carries the company record, the 16 Oct 2025 deal has no company
+attached at all. Both are safe to merge, keeping the earlier Solidaire date and the
+later Pine one.
+
+**High Ground** — resolved, and it corrected an earlier mistake in this file. The EL
+deal is attached to **J&R Restoration of Boca Raton, Florida** (water, fire, mold, leak
+detection across Broward and Palm Beach) — not the Ohio J&R that merged into BluSky in
+2023, which an earlier research pass wrongly pointed at. Separately, **HighGround of
+Irving, TX** is real and is a **Knox Lane** platform: the Knox Lane deal is attached to
+HighGround, Any Hour and Knox Lane itself. Knox Lane therefore now carries Restoration
+as a third vertical. Still open: whether the High Ground EL covers only the Florida
+business or the wider HighGround group — the difference between sourcing two Florida
+counties and sourcing nationally.
 
 **Shore Capital** has no engagement of its own — it appears only as an associated
 company on the Skycrest record, so it is not a partner row. The relationship runs

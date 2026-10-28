@@ -485,8 +485,8 @@ const PARTNERS = [
  footprint:"Nine brands across six Southeastern states", states:["GA", "SC", "FL", "AL", "WV", "TN"], brands:["McGee Heating and Air (GA/SC)", "Castle Air (Englewood, FL)", "Childress Heating & Cooling (Gadsden, AL)", "Childers Air Plumbing & Electric (Beckley, WV)", "Holsenback Heating and Air (Monetta, SC)"], buyBox:"Residential HVAC, plumbing and electrical. Partners keep their own brand and leadership.", sourcingNotes:"Explicitly targets smaller cities and towns in the Southeast, not metros — the natural home for a good operator in a market Apex or Champions would pass on. Nine brands across six states already.",
  deals:[{when:"Recent",what:"Castle Air (FL) and Childress Heating & Cooling (AL)",note:""},{when:"Recent",what:"Childers Air Plumbing & Electric (WV); Holsenback Heating and Air (SC)",note:""},{when:"Launch",what:"McGee Heating and Air",note:"Grove Mountain Partners launches Service Country"}], links:[], confidence:"verified"},
 
-{id:"solidaire", name:"Solidaire", owner:"Brennan Liu", kind:"platform", el:{d:"2026-03-02",deal:57350626602,dup:[{d:"2026-08-18",deal:64133524131}]}, hsId:52360638837, url:"https://solidaire.com", hsVertical:"Capital Partners", hsName:"Solidaire", sponsor:"", verticals:["hvac"], hq:"",
- footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"Two Closed-Won records: the original 2 Mar 2026 and a second dated 18 Aug 2026. Confirm whether the second is a new scope or a duplicate before anyone quotes an engagement date. Nothing else is documented for this partner — no vertical, geography or buy box — so it is not safe to route a deal here yet.",
+{id:"solidaire", name:"Solidaire", owner:"Brennan Liu", kind:"platform", el:{d:"2026-03-02",deal:57350626602,dup:[{d:"2026-08-18",deal:64133524131}]}, hsId:52360638837, url:"https://solidaire.com", hsVertical:"Capital Partners", hsName:"Solidaire", sponsor:"", verticals:["capital"], hq:"",
+ footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"Resolved: the two Closed-Won records are a true duplicate, not a second scope. Both point at the same company record, which itself reports two associated deals, and neither carries an amount, deal type or description to tell them apart. Safe to merge, keeping 2 Mar 2026 as the original. Separately, your CRM classifies Solidaire as a Private Equity Group rather than an operating platform, which is the only vertical evidence on file — it is filed that way here now, but nothing else about them is documented, so confirm the buy box before routing a deal.",
  deals:[], links:[], confidence:"unverified"},
 
 /* ---------- Commercial mechanical / facility ---------- */
@@ -509,7 +509,7 @@ const PARTNERS = [
  states:["NC", "FL", "TX"],
  brands:["The Vested Group (NetSuite)", "Practical Software Solutions (Concord, NC)", "Acumen Information Systems (Clermont, FL)", "Alliance Solutions Group", "Eureka Solutions (Scotland)"],
  buyBox:"ERP consultancies and software partners — NetSuite, Sage and similar practices. Original brand and founder legacy preserved.",
- sourcingNotes:"Reclassified: this is Evergreen's ERP and software arm, not a field-services holdco as previously recorded here. Route NetSuite, Sage and ERP implementation practices here, not trades businesses. Permanent-hold ownership with no fund life is still the pitch.",
+ sourcingNotes:"Resolved: the two Closed-Won records are a duplicate, and the older one is also an orphan — the 4 May 2026 deal carries the Pine Services Group company record, while the 16 Oct 2025 deal has no company attached at all. Delete or merge the October record. On the business itself: this is Evergreen's ERP and software arm, not a field-services holdco. Route NetSuite, Sage and ERP implementation practices here, not trades businesses. Permanent-hold ownership with no fund life is the pitch.",
  deals:[],
  links:[{label:"pineservicesgroup.com",url:"https://pineservicesgroup.com/"}],
  confidence:"verified"},
@@ -721,18 +721,18 @@ const PARTNERS = [
  confidence:"verified"},
 
 /* ---------- Paving ---------- */
-{id:"heartland", name:"Heartland Paving Partners", el:{approved:"2026-08-14"}, kind:"platform", sponsor:"Soundcore Capital Partners",
- verticals:["asphalt"], hq:"",
+{id:"heartland", name:"Heartland Paving Partners", hsId:58294954574, el:{approved:"2026-08-14",stage:"Shopping Deals To Before EL",deal:58369018629,dealname:"Soundcore Capital"}, kind:"platform", sponsor:"Soundcore Capital Partners",
+ verticals:["asphalt"], hq:"Osseo, MN",
  footprint:"Eight-plus acquisitions across the Midwest, Northeast and Mid-Atlantic",
  states:["IL","WI","OH","IN","MI","NJ","NY","PA","MD","VA","MO","KY"],
  brands:["ACI Asphalt & Concrete","S&K Asphalt and Concrete","Klekamp & Company","Asphalt Solutions","ProCru","Professional Paving and Concrete","Garden State Pavement Solutions","Poblocki Paving","Macadam Company"],
  buyBox:"Commercial paving — pavement maintenance, rehabilitation, repair, milling, resurfacing and new construction. Acquired companies keep their own brand and leadership.",
- sourcingNotes:"Approved for an EL on 14 Aug 2026 but there is no Closed-Won record in the Client Pipeline — either it was never signed or the deal was never moved. Worth chasing, because until it is resolved this is research rather than a live mandate and should not be presented to a seller as one of our partners. Paving is under-covered by most intermediaries, so the relationship is worth having: Heartland has closed nine deals in about two years from Chicago to the Mid-Atlantic.",
+ sourcingNotes:"Resolved: there is no missing EL. The relationship is filed in the Client Pipeline under a deal named after the sponsor, Soundcore Capital, and it sits at “Shopping Deals To Before EL” — two stages short of Closed Won. So we are actively sending them deals without a signed engagement. The 8/14 approval never moved the deal forward. Two things to fix: move the stage if the EL was in fact signed, and consider renaming the deal, since filing a partner under its sponsor's name is why this looked missing. Paving stays under-covered by intermediaries, so the relationship is worth having — Heartland has closed nine deals in about two years from Chicago to the Mid-Atlantic, out of Osseo, Minnesota.",
  deals:[{when:"2025",what:"Macadam Company",note:"Mid-Atlantic, ~40 years in business"},
         {when:"May 2025",what:"Poblocki Paving",note:"Wisconsin / Midwest"},
         {when:"Jan 2025",what:"Garden State Pavement Solutions",note:"New Jersey"},
         {when:"Jul 2024",what:"Professional Paving and Concrete",note:"Entry into Chicagoland"}],
- links:[{label:"heartlandpavingpartners.com",url:"https://heartlandpavingpartners.com/"}],
+ links:[{label:"heartlandpavingpartners.com",url:"https://heartlandpavingpartners.com"}],
  confidence:"verified"},
 
 /* ---------- Fire / life safety ---------- */
@@ -874,12 +874,12 @@ const PARTNERS = [
  confidence:"verified"},
 
 {id:"knoxlane", name:"Knox Lane", owner:"Brennan Liu", kind:"sponsor", el:{d:"2025-12-18",deal:52083793249}, hsId:47439262128, url:"https://knoxlane.com", hsVertical:"HVAC", hsName:"Knox Lane", hsLoc:"San Francisco, California", sponsor:"",
- verticals:["capital","hvac","landscaping"], hq:"San Francisco, CA",
+ verticals:["capital", "hvac", "landscaping", "restoration"], hq:"San Francisco, CA",
  footprint:"Consumer and services investing; backs Any Hour Group and Ruppert Landscape",
  states:[],
- brands:["Any Hour Group","Ruppert Landscape"],
+ brands:["Any Hour Group", "Ruppert Landscape", "HighGround (Irving, TX — fire and water restoration)"],
  buyBox:"Growth-oriented investments in consumer and services businesses.",
- sourcingNotes:"Two platforms in two verticals — Any Hour Group in the trades and Ruppert Landscape in commercial grounds — so one relationship can carry more than one deal. Your roster also ties High Ground to Knox Lane; worth confirming how that entity relates before routing through it.",
+ sourcingNotes:"Three platforms in three verticals, so one relationship can carry several deals: Any Hour Group in the trades, Ruppert Landscape in commercial grounds, and HighGround of Irving, Texas in fire and water restoration. The HighGround link is confirmed — the Knox Lane deal is attached to all three companies. Note the separate High Ground engagement on this roster points at J&R Restoration in Florida, not at HighGround; worth untangling which entity we actually represent.",
  deals:[{when:"Jul 2021",what:"Any Hour Services investment forms Any Hour Group",note:""},
         {when:"Recent",what:"Acquired Ruppert Landscape",note:""}],
  links:[{label:"knoxlane.com",url:"https://www.knoxlane.com/"}],
@@ -1004,8 +1004,8 @@ const PARTNERS = [
 {id:"isla", name:"ISLA Partners", owner:"Christian Sampson", kind:"sponsor", el:{d:"2025-11-11",deal:45417116499}, hsId:41047414964, url:"https://islapartners.com", hsVertical:"Capital Partners", hsName:"ISLA Partners", hsLoc:"Austin, Texas", sponsor:"", verticals:["capital"], hq:"",
  footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"", deals:[], links:[], confidence:"unverified"},
 
-{id:"highground", name:"High Ground — HighGround Restoration Group", owner:"Brennan Liu", url:"https://highgroundrestoration.com", deals:[{when:"Mar 2025",what:"Knox Lane acquires HighGround Restoration from Trivest",note:"First exit from that Trivest fund"},{when:"2023",what:"Rocky Mountain Restoration (AZ), ALLPHASE (OH), Superior Restoration (CA), Serclean (GA), AllKlean (WA)",note:""},{when:"Feb 2020",what:"Platform formed with Dry Force",note:"Texas water restoration and reconstruction"}], sourcingNotes:"Was a blank record until the Oct roster arrived. Identified as HighGround Restoration Group of Dallas: a 13-state restoration platform built up from Dry Force since 2020, which Knox Lane bought from Trivest in March 2025 — and that Knox Lane link is exactly what your roster shows. Treat the identification as strong but unconfirmed. One thing does not fit: the CSV names J&R Restoration, and the J&R Restoration of Waterville, Ohio merged into BluSky Restoration in Aug 2023, so it is not part of HighGround. Worth checking what that associated record actually is. Either way, restoration leads now have a second home alongside Timoneer.", confidence:"partial", kind:"platform", el:{d:"2025-10-08",deal:45429641519}, sponsor:"Knox Lane (acquired from Trivest, March 2025)", verticals:["restoration"], hq:"Dallas, TX",
- footprint:"13 states, roughly 700 employees", states:["TX", "AZ", "CA", "WA", "ID", "MO", "KS", "OH", "NJ", "FL", "GA"], brands:["Dry Force (TX)", "Rocky Mountain Restoration (AZ)", "Superior Restoration (CA)", "PureDry Restoration (WA)", "AllKlean (WA)", "Cleanup & Total Restoration (ID)", "Power Dry (MO)", "More Floods (KS)", "ALLPHASE Roofing and Restoration (OH)", "Northeast PowerDry (NJ)", "DRIRITE (FL)", "Expert Water Removal (FL)", "Serclean (GA)"], buyBox:"Water, fire and storm restoration and reconstruction businesses.", sourcingNotes:"Your roster lists this alongside Knox Lane and Any Hour, which suggests a connection, but nothing is documented — no vertical, geography or buy box. One call to Knox Lane would likely settle what this entity is and how deals should reach it.", deals:[], links:[], confidence:"unverified"}
+{id:"highground", name:"High Ground — J&R Restoration", hsLoc:"Boca Raton, Florida", hsVertical:"Restoration Services", hsId:34077472025, owner:"Brennan Liu", url:"https://jnrrestoration.com", deals:[], sourcingNotes:"Resolved, and it overturns what this record said last week. The EL deal is attached to one company: J&R Restoration of Boca Raton, Florida — water, fire, mold and leak detection across Broward and Palm Beach. Note this is a different J&R from the Ohio company that merged into BluSky in 2023, which is what an earlier research pass here wrongly pointed at. Separately, HighGround of Irving, Texas (highgroundnow.com, 24/7 fire and water restoration) is a real company in your CRM, but it is attached to the Knox Lane deal alongside Any Hour — so it is a Knox Lane platform, not this engagement. The open question is whether this EL covers only the Florida business or the wider HighGround group, because that is the difference between sourcing Broward and Palm Beach and sourcing nationally.", confidence:"verified", kind:"platform", el:{d:"2025-10-08",deal:45429641519}, sponsor:"", verticals:["restoration"], hq:"Boca Raton, FL",
+ footprint:"Broward and Palm Beach counties, Florida", states:["FL"], brands:[], buyBox:"Water damage restoration, black mold testing, fire restoration and leak detection, residential and commercial.", sourcingNotes:"Your roster lists this alongside Knox Lane and Any Hour, which suggests a connection, but nothing is documented — no vertical, geography or buy box. One call to Knox Lane would likely settle what this entity is and how deals should reach it.", deals:[], links:[], confidence:"unverified"}
 ];
 
 /* ---------- US tile-grid layout (col,row) ---------- */
@@ -1042,6 +1042,7 @@ const dealUrl = p => "https://app.hubspot.com/contacts/3983452/record/0-3/" + p.
 const elSigned = p => !!(p.el && p.el.d);
 const elCovered = p => !!(p.el && p.el.via);
 const elApproved = p => !!(p.el && p.el.approved && !p.el.d);
+// Heartland has no owner row in the export (no Closed-Won record), so it keeps none.
 const fmtDate = d => { const [y,m,dd]=d.split("-");
   return dd.replace(/^0/,"")+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]+" "+y; };
 const hsUrl = p => "https://app.hubspot.com/contacts/3983452/record/0-2/" + p.hsId;
@@ -1253,9 +1254,16 @@ function openDrawer(id){
           (p.el.deal? '<div class="linkrow" style="margin-top:10px"><a class="linkbtn" target="_blank" rel="noopener" href="'+dealUrl(p)+'">Open the deal in HubSpot</a></div>'
                     : '<p style="font-size:12px;color:var(--text-soft);margin:10px 0 0">No deal ID on file for this record yet.</p>')
       : elApproved(p)
-        ? '<p style="margin:0;font-size:14.5px;color:var(--hi-vis)"><b>Approved, not signed.</b> An EL was approved on '+
-          fmtDate(p.el.approved)+' but no Closed&nbsp;(Won) record exists in the Client Pipeline &mdash; either it was never '+
-          'signed or the deal was never moved. Until that is resolved, treat everything below as research, not a live mandate.</p>'
+        ? '<dl class="kv"><dt>Status</dt><dd><b style="color:var(--hi-vis)">Approved, not signed</b></dd>'+
+          '<dt>EL approved</dt><dd>'+fmtDate(p.el.approved)+'</dd>'+
+          (p.el.stage? '<dt>Pipeline stage</dt><dd>'+esc(p.el.stage)+'</dd>':'')+
+          (p.el.dealname? '<dt>Filed under</dt><dd>'+esc(p.el.dealname)+' <span style="font-size:12.5px;color:var(--text-soft)">'+
+             '(the deal is named after the sponsor, not the partner)</span></dd>':'')+
+          (p.owner? '<dt>Owner</dt><dd>'+esc(p.owner)+'</dd>':'')+'</dl>'+
+          '<p style="margin:10px 0 0;font-size:13.5px;color:var(--hi-vis)">No Closed&nbsp;(Won) record, so this is not a live '+
+          'mandate &mdash; do not present them to a seller as one of our partners until the stage moves.</p>'+
+          (p.el.deal? '<div class="linkrow" style="margin-top:10px"><a class="linkbtn" target="_blank" rel="noopener" href="'+
+             dealUrl(p)+'">Open the deal in HubSpot</a></div>':'')
       : elCovered(p)
         ? '<p style="margin:0;font-size:14.5px">No standalone EL. This platform sits under the <b>'+esc(p.el.via)+
           '</b> engagement, so it is in scope through the parent relationship &mdash; route deals via that sponsor.</p>'
