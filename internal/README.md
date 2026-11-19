@@ -106,6 +106,35 @@ All **74 deal IDs are on file** and every EL row links straight to its HubSpot r
 Verified against the 28 Oct export: no date mismatches and no orphans in either
 direction.
 
+### Executed engagement letters
+
+A pack of 72 signed documents (19 Nov 2026) is the authoritative record of what was
+actually signed, and it does not always agree with the deal board. Where a partner's
+executed letter is on file, the drawer shows three things: the **CRM close date**, the
+**signed date** from the document, and the **legal entity** that signed — which is
+often not the trading name (Solidaire signed as *PC CHVAC Holdings LLC*, Southern Home
+Services as *Southern HVAC Corporation*, Leap as *Leap Service Partners*).
+
+**The two dates differ for 27 of 40 partners**, median 4 days — but four are large
+enough to matter: Worklyn **426 days**, Leap **357**, Seaside **238**, Osceola **169**.
+The CRM close date is when someone moved the card; the document date is when the
+client signed. Quote the signed date.
+
+**EL signed, CRM behind** is a state of its own, the mirror of Heartland: an executed
+letter exists but the deal never reached Closed Won, so the partner is missing from
+every Closed-Won roster. Currently **Kelvin Group** (signed 30 Jul), **RAF Equity**
+(27 Aug, as *RAF 2.0 LLC*), **Green Summit** (5 Oct, via *CPC Equity Advisors*) and
+**Flow Service Partners** (26 Oct, via *Quad-C Management*).
+
+Some letters are **target-specific** rather than partner-level — Koa for Hawaii HVAC,
+CenterOak for Deep South Construction, RAF for ASD, Zone Climate for A&S Cooling.
+Those are engagements for a named deal, not an open mandate.
+
+The pack also holds 13 NDA-only counterparties (not partners) and nine pre-2025
+agreements — Trintech, LLR Walnut, PeakEquity, Norland, The Purple Guys, Tenet
+Partners, Stableside, EAB Global — which predate this roster and are not treated as
+live partners.
+
 ### Relationship owners
 
 Each signed partner carries the deal owner from HubSpot — **Brennan Liu (38)** and

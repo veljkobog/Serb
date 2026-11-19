@@ -386,7 +386,7 @@ const PARTNERS = [
  links:[{label:"Alpine Investors",url:"https://alpineinvestors.com/"}],
  confidence:"verified"},
 
-{id:"champions", name:"Champions Group", owner:"Christian Sampson", kind:"platform", el:{d:"2026-02-11",deal:44074283317}, hsId:40173694544, url:"https://championsgroupholdings.com", hsVertical:"Capital Partners", hsName:"Champions Group", hsLoc:"Irvine, California", sponsor:"Blackstone (agreed Feb 2026, from Odyssey Investment Partners)",
+{id:"champions", name:"Champions Group", elDoc:{d:"2026-02-09",entity:"Champions Group Holdings"}, owner:"Christian Sampson", kind:"platform", el:{d:"2026-02-11",deal:44074283317}, hsId:40173694544, url:"https://championsgroupholdings.com", hsVertical:"Capital Partners", hsName:"Champions Group", hsLoc:"Irvine, California", sponsor:"Blackstone (agreed Feb 2026, from Odyssey Investment Partners)",
  verticals:["hvac","plumbing","electrical"], hq:"Brea, CA",
  footprint:"Multi-metro — 1,800+ field technicians, ~150,000 active membership customers",
  states:["CA","TX","AZ","NV","GA","FL","CO"],
@@ -433,7 +433,7 @@ const PARTNERS = [
  links:[{label:"goettl.com",url:"https://www.goettl.com/locations/"}],
  confidence:"verified"},
 
-{id:"southern", name:"Southern Home Services", owner:"Christian Sampson", kind:"platform", el:{d:"2026-06-09",deal:43635618173}, hsId:39314338156, url:"https://southernhomeservices.com", hsLinkedin:"https://linkedin.com/company/22293481", hsVertical:"Capital Partners", hsName:"Southern Home Services", hsLoc:"Maitland, Florida", sponsor:"",
+{id:"southern", name:"Southern Home Services", elDoc:{d:"2026-06-09",entity:"Southern HVAC Corporation"}, owner:"Christian Sampson", kind:"platform", el:{d:"2026-06-09",deal:43635618173}, hsId:39314338156, url:"https://southernhomeservices.com", hsLinkedin:"https://linkedin.com/company/22293481", hsVertical:"Capital Partners", hsName:"Southern Home Services", hsLoc:"Maitland, Florida", sponsor:"",
  verticals:["hvac","plumbing","electrical"], hq:"", founded:2022,
  footprint:"Southern U.S. tri-trade platform",
  states:["TX","GA","FL","TN","NC","SC","AL"],
@@ -444,7 +444,7 @@ const PARTNERS = [
  links:[],
  confidence:"partial"},
 
-{id:"redwood", name:"Redwood Services", owner:"Christian Sampson", kind:"platform", el:{d:"2025-09-30",deal:41078958672}, hsId:37002286367, url:"https://redwoodservices.com", hsName:"Redwood Services", hsLoc:"Memphis, Tennessee", sponsor:"",
+{id:"redwood", name:"Redwood Services", elDoc:{d:"2025-09-15",entity:"Redwood Services, LP"}, owner:"Christian Sampson", kind:"platform", el:{d:"2025-09-30",deal:41078958672}, hsId:37002286367, url:"https://redwoodservices.com", hsName:"Redwood Services", hsLoc:"Memphis, Tennessee", sponsor:"",
  verticals:["hvac","plumbing","electrical"], hq:"Memphis, TN",
  footprint:"Multi-state residential services platform",
  states:["TN","MS","AR","AL","MO","TX"],
@@ -481,13 +481,13 @@ const PARTNERS = [
  footprint:"Markham, Ontario — territories not disclosed", states:[], brands:["Premier Program®", "TEC (Temperature Equipment Corp) — strategic partner"], buyBox:"Not an acquirer of trades businesses. Comfort Connect finances and leases HVAC, plumbing and back-up power systems to homeowners through contractor partners.", sourcingNotes:"Two things to pin down before routing anything here. First, your CRM has them in Markham, Ontario, which would make this a third Canadian partner alongside Ironclad and Alphi. Second, comfortconnect.com presents a financing and leasing business \u2014 the Premier Program is structured as a lease for homeowners through contractor partners \u2014 not a trades roll-up. Confirm which entity the EL covers and what they actually want to buy; there is no service-area data here because they do not publish one.",
  deals:[], links:[], confidence:"partial"},
 
-{id:"servicecountry", name:"Service Country", owner:"Christian Sampson", kind:"platform", el:{d:"2025-10-08",deal:44587525672}, sponsor:"Grove Mountain Partners", verticals:["hvac"], hq:"Southeast U.S.",
+{id:"servicecountry", name:"Service Country", elDoc:{d:"2025-10-07",entity:"Service Country LLC"}, owner:"Christian Sampson", kind:"platform", el:{d:"2025-10-08",deal:44587525672}, sponsor:"Grove Mountain Partners", verticals:["hvac"], hq:"Southeast U.S.",
  footprint:"Nine brands across six Southeastern states", states:["GA", "SC", "FL", "AL", "WV", "TN"], brands:["McGee Heating and Air (GA/SC)", "Castle Air (Englewood, FL)", "Childress Heating & Cooling (Gadsden, AL)", "Childers Air Plumbing & Electric (Beckley, WV)", "Holsenback Heating and Air (Monetta, SC)"], buyBox:"Residential HVAC, plumbing and electrical. Partners keep their own brand and leadership.", sourcingNotes:"Explicitly targets smaller cities and towns in the Southeast, not metros — the natural home for a good operator in a market Apex or Champions would pass on. Nine brands across six states already.",
  deals:[{when:"Recent",what:"Castle Air (FL) and Childress Heating & Cooling (AL)",note:""},{when:"Recent",what:"Childers Air Plumbing & Electric (WV); Holsenback Heating and Air (SC)",note:""},{when:"Launch",what:"McGee Heating and Air",note:"Grove Mountain Partners launches Service Country"}], links:[], confidence:"verified"},
 
-{id:"solidaire", name:"Solidaire", owner:"Brennan Liu", kind:"platform", el:{d:"2026-03-02",deal:57350626602,dup:[{d:"2026-08-18",deal:64133524131}]}, hsId:52360638837, url:"https://solidaire.com", hsVertical:"Capital Partners", hsName:"Solidaire", sponsor:"", verticals:["capital"], hq:"",
- footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"Resolved: the two Closed-Won records are a true duplicate, not a second scope. Both point at the same company record, which itself reports two associated deals, and neither carries an amount, deal type or description to tell them apart. Safe to merge, keeping 2 Mar 2026 as the original. Separately, your CRM classifies Solidaire as a Private Equity Group rather than an operating platform, which is the only vertical evidence on file — it is filed that way here now, but nothing else about them is documented, so confirm the buy box before routing a deal.",
- deals:[], links:[], confidence:"unverified"},
+{id:"solidaire", name:"Solidaire", elDoc:{d:"2026-02-27",entity:"PC CHVAC Holdings LLC"}, owner:"Brennan Liu", kind:"platform", el:{d:"2026-03-02",deal:57350626602,dup:[{d:"2026-08-18",deal:64133524131}]}, hsId:52360638837, url:"https://solidaire.com", hsVertical:"Capital Partners", hsName:"Solidaire", sponsor:"", verticals:["hvac", "mep"], hq:"",
+ footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"The signed EL names the counterparty as PC CHVAC Holdings LLC — “CHVAC” reads as commercial HVAC, which is the first real signal of what Solidaire buys, so it is filed under HVAC and Commercial MEP rather than left unclassified. Confirm before routing. The two Closed-Won records remain a true duplicate: both point at one company record that itself reports two associated deals, and neither carries an amount, type or description to tell them apart. The executed EL is dated 27 Feb 2026, four days before the earlier CRM close date.",
+ deals:[], links:[], confidence:"partial"},
 
 /* ---------- Commercial mechanical / facility ---------- */
 {id:"orion", name:"Orion Services Group", kind:"platform", el:{via:"Alpine Investors; Apex & Orion"}, sponsor:"Alpine Investors",
@@ -536,7 +536,7 @@ const PARTNERS = [
  links:[],
  confidence:"verified"},
 
-{id:"centerpoint", name:"CenterPoint Companies", owner:"Brennan Liu", kind:"platform", el:{d:"2026-02-04",deal:55307883107}, hsId:50330423625, url:"https://centerpointcompanies.co", hsVertical:"Capital Partners", hsName:"CenterPoint Companies", sponsor:"", verticals:["mep"], hq:"",
+{id:"centerpoint", name:"CenterPoint Companies", elDoc:{d:"2026-02-04",entity:"CenterPoint Companies"}, owner:"Brennan Liu", kind:"platform", el:{d:"2026-02-04",deal:55307883107}, hsId:50330423625, url:"https://centerpointcompanies.co", hsVertical:"Capital Partners", hsName:"CenterPoint Companies", sponsor:"", verticals:["mep"], hq:"",
  footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"", deals:[], links:[], confidence:"unverified"},
 
 /* ---------- Roofing & exteriors ---------- */
@@ -553,7 +553,7 @@ const PARTNERS = [
  links:[{label:"raftrxroofing.com",url:"https://raftrxroofing.com/acquisition/"}],
  confidence:"verified"},
 
-{id:"stonegrove", name:"Stonegrove Roofing Partners", owner:"Brennan Liu", kind:"platform", el:{d:"2026-07-22",deal:61133419873}, hsId:55606339081, url:"https://stonegroveroofing.com", hsLinkedin:"https://linkedin.com/company/stonegrove-roofing", hsVertical:"Capital Partners", hsName:"Stonegrove Roofing Partners", sponsor:"Strand Equity (minority disclosed May 2025)",
+{id:"stonegrove", name:"Stonegrove Roofing Partners", elDoc:{d:"2026-07-13",entity:"Stonegrove Holdings, LLC"}, owner:"Brennan Liu", kind:"platform", el:{d:"2026-07-22",deal:61133419873}, hsId:55606339081, url:"https://stonegroveroofing.com", hsLinkedin:"https://linkedin.com/company/stonegrove-roofing", hsVertical:"Capital Partners", hsName:"Stonegrove Roofing Partners", sponsor:"Strand Equity (minority disclosed May 2025)",
  verticals:["roofing"], hq:"", founded:2024,
  footprint:"14 partner locations across 9 states, 7 distinct roofing brands",
  states:["KS","IN","MO","OH","TX","IL","KY","TN","MI"],
@@ -566,7 +566,7 @@ const PARTNERS = [
  links:[{label:"stonegroveroofing.com",url:"https://stonegroveroofing.com/our-process/"}],
  confidence:"verified"},
 
-{id:"alloy", name:"Alloy Roofing", owner:"Christian Sampson", kind:"platform", el:{d:"2026-07-20",deal:55113397519}, hsId:50239273877, url:"https://alloyroofing.com", hsVertical:"Portfolio Company", hsName:"Alloy Roofing", hsLoc:"Chamblee, Georgia", sponsor:"Percheron Capital",
+{id:"alloy", name:"Alloy Roofing", elDoc:{d:"2026-07-16",entity:"Alloy Roofing"}, owner:"Christian Sampson", kind:"platform", el:{d:"2026-07-20",deal:55113397519}, hsId:50239273877, url:"https://alloyroofing.com", hsVertical:"Portfolio Company", hsName:"Alloy Roofing", hsLoc:"Chamblee, Georgia", sponsor:"Percheron Capital",
  verticals:["roofing"], hq:"Atlanta, GA", founded:2024,
  footprint:"National ambition, launched from a Houston base",
  states:["GA","TX"],
@@ -577,7 +577,7 @@ const PARTNERS = [
  links:[{label:"percheron.com",url:"https://percheron.com/media/percheron-capital-launches-alloy-roofing/"}],
  confidence:"verified"},
 
-{id:"infinity", name:"Infinity Home Services", owner:"Brennan Liu", kind:"platform", el:{d:"2026-06-11",deal:48473831449}, hsId:54041802914, url:"https://infinityhomeservices.com", hsVertical:"Roofing", hsName:"Infinity Home Services", sponsor:"LightBay Capital & Freeman Spogli (Dec 2022)",
+{id:"infinity", name:"Infinity Home Services", elDoc:{d:"2026-06-09",entity:"Infinity Home Services LLC"}, owner:"Brennan Liu", kind:"platform", el:{d:"2026-06-11",deal:48473831449}, hsId:54041802914, url:"https://infinityhomeservices.com", hsVertical:"Roofing", hsName:"Infinity Home Services", sponsor:"LightBay Capital & Freeman Spogli (Dec 2022)",
  verticals:["roofing","exterior"], hq:"New Berlin, WI", founded:1997,
  footprint:"14+ partner brands across new and existing markets",
  states:["WI","MN","IL","MI","IN","OH","IA","MO","CO","TX"],
@@ -589,7 +589,7 @@ const PARTNERS = [
  links:[{label:"infinityhomeservices.com",url:"https://www.infinityhomeservices.com/why-ihs"}],
  confidence:"verified"},
 
-{id:"stronghouse", name:"Stronghouse Brands / Stronghouse Solutions", owner:"Christian Sampson", kind:"platform", el:{d:"2025-09-15",deal:43660828446}, hsId:39418015378, url:"https://stronghousebrands.com", hsVertical:"Capital Partners", hsName:"Stronghouse Brands", hsLoc:"Addison, Texas", sponsor:"O2 Investment Partners (2021)",
+{id:"stronghouse", name:"Stronghouse Brands / Stronghouse Solutions", elDoc:{d:"2025-07-16",entity:"Stronghouse Solutions, LLC"}, owner:"Christian Sampson", kind:"platform", el:{d:"2025-09-15",deal:43660828446}, hsId:39418015378, url:"https://stronghousebrands.com", hsVertical:"Capital Partners", hsName:"Stronghouse Brands", hsLoc:"Addison, Texas", sponsor:"O2 Investment Partners (2021)",
  verticals:["roofing","exterior","windows"], hq:"Addison, TX",
  footprint:"59 locations across 30 states",
  states:["TX","OK","KS","MO","AR","LA","CO","NM","AZ","NV","UT","NE","IA","MN","WI","IL","IN","OH","MI","KY","TN","GA","FL","AL","NC","SC","VA","PA","NY","NJ"],
@@ -646,7 +646,7 @@ const PARTNERS = [
  links:[],
  confidence:"verified"},
 
-{id:"avi", name:"AVI Roofing", owner:"Christian Sampson", founded:1998, kind:"platform", el:{d:"2025-10-22",deal:45719563693}, hsId:30750543750, url:"https://www.aviroofing.com", hsLinkedin:"https://linkedin.com/company/avi-roofing-inc", hsVertical:"Portfolio Company", hsName:"Aviroofing", hsLoc:"Denver, Colorado", sponsor:"", verticals:["roofing"], hq:"Denver, CO",
+{id:"avi", name:"AVI Roofing", elDoc:{d:"2025-10-17",entity:"AVI Roofing"}, owner:"Christian Sampson", founded:1998, kind:"platform", el:{d:"2025-10-22",deal:45719563693}, hsId:30750543750, url:"https://www.aviroofing.com", hsLinkedin:"https://linkedin.com/company/avi-roofing-inc", hsVertical:"Portfolio Company", hsName:"Aviroofing", hsLoc:"Denver, Colorado", sponsor:"", verticals:["roofing"], hq:"Denver, CO",
  footprint:"Colorado Front Range, I-70 corridor and Wyoming", states:["CO", "WY"], brands:[], buyBox:"Residential and commercial roofing — flat roof systems (TPO, EPDM, PVC), replacement, repair and storm response.", sourcingNotes:"A single-region operator rather than a national roll-up: Denver metro, Colorado Springs, Fort Collins, Grand Junction and the Front Range. Best used as a strategic buyer for Colorado and Wyoming roofers, not for out-of-state deals.", deals:[], links:[], confidence:"verified"},
 
 /* ---------- Landscaping / grounds / tree ---------- */
@@ -661,7 +661,7 @@ const PARTNERS = [
  links:[{label:"Shoreline Equity",url:"https://shorelineequitypartners.com/"}],
  confidence:"verified"},
 
-{id:"riverview", name:"Riverview Landscapes", owner:"Brennan Liu", kind:"platform", el:{d:"2026-04-01",deal:58474786699}, hsId:53392301410, url:"https://riverviewco.com", hsVertical:"Capital Partners", hsName:"Riverview Landscapes", hsLoc:"Selkirk, New York", sponsor:"",
+{id:"riverview", name:"Riverview Landscapes", elDoc:{d:"2026-04-01",entity:"Riverview Companies Northeast LLC"}, owner:"Brennan Liu", kind:"platform", el:{d:"2026-04-01",deal:58474786699}, hsId:53392301410, url:"https://riverviewco.com", hsVertical:"Capital Partners", hsName:"Riverview Landscapes", hsLoc:"Selkirk, New York", sponsor:"",
  verticals:["landscaping"], hq:"",
  footprint:"21 acquisitions since 2022; Northeast weighted",
  states:["NY","NJ","CT","PA","MA","VT","NH"],
@@ -753,7 +753,7 @@ const PARTNERS = [
  deals:[], links:[], confidence:"verified"},
 
 /* ---------- IT / MSP / cyber ---------- */
-{id:"evergreen", name:"Evergreen Services Group", owner:"Christian Sampson", kind:"platform", el:{retainer:true,d:"2025-08-01",deal:41183912011}, hsId:37088747447, url:"https://evergreensg.com", hsLinkedin:"https://linkedin.com/company/evergreen-services-group", hsVertical:"Portfolio Company", hsName:"Evergreen Services Group", hsLoc:"San Francisco, California", sponsor:"Alpine Investors",
+{id:"evergreen", name:"Evergreen Services Group", elDoc:{d:"2025-07-01",entity:"Evergreen Services Group"}, owner:"Christian Sampson", kind:"platform", el:{retainer:true,d:"2025-08-01",deal:41183912011}, hsId:37088747447, url:"https://evergreensg.com", hsLinkedin:"https://linkedin.com/company/evergreen-services-group", hsVertical:"Portfolio Company", hsName:"Evergreen Services Group", hsLoc:"San Francisco, California", sponsor:"Alpine Investors",
  verticals:["it"], hq:"San Francisco, CA",
  footprint:"160+ businesses globally across 10+ separately-branded regional platforms",
  states:["CA","WA","OR","TX","IL","NY","MA","GA","FL","CO","MN","PA","NC","AZ","MI"],
@@ -764,7 +764,7 @@ const PARTNERS = [
  links:[{label:"Recent deals",url:"https://www.evergreensg.com/recent-deals/"}],
  confidence:"verified"},
 
-{id:"worklyn", name:"Worklyn Partners", owner:"Christian Sampson", kind:"platform+sponsor", el:{d:"2025-10-30",deal:47831608580}, hsId:18095323415, url:"https://worklynpartners.com", hsName:"Worklyn Partners", hsLoc:"New York, New York", sponsor:"Independent — ~$50M capital base",
+{id:"worklyn", name:"Worklyn Partners", elDoc:{d:"2024-08-30",entity:"Worklyn Partners"}, owner:"Christian Sampson", kind:"platform+sponsor", el:{d:"2025-10-30",deal:47831608580}, hsId:18095323415, url:"https://worklynpartners.com", hsName:"Worklyn Partners", hsLoc:"New York, New York", sponsor:"Independent — ~$50M capital base",
  verticals:["it","cyber"], hq:"New York, NY",
  footprint:"Seven acquisitions; New England and Mountain West presence",
  states:["NY","MA","CT","RI","NH","CO"],
@@ -799,7 +799,7 @@ const PARTNERS = [
  links:[{label:"procern.com",url:"https://procern.com/"}],
  confidence:"partial"},
 
-{id:"netstock", name:"Netstock", owner:"Brennan Liu", kind:"platform", el:{retainer:true,d:"2025-10-08",deal:45491245574}, sponsor:"",
+{id:"netstock", name:"Netstock", elDoc:{d:"2025-10-01",entity:"Netstock Holdings Inc"}, owner:"Brennan Liu", kind:"platform", el:{retainer:true,d:"2025-10-08",deal:45491245574}, sponsor:"",
  verticals:["other"], hq:"",
  footprint:"",
  states:[], brands:[],
@@ -813,26 +813,26 @@ const PARTNERS = [
 {id:"subsplit", name:"SubSplit Services Group", owner:"Brennan Liu", founded:2023, kind:"platform", el:{retainer:true,d:"2026-03-27",deal:47568228483}, hsId:39132014506, url:"https://subsplitsg.com", hsVertical:"Capital Partners", hsName:"SubSplit", sponsor:"", verticals:["mep"], hq:"Memphis, TN",
  footprint:"Eleven metros across the Southeast, Texas, Southwest and Midwest", states:["TN", "SC", "TX", "AL", "AZ", "NE", "OH"], brands:["MIINC Mechanical Engineers"], buyBox:"MEP contractors — companies that construct, maintain and operate critical mechanical, electrical and plumbing systems. Structured to give owners liquidity rather than a clean exit.", sourcingNotes:"The liquidity-not-exit structure is the hook: owners who want money off the table while staying in the business. Live in Greenville and Aiken SC, DFW, San Antonio and Houston, Huntsville and Gadsden AL, Clarksville TN, Phoenix, Lincoln and Omaha, and Columbus OH.", deals:[], links:[], confidence:"verified"},
 
-{id:"allyservices", name:"Ally Services", owner:"Brennan Liu", kind:"platform", el:{d:"2026-03-06",deal:56214847768}, hsId:51297568812, url:"https://allyservicesgroup.com", hsVertical:"Capital Partners", hsName:"Ally Services", hsLoc:"Houston, Texas", sponsor:"", verticals:["other"], hq:"",
+{id:"allyservices", name:"Ally Services", elDoc:{d:"2026-03-06",entity:"Ally Services"}, owner:"Brennan Liu", kind:"platform", el:{d:"2026-03-06",deal:56214847768}, hsId:51297568812, url:"https://allyservicesgroup.com", hsVertical:"Capital Partners", hsName:"Ally Services", hsLoc:"Houston, Texas", sponsor:"", verticals:["other"], hq:"",
  footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"", deals:[], links:[], confidence:"unverified"},
 
-{id:"nexcore", name:"NexCore", owner:"Brennan Liu", kind:"platform", el:{d:"2026-05-20",deal:60177776997}, hsId:54896198459, url:"https://www.nxcus.com", hsVertical:"Capital Partners", hsName:"Nexcore", sponsor:"Trinity Hunt Partners",
+{id:"nexcore", name:"NexCore", elDoc:{d:"2026-05-20",entity:"NexCore Investment LLC"}, owner:"Brennan Liu", kind:"platform", el:{d:"2026-05-20",deal:60177776997}, hsId:54896198459, url:"https://www.nxcus.com", hsVertical:"Capital Partners", hsName:"Nexcore", sponsor:"Trinity Hunt Partners",
  verticals:["mep", "hvac", "plumbing"], hq:"Dallas, TX",
  footprint:"Commercial HVAC platform — ten acquisitions in just over two years", states:["CT", "MA", "TX"], brands:["Action Air Systems", "Accutemp Engineering", "Air Comfort Systems"],
  buyBox:"Commercial HVAC and mechanical contractors — full-service, including plumbing.",
  sourcingNotes:"Resolves an earlier flag: this is Trinity Hunt's commercial HVAC platform, not NexCore Group the healthcare real estate developer. Ten deals in two years and pushing hard into New England, so Connecticut and Massachusetts mechanical contractors are live targets right now.",
  deals:[{when:"Recent",what:"Action Air Systems and Accutemp Engineering",note:"Ninth and tenth acquisitions; expanded into Connecticut and Massachusetts"},{when:"Recent",what:"Air Comfort Systems",note:"Acquired by Action Air, a NexCore partner"}], links:[], confidence:"verified"},
 
-{id:"ios", name:"IOS — Integrated Openings Solutions", owner:"Brennan Liu", kind:"platform", el:{d:"2026-04-01",deal:58208802655}, hsId:53139040798, url:"https://integratedopenings.com", hsLinkedin:"https://linkedin.com/company/integrated-openings-solutions", hsVertical:"Capital Partners", hsName:"IOS", hsLoc:"Naples, Florida", sponsor:"", verticals:["facilities"], hq:"Olathe, KS",
+{id:"ios", name:"IOS — Integrated Openings Solutions", elDoc:{d:"2026-04-01",entity:"Integrated Openings Solutions"}, owner:"Brennan Liu", kind:"platform", el:{d:"2026-04-01",deal:58208802655}, hsId:53139040798, url:"https://integratedopenings.com", hsLinkedin:"https://linkedin.com/company/integrated-openings-solutions", hsVertical:"Capital Partners", hsName:"IOS", hsLoc:"Naples, Florida", sponsor:"", verticals:["facilities"], hq:"Olathe, KS",
  footprint:"Midwest and Southeast — branches across six states", states:["KS", "MO", "FL", "NC", "AR", "AL"], brands:["Automatic Door Systems", "Cardinal Door and Hardware", "Duranotic Door", "Commercial Door and Hardware"], buyBox:"Commercial and architectural doors, frames and hardware; automatics, access control, roll-up and high-speed doors, storefront and gate access systems. Fabrication and distribution as well as service.", sourcingNotes:"Direct comparable to Cobalt — run both against any commercial door, hardware or access-control business to create tension. IOS carries fabrication and distribution too, so a business with a product arm fits here where a pure service buyer would discount it.", deals:[], links:[], confidence:"verified"},
 
 {id:"4m", name:"4M Building Solutions", owner:"Brennan Liu", kind:"platform", el:{d:"2026-07-02",deal:62121774123}, sponsor:"O2 Investment Partners", verticals:["janitorial", "facilities"], hq:"",
  footprint:"One of the largest janitorial service providers in the Midwest and Southeast", states:["IL", "FL", "GA", "MO"], brands:[], buyBox:"Commercial janitorial and building services.", sourcingNotes:"Janitorial at scale across the Midwest and Southeast. The Oct roster puts 4M under O2 Investment Partners, making O2 a four-touchpoint relationship alongside Harley Exteriors, Stronghouse and their pool platform. Confirmed locations include Bloomington IL, Jacksonville FL and Atlanta; the full branch list is not published, so verify the map before pitching.", deals:[], links:[], confidence:"partial"},
 
-{id:"ironclad", name:"Ironclad Group", owner:"Brennan Liu", intl:["Ontario, Canada"], kind:"platform", el:{d:"2026-07-08",deal:62416551492}, hsId:56468510038, url:"https://ironcladcorp.ca", hsVertical:"Capital Partners", hsName:"Ironclad Holdings", sponsor:"", verticals:["hvac", "plumbing", "fire", "restoration"], hq:"Simcoe County, Ontario",
+{id:"ironclad", name:"Ironclad Group", elDoc:{d:"2026-07-08",entity:"Ironclad Holdings"}, owner:"Brennan Liu", intl:["Ontario, Canada"], kind:"platform", el:{d:"2026-07-08",deal:62416551492}, hsId:56468510038, url:"https://ironcladcorp.ca", hsVertical:"Capital Partners", hsName:"Ironclad Holdings", sponsor:"", verticals:["hvac", "plumbing", "fire", "restoration"], hq:"Simcoe County, Ontario",
  footprint:"Simcoe County and Central Ontario — a coordinated network of specialist brands", states:[], brands:[], buyBox:"Integrated facility services — fire, HVAC, plumbing and restoration.", sourcingNotes:"Canadian, Ontario-based. Along with Alphi, one of only two partners that can transact north of the border, so route Ontario leads here. Multi-trade plus restoration under one roof is unusual and widens what they can absorb.", deals:[], links:[], confidence:"partial"},
 
-{id:"skycrest", name:"Skycrest Roof", owner:"Christian Sampson", founded:2024, kind:"platform", el:{d:"2025-07-30",deal:41104398250}, hsId:37009102920, url:"https://skycrestroof.com", hsName:"Skycrest Roof Co", sponsor:"Shore Capital Partners", verticals:["roofing"], hq:"Denver, CO",
+{id:"skycrest", name:"Skycrest Roof", elDoc:{d:"2025-07-29",entity:"Skycrest Roof Co LLC"}, owner:"Christian Sampson", founded:2024, kind:"platform", el:{d:"2025-07-30",deal:41104398250}, hsId:37009102920, url:"https://skycrestroof.com", hsName:"Skycrest Roof Co", sponsor:"Shore Capital Partners", verticals:["roofing"], hq:"Denver, CO",
  footprint:"Denver base, with partners in West Florida, Colorado and Nebraska", states:["CO", "FL", "NE"], brands:["Anthony C. Leonard Roofing", "Bulldog Roofing"], buyBox:"Roofing — inspections, replacement, maintenance, repair, storm response and solar.", sourcingNotes:"Formed Jan 2025 by Shore Capital with two founding partners and an openly national ambition, so almost every market is white space. Early-platform economics: the next few sellers in get founder-level terms. Note Shore Capital itself has no engagement of its own — it appears only as an associated company on this record, so the relationship runs through Skycrest.", deals:[{when:"Jan 2025",what:"Shore Capital forms Skycrest Roof",note:"Anthony C. Leonard Roofing and Bulldog Roofing join as the founding partners"}], links:[], confidence:"verified"},
 
 {id:"bakery", name:"Baxter's Bakery", owner:"Christian Sampson", intl:["Ontario, Canada"], kind:"platform", el:{d:"2025-08-26",deal:41598072223}, hsId:37441155394, url:"https://www.baxtersbakery.ca", hsVertical:"Capital Partners", hsName:"Baxter's Bakery", hsLoc:"Ontario", sponsor:"",
@@ -853,13 +853,29 @@ const PARTNERS = [
  deals:[], links:[], confidence:"unverified"},
 
 /* ---------- Sponsors / capital ---------- */
-{id:"galaxy", name:"Galaxy Service Partners", owner:"Brennan Liu", kind:"platform", el:{d:"2026-09-21",deal:64880966170}, sponsor:"", verticals:["facilities"], hq:"New York, NY", founded:2025, footprint:"Ten acquisitions since launching in 2025 — buying nationwide", states:["CA", "CO", "VA", "WI"], brands:["AM/PM Door (Los Angeles, CA)", "Sylvester's Maintenance & Mechanical (Denver, CO)", "Central Door Solutions (Plover & New Berlin, WI)", "Fox Valley Overhead Door (Appleton, WI)", "RCI Doors"], buyBox:"Commercial door, automatic gate and access control businesses, anywhere in the country. Management teams and employees stay in place.", sourcingNotes:"A third buyer in commercial doors and access, alongside Cobalt and IOS — run all three on any door, gate or access-control business and the tension is real. Their structure is the differentiator: owners take chips off the table but keep unit-level ownership, so they draw annual distributions and get a second bite at a full exit. That answers the objection from owners who are not ready to let go.", deals:[{when:"2026",what:"Central Door Solutions (WI)",note:"Tenth acquisition since launch; Central Door had just bought Fox Valley Overhead Door in Appleton"},{when:"2026",what:"Sylvester's Maintenance & Mechanical",note:"Denver CO plus Chesapeake VA"},{when:"2026",what:"AM/PM Door",note:"Los Angeles commercial overhead door and automatic gate"}], links:[{label:"galaxyservicepartners.com",url:"https://galaxyservicepartners.com/"}], confidence:"verified", url:"https://galaxyservicepartners.com"},
+{id:"galaxy", name:"Galaxy Service Partners", elDoc:{d:"2026-09-10",entity:"Galaxy Service Partners"}, owner:"Brennan Liu", kind:"platform", el:{d:"2026-09-21",deal:64880966170}, sponsor:"", verticals:["facilities"], hq:"New York, NY", founded:2025, footprint:"Ten acquisitions since launching in 2025 — buying nationwide", states:["CA", "CO", "VA", "WI"], brands:["AM/PM Door (Los Angeles, CA)", "Sylvester's Maintenance & Mechanical (Denver, CO)", "Central Door Solutions (Plover & New Berlin, WI)", "Fox Valley Overhead Door (Appleton, WI)", "RCI Doors"], buyBox:"Commercial door, automatic gate and access control businesses, anywhere in the country. Management teams and employees stay in place.", sourcingNotes:"A third buyer in commercial doors and access, alongside Cobalt and IOS — run all three on any door, gate or access-control business and the tension is real. Their structure is the differentiator: owners take chips off the table but keep unit-level ownership, so they draw annual distributions and get a second bite at a full exit. That answers the objection from owners who are not ready to let go.", deals:[{when:"2026",what:"Central Door Solutions (WI)",note:"Tenth acquisition since launch; Central Door had just bought Fox Valley Overhead Door in Appleton"},{when:"2026",what:"Sylvester's Maintenance & Mechanical",note:"Denver CO plus Chesapeake VA"},{when:"2026",what:"AM/PM Door",note:"Los Angeles commercial overhead door and automatic gate"}], links:[{label:"galaxyservicepartners.com",url:"https://galaxyservicepartners.com/"}], confidence:"verified", url:"https://galaxyservicepartners.com"},
 
-{id:"leap", name:"Leap Partners", owner:"Brennan Liu", kind:"platform", el:{d:"2026-09-09",deal:64288750614}, sponsor:"", verticals:["hvac", "plumbing", "electrical"], hq:"Nashville, TN", footprint:"28+ businesses across eight Southeastern states in about three and a half years", states:["TN", "AL", "FL", "GA", "KY", "MO", "NC", "WV", "VA"], brands:["Drain Werks (AL)", "George Plumbing (Hartselle, AL)", "Cool Wizard Air Conditioning (Tampa, FL)", "Paradise Home Services (Navarre, FL)", "Air Control Heating and Air Conditioning (Lexington, KY)", "Master Plumbers Heating and Cooling (Greensboro, NC)", "Van's Electric (Franklin, NC)", "Patriot Services (Chattanooga, TN)", "Tim Ferguson Plumbing, Air & Electric (Jackson, TN)", "Appalachian Heating (WV/VA)"], buyBox:"Small and mid-sized residential HVAC, plumbing and electrical businesses across the Southeast.", sourcingNotes:"One of the fastest cadences on the roster — 28 deals in roughly three and a half years. Competes head-on with Service Country and Southern Home Services for Southeastern deals, so running the three together is the obvious way to create a market for a seller in AL, TN, GA or the Carolinas.", deals:[{when:"Sep 2026",what:"Van's Electric, Franklin NC",note:"Electrical"},{when:"May 2026",what:"Air Hawk Heating & Cooling",note:""},{when:"Jul 2025",what:"Cool Wizard Air Conditioning",note:"Tampa Bay"},{when:"Oct 2024",what:"Appalachian Heating",note:"Entry into West Virginia; serving WV and VA since 1948"}], links:[], confidence:"verified", url:"https://theleappartners.com"},
+{id:"leap", name:"Leap Partners", elDoc:{d:"2025-09-17",entity:"Leap Service Partners"}, owner:"Brennan Liu", kind:"platform", el:{d:"2026-09-09",deal:64288750614}, sponsor:"", verticals:["hvac", "plumbing", "electrical"], hq:"Nashville, TN", footprint:"28+ businesses across eight Southeastern states in about three and a half years", states:["TN", "AL", "FL", "GA", "KY", "MO", "NC", "WV", "VA"], brands:["Drain Werks (AL)", "George Plumbing (Hartselle, AL)", "Cool Wizard Air Conditioning (Tampa, FL)", "Paradise Home Services (Navarre, FL)", "Air Control Heating and Air Conditioning (Lexington, KY)", "Master Plumbers Heating and Cooling (Greensboro, NC)", "Van's Electric (Franklin, NC)", "Patriot Services (Chattanooga, TN)", "Tim Ferguson Plumbing, Air & Electric (Jackson, TN)", "Appalachian Heating (WV/VA)"], buyBox:"Small and mid-sized residential HVAC, plumbing and electrical businesses across the Southeast.", sourcingNotes:"One of the fastest cadences on the roster — 28 deals in roughly three and a half years. Competes head-on with Service Country and Southern Home Services for Southeastern deals, so running the three together is the obvious way to create a market for a seller in AL, TN, GA or the Carolinas.", deals:[{when:"Sep 2026",what:"Van's Electric, Franklin NC",note:"Electrical"},{when:"May 2026",what:"Air Hawk Heating & Cooling",note:""},{when:"Jul 2025",what:"Cool Wizard Air Conditioning",note:"Tampa Bay"},{when:"Oct 2024",what:"Appalachian Heating",note:"Entry into West Virginia; serving WV and VA since 1948"}], links:[], confidence:"verified", url:"https://theleappartners.com"},
 
 {id:"oharas", name:"O'Hara's Son Roofing", owner:"Christian Sampson", kind:"platform", el:{d:"2026-08-28",deal:47172402437}, sponsor:"Angeles Equity Partners (March 2024)", verticals:["roofing"], hq:"Chicago, IL", founded:1987, footprint:"National commercial and industrial roofer — licensed in 48 states, top 20 nationally", states:["IL", "FL", "NJ", "TX", "AZ", "PA"], brands:["Starkweather Roofing (AZ)", "Total Systems Roofing (Crystal Lake, IL)", "CP Rankin (Chalfont, PA)"], buyBox:"Commercial and industrial roofing contractors.", sourcingNotes:"Commercial and industrial, not residential — same lane as Roofing Corp of America, and the two should be run against each other. Licensed in 48 states, so geography is rarely the blocker; scale and service capability are what they are buying.", deals:[{when:"Jan 2026",what:"CP Rankin, Chalfont PA",note:"Reported as a seven-location commercial roofer; verify before relying on the count"},{when:"Jun 2025",what:"Total Systems Roofing, Crystal Lake IL",note:"Second add-on under Angeles; strengthened the Midwest"},{when:"May 2025",what:"Starkweather Roofing",note:"First add-on under Angeles; extended into the Southwest"},{when:"Mar 2024",what:"Angeles Equity Partners acquires O'Hara's Son Roofing",note:""}], links:[], confidence:"verified", url:"https://www.oharasson.com"},
 
 {id:"solesource", name:"Sole Source Capital", owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-10-14",deal:66011962548}, hsId:39141302564, url:"https://solesourcecapital.com", hsVertical:"Capital Partners", hsLoc:"Dallas, Texas", hsLinkedin:"https://linkedin.com/company/sole-source-capital-llc", sponsor:"", verticals:["capital","it","cyber"], hq:"Dallas, TX", footprint:"North America — industrial focus, lower middle market", states:[], brands:["Brite (cybersecurity & managed IT, Victor NY)","Source Power","Taylor Electric","Peak Technologies","Westwood Laboratories","Dallas Plastics","Lee Fish"], buyBox:"Privately held North American industrial companies with EBITDA under $20M — founder-owned businesses, corporate carve-outs, management buy-outs and special situations.", sourcingNotes:"Newest EL on the board, signed 14 Oct 2026. Industrial-focused rather than home services, so route carefully. The directly relevant platform is Brite, a cybersecurity and managed IT provider in Victor NY and their first platform from Fund III — that puts them alongside Worklyn for MSPs with a real security practice. They also own utility-services electricals in Source Power and Taylor Electric, which do transmission, distribution, substation and telecom infrastructure work; that is a different market from the residential electrical our other partners buy, so send utility-scale contractors here rather than to Apex or SEER. Published size band is EBITDA under $20M.", deals:[{when:"Jan 2026",what:"Brite",note:"Cybersecurity and managed IT, Victor NY; first platform investment from Fund III"},{when:"2026",what:"Source Power and Taylor Electric",note:"Utility services — transmission, distribution, substations, telecom infrastructure"}], links:[{label:"solesourcecapital.com",url:"https://solesourcecapital.com/"}], confidence:"verified"},
+
+{id:"fidelity", name:"Fidelity Building Services Group", kind:"platform", el:{d:"2026-11-16",deal:67677349386}, elDoc:{d:"2026-11-12",entity:"Fidelity Building Services Group"}, owner:"Brennan Liu", sponsor:"Onex", verticals:["mep","hvac","facilities"], hq:"Hunt Valley, MD", footprint:"National portfolio of mechanical and building-services companies", states:["MD","VA","NC","SC","FL","ME","PA","DC"], brands:["Masters Mechanical (VA)","Nason Mechanical Systems (ME)","United Mechanical (SW FL)","Systems Contractors (NC)","Smart Building Technologies"], buyBox:"Commercial HVAC and mechanical services, building automation, emergency power and energy solutions \u2014 healthcare, education and institutional end markets.", sourcingNotes:"Signed 12 Nov 2026, one of four ELs closed in the last fortnight. Onex-backed and already a multi-state mechanical platform out of Hunt Valley, Maryland. Building automation and emergency power are in scope as well as core mechanical, so a controls or generator business fits here where a pure HVAC buyer would discount it. Institutional end markets \u2014 hospitals, universities \u2014 are the sweet spot.", deals:[{when:"Recent",what:"Masters Mechanical",note:"Commercial and industrial HVAC and refrigeration, Virginia"},{when:"Nov 2021",what:"Onex acquires Fidelity Building Services Group",note:"Moved to an Onex continuation vehicle in 2026"}], links:[{label:"fidelitybsg.com",url:"https://fidelitybsg.com/"}], url:"https://fidelitybsg.com", confidence:"verified"},
+
+{id:"crete", name:"Crete United", kind:"platform", el:{d:"2026-11-15",deal:60177657716}, elDoc:{d:"2026-11-12",entity:"Crete United"}, owner:"Brennan Liu", sponsor:"Ridgemont Equity Partners", verticals:["mep","hvac","plumbing","electrical"], hq:"Charlotte, NC", footprint:"Commercial mechanical and energy services, Midwest and Southeast weighted", states:["NC","IL","GA","TN","SC","OH"], brands:["Hartwig Mechanical (Harvard, IL)"], buyBox:"Commercial HVAC, mechanical, plumbing, electrical and energy-efficiency contractors.", sourcingNotes:"Signed 12 Nov 2026 after sitting in the pipeline since May. Formerly Crete Mechanical Systems, recapped by Ridgemont. A fourth home for commercial MEP alongside Orion, NexCore and Grizzly \u2014 that vertical now has real competitive tension, which is worth saying out loud to a seller. Note a reported sale process from roughly 16 months ago; if Ridgemont is mid-exit, confirm who will actually own the mandate.", deals:[{when:"Nov 2024",what:"Hartwig Mechanical",note:"Harvard, Illinois"},{when:"Recent",what:"Ridgemont Equity Partners majority recapitalization",note:"Renamed from Crete Mechanical Systems"}], links:[], url:"https://creteunited.com", confidence:"partial"},
+
+{id:"modigent", name:"Modigent", kind:"platform", el:{d:"2026-11-16",deal:60142071660}, elDoc:{d:"2026-11-13",entity:"Modigent"}, owner:"Brennan Liu", sponsor:"OMERS Private Equity", verticals:["mep","hvac","plumbing"], hq:"Phoenix, AZ", footprint:"Southwest, Texas, Southeast and Florida", states:["AZ","TX","FL","GA"], brands:["P&E Mechanical (Waco, TX)","Southland Mechanical (Houston, TX)","VMG Mechanical (Orlando, FL)","Tebarco Mechanical (Atlanta, GA)"], buyBox:"Commercial HVAC, plumbing and mechanical contracting, plus design-build and energy systems.", sourcingNotes:"Signed 13 Nov 2026. OMERS-backed and buying steadily across Texas and Florida \u2014 Waco and Houston in 2026, Orlando in 2025, Atlanta before that. Texas is the clear focus right now, so a Central or Gulf Coast mechanical contractor should see this name early.", deals:[{when:"Q2 2026",what:"P&E Mechanical, Waco TX",note:"Followed entry into Houston via Southland Mechanical"},{when:"Jul 2025",what:"VMG Mechanical, Orlando FL",note:"Commercial HVAC and plumbing"},{when:"Dec 2023",what:"Tebarco Mechanical, Atlanta GA",note:""}], links:[{label:"modigent.com",url:"https://modigent.com/"}], url:"https://modigent.com", confidence:"verified"},
+
+{id:"aventa", name:"Aventa Capital", kind:"sponsor", el:{d:"2026-11-18",deal:67660919817}, owner:"Brennan Liu", sponsor:"", verticals:["capital"], hq:"", footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"Closed Won on 18 Nov 2026, the newest EL on the board. No executed document came through in the Nov 19 pack and nothing is documented yet \u2014 vertical, geography and buy box all unknown. Worth a short call before anyone routes a deal here.", deals:[], links:[], confidence:"unverified"},
+
+{id:"kelvin", name:"Kelvin Group", kind:"platform", el:{docOnly:true,d:"2026-07-30",stage:"Shopping Deals To Before EL",deal:60177710749}, elDoc:{d:"2026-07-30",entity:"Kelvin Group"}, sponsor:"", verticals:["mep"], hq:"", footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"An executed engagement letter dated 2026-07-30 is on file, signed as Kelvin Group, but the CRM deal is still at “Shopping Deals To Before EL” rather than Closed Won. That is the reverse of the Heartland problem: the paperwork is done and the board has not caught up. Until the stage moves this partner will not appear on any Closed-Won roster, so confirm and move it. Nothing else is documented yet.", deals:[], links:[], confidence:"unverified"},
+
+{id:"rafequity", name:"RAF Equity", kind:"platform", el:{docOnly:true,d:"2026-08-27",stage:"EL Sent",deal:63765418926}, elDoc:{d:"2026-08-27",entity:"RAF 2.0, LLC",target:"ASD"}, sponsor:"", verticals:["other"], hq:"", footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"An executed engagement letter dated 2026-08-27 is on file, signed as RAF 2.0, LLC for target ASD, but the CRM deal is still at “EL Sent” rather than Closed Won. That is the reverse of the Heartland problem: the paperwork is done and the board has not caught up. Until the stage moves this partner will not appear on any Closed-Won roster, so confirm and move it. Nothing else is documented yet.", deals:[], links:[], confidence:"unverified"},
+
+{id:"flowservice", name:"Flow Service Partners", kind:"platform", el:{docOnly:true,d:"2026-10-26",stage:"EL Sent",deal:56214911001}, elDoc:{d:"2026-10-26",entity:"Quad-C Management and Flow Service Partners"}, sponsor:"", verticals:["plumbing", "hvac"], hq:"", footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"An executed engagement letter dated 2026-10-26 is on file, signed as Quad-C Management and Flow Service Partners, but the CRM deal is still at “EL Sent” rather than Closed Won. That is the reverse of the Heartland problem: the paperwork is done and the board has not caught up. Until the stage moves this partner will not appear on any Closed-Won roster, so confirm and move it. Nothing else is documented yet.", deals:[], links:[], confidence:"unverified"},
+
+{id:"greensummit", name:"Green Summit", kind:"platform", el:{docOnly:true,d:"2026-10-05",stage:"Shopping Deals To Before EL",deal:63290881373}, elDoc:{d:"2026-10-05",entity:"CPC Equity Advisors",target:"Green Summit"}, sponsor:"", verticals:["land"], hq:"", footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"An executed engagement letter dated 2026-10-05 is on file, signed as CPC Equity Advisors for target Green Summit, but the CRM deal is still at “Shopping Deals To Before EL” rather than Closed Won. That is the reverse of the Heartland problem: the paperwork is done and the board has not caught up. Until the stage moves this partner will not appear on any Closed-Won roster, so confirm and move it. Nothing else is documented yet.", deals:[], links:[], confidence:"unverified"},
 
 {id:"alpine", name:"Alpine Investors", owner:"Christian Sampson", kind:"sponsor", el:{d:"2025-08-01",deal:41193603734}, hsId:3270268167, url:"https://alpineinvestors.com", hsLinkedin:"https://linkedin.com/company/alpine-investors", hsVertical:"Capital Partners", hsName:"Alpine Investors", hsLoc:"San Francisco, California", sponsor:"",
  verticals:["capital","hvac","mep","it"], hq:"San Francisco, CA",
@@ -885,7 +901,7 @@ const PARTNERS = [
  links:[{label:"knoxlane.com",url:"https://www.knoxlane.com/"}],
  confidence:"verified"},
 
-{id:"o2", name:"O2 Investment Partners", owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-04-01",deal:58634284936}, sponsor:"",
+{id:"o2", name:"O2 Investment Partners", elDoc:{d:"2026-03-31",entity:"O2 Investment Partners"}, owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-04-01",deal:58634284936}, sponsor:"",
  verticals:["capital","roofing","exterior"], hq:"Bloomfield Hills, MI",
  footprint:"Lower middle market; backs Stronghouse Solutions and Harley Exteriors",
  states:[],
@@ -915,7 +931,7 @@ const PARTNERS = [
  sourcingNotes:"",
  deals:[], links:[{label:"bertramcapital.com",url:"https://www.bertramcapital.com/"}], confidence:"partial"},
 
-{id:"sawmill", name:"Saw Mill Capital", owner:"Christian Sampson", kind:"sponsor", el:{d:"2025-08-29",deal:41438129741}, hsId:37321331036, url:"https://www.sawmillcapital.com", hsLinkedin:"https://linkedin.com/company/saw-mill-capital", hsVertical:"Capital Partners", hsName:"Saw Mill Capital", hsLoc:"Briarcliff Manor, New York", sponsor:"",
+{id:"sawmill", name:"Saw Mill Capital", elDoc:{d:"2025-08-29",entity:"Saw Mill Capital LLC"}, owner:"Christian Sampson", kind:"sponsor", el:{d:"2025-08-29",deal:41438129741}, hsId:37321331036, url:"https://www.sawmillcapital.com", hsLinkedin:"https://linkedin.com/company/saw-mill-capital", hsVertical:"Capital Partners", hsName:"Saw Mill Capital", hsLoc:"Briarcliff Manor, New York", sponsor:"",
  verticals:["capital","roofing"], hq:"Briarcliff Manor, NY",
  footprint:"Launched RAFTRx Roofing + Exteriors",
  states:[], brands:["RAFTRx Roofing + Exteriors"],
@@ -924,7 +940,7 @@ const PARTNERS = [
  deals:[{when:"2023",what:"Launched RAFTR Roofing + Exteriors",note:""}],
  links:[], confidence:"verified"},
 
-{id:"osceola", name:"Osceola Capital", owner:"Christian Sampson", kind:"sponsor", el:{d:"2025-10-02",deal:45096431622}, hsId:40806048566, url:"https://osceola.com", hsLinkedin:"https://linkedin.com/company/osceola-capital-management", hsVertical:"Capital Partners", hsName:"Osceola Capital Management", hsLoc:"Tampa, Florida", sponsor:"",
+{id:"osceola", name:"Osceola Capital", elDoc:{d:"2025-04-16",entity:"Osceola Capital"}, owner:"Christian Sampson", kind:"sponsor", el:{d:"2025-10-02",deal:45096431622}, hsId:40806048566, url:"https://osceola.com", hsLinkedin:"https://linkedin.com/company/osceola-capital-management", hsVertical:"Capital Partners", hsName:"Osceola Capital Management", hsLoc:"Tampa, Florida", sponsor:"",
  verticals:["capital","roofing"], hq:"Tampa, FL",
  footprint:"Lower middle market services; backs Valor Exterior Partners",
  states:[], brands:["Valor Exterior Partners","Flotilla Partners","Trauma Services"],
@@ -932,7 +948,7 @@ const PARTNERS = [
  sourcingNotes:"Flotilla (water treatment) and Trauma Services (biohazard) are two niches nobody else on our list covers. Keep them in mind for odd leads that do not fit a standard trade.",
  deals:[], links:[{label:"Portfolio",url:"https://osceola.com/investments/"}], confidence:"verified"},
 
-{id:"garnett", name:"Garnett Station Partners", owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-06-17",deal:58406284148}, hsId:53284554782, url:"https://garnettstation.com", hsLinkedin:"https://linkedin.com/company/garnett-station-partners", hsVertical:"Capital Partners", hsName:"Garnett Station Partners", hsLoc:"New York, New York", sponsor:"",
+{id:"garnett", name:"Garnett Station Partners", elDoc:{d:"2026-06-09",entity:"Garnett Station Partners"}, owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-06-17",deal:58406284148}, hsId:53284554782, url:"https://garnettstation.com", hsLinkedin:"https://linkedin.com/company/garnett-station-partners", hsVertical:"Capital Partners", hsName:"Garnett Station Partners", hsLoc:"New York, New York", sponsor:"",
  verticals:["capital","roofing"], hq:"New York, NY",
  footprint:"Backs Skybound Service Partners plus roofing investments",
  states:[], brands:["Grizzly MEP (commercial MEP platform, launched May 2025)", "Skybound Service Partners", "Stiles Heating & Cooling (GA/SC)", "Excel Mechanical Contractors (Baltimore, MD)", "Air Design Systems", "Technique Roofing Systems", "Unicoat Industrial Roofing"],
@@ -951,7 +967,7 @@ const PARTNERS = [
         {when:"2024",what:"Solid Restoration, LLC",note:"Majority stake; insurance-based water/fire mitigation, mold remediation"}],
  links:[{label:"timoneersp.com",url:"https://www.timoneersp.com/"}], confidence:"verified"},
 
-{id:"alphi", name:"Alphi Capital", owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-07-10",deal:61873689191}, hsId:56245463836, url:"https://alphicapital.com", hsLinkedin:"https://linkedin.com/company/alphi-capital", hsVertical:"Capital Partners", hsName:"Alphi Capital", hsLoc:"Toronto, Ontario", sponsor:"",
+{id:"alphi", name:"Alphi Capital", elDoc:{d:"2026-07-09",entity:"Alphi Capital LP"}, owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-07-10",deal:61873689191}, hsId:56245463836, url:"https://alphicapital.com", hsLinkedin:"https://linkedin.com/company/alphi-capital", hsVertical:"Capital Partners", hsName:"Alphi Capital", hsLoc:"Toronto, Ontario", sponsor:"",
  verticals:["capital","hvac"], hq:"Toronto, ON",
  footprint:"Lower middle market; Canadian home services",
  states:[], brands:["RedBlue HeatPumps & Refrigeration"],
@@ -976,29 +992,29 @@ const PARTNERS = [
  sourcingNotes:"Software, not trades — the roster names UpKeep, Circly and Holocene. Route SaaS and tech-enabled leads here rather than to the MSP platforms.",
  deals:[], links:[], confidence:"verified"},
 
-{id:"seaside", name:"Seaside Equity Partners", owner:"Christian Sampson", kind:"sponsor", el:{d:"2025-10-02",deal:44675356711}, hsId:40379319566, url:"https://seasideequity.com", hsLinkedin:"https://linkedin.com/company/seaside-equity-partners", hsVertical:"Capital Partners", hsName:"Seaside Equity", hsLoc:"San Diego, California", sponsor:"",
+{id:"seaside", name:"Seaside Equity Partners", elDoc:{d:"2025-02-06",entity:"Seaside Equity Partners"}, owner:"Christian Sampson", kind:"sponsor", el:{d:"2025-10-02",deal:44675356711}, hsId:40379319566, url:"https://seasideequity.com", hsLinkedin:"https://linkedin.com/company/seaside-equity-partners", hsVertical:"Capital Partners", hsName:"Seaside Equity", hsLoc:"San Diego, California", sponsor:"",
  verticals:["capital"], hq:"San Diego, CA",
  footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"",
  deals:[], links:[], confidence:"unverified"},
 
-{id:"centeroak", name:"CenterOak Partners", owner:"Christian Sampson", kind:"sponsor", el:{d:"2025-08-06",deal:41333538423}, hsId:37220437034, url:"https://centeroakpartners.com", hsLinkedin:"https://linkedin.com/company/centeroak-partners", hsVertical:"Capital Partners", hsName:"CenterOak Partners", hsLoc:"Dallas, Texas", sponsor:"",
+{id:"centeroak", name:"CenterOak Partners", elDoc:{d:"2025-08-14",entity:"CenterOak Partners",target:"Deep South Construction"}, owner:"Christian Sampson", kind:"sponsor", el:{d:"2025-08-06",deal:41333538423}, hsId:37220437034, url:"https://centeroakpartners.com", hsLinkedin:"https://linkedin.com/company/centeroak-partners", hsVertical:"Capital Partners", hsName:"CenterOak Partners", hsLoc:"Dallas, Texas", sponsor:"",
  verticals:["capital"], hq:"Dallas, TX",
  footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"",
  deals:[], links:[], confidence:"unverified"},
 
-{id:"walkon", name:"Walk On Capital", owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-06-22",deal:61205825426}, hsId:55687815427, url:"https://walk-oncapital.com", hsLinkedin:"https://linkedin.com/company/walk-on-capital", hsVertical:"Capital Partners", hsName:"Walk On Capital", hsLoc:"Los Angeles, California", sponsor:"",
+{id:"walkon", name:"Walk On Capital", elDoc:{d:"2026-06-22",entity:"Walk-on Capital"}, owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-06-22",deal:61205825426}, hsId:55687815427, url:"https://walk-oncapital.com", hsLinkedin:"https://linkedin.com/company/walk-on-capital", hsVertical:"Capital Partners", hsName:"Walk On Capital", hsLoc:"Los Angeles, California", sponsor:"",
  verticals:["capital"], hq:"",
  footprint:"Backs Blue Fox and Link 1",
  states:[], brands:["Blue Fox","Link 1"], buyBox:"", sourcingNotes:"Two portfolio companies on our roster but neither is documented yet. One call to Walk On would fill in three rows at once — high-value, low-effort.",
  deals:[], links:[], confidence:"unverified"},
 
-{id:"koa", name:"Koa Capital Partners", owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-06-24",deal:60236783679}, hsId:54896238484, url:"https://koacapitalpartners.com", hsLinkedin:"https://linkedin.com/company/koa-capital-partners-llc", hsVertical:"Capital Partners", hsName:"Koa Capital Partners", hsLoc:"Honolulu, Hawaii", sponsor:"", verticals:["capital"], hq:"",
+{id:"koa", name:"Koa Capital Partners", elDoc:{d:"2026-06-23",entity:"Koa Capital Partners",target:"Hawaii HVAC"}, owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-06-24",deal:60236783679}, hsId:54896238484, url:"https://koacapitalpartners.com", hsLinkedin:"https://linkedin.com/company/koa-capital-partners-llc", hsVertical:"Capital Partners", hsName:"Koa Capital Partners", hsLoc:"Honolulu, Hawaii", sponsor:"", verticals:["capital"], hq:"",
  footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"", deals:[], links:[], confidence:"unverified"},
 
-{id:"clarion", name:"Clarion Home Services Group", owner:"Brennan Liu", kind:"platform", el:{d:"2026-06-24",deal:59150431893}, hsId:53948769797, url:"https://clarionhsg.com", hsLinkedin:"https://linkedin.com/company/clarion-home-services-group", hsVertical:"Capital Partners", hsName:"Clarion", hsLoc:"Lake Forest, Illinois", sponsor:"", verticals:["hvac", "plumbing", "electrical"], hq:"Lake Forest, IL",
+{id:"clarion", name:"Clarion Home Services Group", elDoc:{d:"2026-06-23",entity:"Clarion Home Services Group"}, owner:"Brennan Liu", kind:"platform", el:{d:"2026-06-24",deal:59150431893}, hsId:53948769797, url:"https://clarionhsg.com", hsLinkedin:"https://linkedin.com/company/clarion-home-services-group", hsVertical:"Capital Partners", hsName:"Clarion", hsLoc:"Lake Forest, Illinois", sponsor:"", verticals:["hvac", "plumbing", "electrical"], hq:"Lake Forest, IL",
  footprint:"Multi-brand residential platform, 1,000+ employees, $50–100M revenue", states:["IL", "WI", "UT"], brands:["Mr. Holland's Home Services (Jackson, WI)", "Triple-T Heating Cooling Plumbing & Electrical (St. George, UT)"], buyBox:"Residential HVAC, plumbing and electrical. Local businesses keep their brand and get capital plus an operating playbook.", sourcingNotes:"Reclassified: Clarion is an operating platform, not a capital partner — it was previously filed under Private Equity Group here, which was wrong. Multi-brand residential trades, and the Wisconsin and Utah brands show they are not tied to one region.", deals:[], links:[], confidence:"verified"},
 
-{id:"flint", name:"Flint Group", owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-06-22",deal:60857700414}, hsId:55405262674, url:"https://flintg.com", hsLinkedin:"https://linkedin.com/company/flintgroup", hsVertical:"Capital Partners", hsName:"Flint Group", hsLoc:"Seattle, Washington", sponsor:"", verticals:["capital"], hq:"",
+{id:"flint", name:"Flint Group", elDoc:{d:"2026-06-18",entity:"Flint Holding Company"}, owner:"Brennan Liu", kind:"sponsor", el:{d:"2026-06-22",deal:60857700414}, hsId:55405262674, url:"https://flintg.com", hsLinkedin:"https://linkedin.com/company/flintgroup", hsVertical:"Capital Partners", hsName:"Flint Group", hsLoc:"Seattle, Washington", sponsor:"", verticals:["capital"], hq:"",
  footprint:"", states:[], brands:[], buyBox:"", sourcingNotes:"", deals:[], links:[], confidence:"unverified"},
 
 {id:"isla", name:"ISLA Partners", owner:"Christian Sampson", kind:"sponsor", el:{d:"2025-11-11",deal:45417116499}, hsId:41047414964, url:"https://islapartners.com", hsVertical:"Capital Partners", hsName:"ISLA Partners", hsLoc:"Austin, Texas", sponsor:"", verticals:["capital"], hq:"",
@@ -1039,9 +1055,13 @@ const primaryVertical = p => (p.verticals||[]).find(v => v!=="capital") || p.ver
 const kindClass = k => k==="sponsor" ? "k-sponsor" : k==="platform+sponsor" ? "k-both" : "k-platform";
 const kindLabel = k => k==="sponsor" ? "Capital" : k==="platform+sponsor" ? "Platform + Capital" : "Platform";
 const dealUrl = p => "https://app.hubspot.com/contacts/3983452/record/0-3/" + p.el.deal;
-const elSigned = p => !!(p.el && p.el.d);
+const elSigned = p => !!(p.el && p.el.d && !p.el.docOnly);
 const elCovered = p => !!(p.el && p.el.via);
 const elApproved = p => !!(p.el && p.el.approved && !p.el.d);
+const elDocOnly  = p => !!(p.el && p.el.docOnly);
+// The signed document's date is the better answer to "when did we sign them";
+// the CRM close date is when someone moved the card.
+const elGap = p => (p.elDoc && p.el && p.el.d && !p.el.docOnly && p.elDoc.d !== p.el.d) ? p.elDoc.d : null;
 // Heartland has no owner row in the export (no Closed-Won record), so it keeps none.
 const fmtDate = d => { const [y,m,dd]=d.split("-");
   return dd.replace(/^0/,"")+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]+" "+y; };
@@ -1079,7 +1099,9 @@ function visible(){
                    p.url,p.hsVertical,p.hsName,p.hsLoc,p.owner,(p.intl||[]).join(" "),
                    (elSigned(p)?"el signed "+p.el.d+(p.el.retainer?" retainer":"")+" "+(p.el.dup||[]).map(x=>x.d).join(" ")
                      :elCovered(p)?"under parent el "+p.el.via
+                     :elDocOnly(p)?"el signed crm behind "+p.el.d
                      :elApproved(p)?"el approved not signed "+p.el.approved:"no el"),
+                   (p.elDoc? p.elDoc.entity+" "+p.elDoc.d+" "+(p.elDoc.target||""):""),
                    (p.brands||[]).join(" "),(p.states||[]).join(" "),
                    (p.verticals||[]).map(v=>VERTICALS[v]?VERTICALS[v].label:"").join(" "),
                    (p.deals||[]).map(d=>d.what+" "+(d.note||"")).join(" ")].join(" ").toLowerCase();
@@ -1183,10 +1205,19 @@ function renderGrid(){
     const more = sts.length>10 ? '<span class="st more">+'+(sts.length-10)+' more</span>' : "";
     card.innerHTML =
       '<span class="kind '+kindClass(p.kind)+'">'+kindLabel(p.kind)+'</span>'+
-      (elSigned(p)&&p.el.retainer? '<span class="el-chip el-via">Retainer</span>'
+      (elDocOnly(p)? '<span class="el-chip el-warn">EL signed, CRM behind</span>'
+       : elSigned(p)&&p.el.retainer? '<span class="el-chip el-via">Retainer</span>'
        : elSigned(p)? '<span class="el-chip el-yes">EL signed</span>'
        : elCovered(p)? '<span class="el-chip el-via">Under parent EL</span>'
-       : elApproved(p)? '<span class="el-chip el-warn">Approved, not signed</span>'
+       : elDocOnly(p)
+        ? '<dl class="kv"><dt>Status</dt><dd><b style="color:var(--hi-vis)">EL signed, CRM behind</b></dd>'+
+          '<dt>Signed</dt><dd>'+fmtDate(p.el.d)+'</dd>'+
+          (p.elDoc? '<dt>Signed as</dt><dd>'+esc(p.elDoc.entity)+
+            (p.elDoc.target? ' <span style="font-size:12.5px;color:var(--text-soft)">&middot; engaged for '+esc(p.elDoc.target)+'</span>':'')+'</dd>':'')+
+          '<dt>Pipeline stage</dt><dd>'+esc(p.el.stage)+'</dd></dl>'+
+          '<p style="margin:10px 0 0;font-size:13.5px;color:var(--hi-vis)">An executed engagement letter is on file, but the deal has not been moved to Closed&nbsp;Won, so this partner is missing from every Closed-Won roster.</p>'+
+          '<div class="linkrow" style="margin-top:10px"><a class="linkbtn" target="_blank" rel="noopener" href="'+dealUrl(p)+'">Open the deal in HubSpot</a></div>'
+      : elApproved(p)? '<span class="el-chip el-warn">Approved, not signed</span>'
        : '<span class="el-chip el-no">No EL</span>')+
       '<h4>'+esc(p.name)+'</h4>'+
       '<div class="meta">'+
@@ -1242,7 +1273,12 @@ function openDrawer(id){
       elSigned(p)
         ? '<dl class="kv"><dt>Status</dt><dd><b style="color:var(--good)">Signed</b> &mdash; Closed&nbsp;(Won), Client Pipeline'+
           (p.el.retainer? ' <span style="color:var(--steel-blue)">&middot; retainer</span>':'')+'</dd>'+
-          '<dt>EL date</dt><dd>'+fmtDate(p.el.d)+'</dd>'+
+          '<dt>EL date</dt><dd>'+fmtDate(p.el.d)+'<span style="font-size:12px;color:var(--text-soft)"> &middot; CRM close</span></dd>'+
+          (p.elDoc? '<dt>Signed</dt><dd>'+fmtDate(p.elDoc.d)+
+             (elGap(p)? ' <span style="color:var(--hi-vis);font-size:12.5px">&middot; the executed letter predates the CRM close date</span>':'')+
+             '</dd><dt>Signed as</dt><dd>'+esc(p.elDoc.entity)+
+             (p.elDoc.target? ' <span style="font-size:12.5px;color:var(--text-soft)">&middot; engaged for '+esc(p.elDoc.target)+'</span>':'')+
+             '</dd>':'')+
           (p.owner? '<dt>Owner</dt><dd>'+esc(p.owner)+'</dd>':'')+
           ((p.el.dup||[]).length? '<dt>Other records</dt><dd>'+
              p.el.dup.map(x=>'<a href="https://app.hubspot.com/contacts/3983452/record/0-3/'+x.deal+
@@ -1253,6 +1289,14 @@ function openDrawer(id){
           '</dl>'+
           (p.el.deal? '<div class="linkrow" style="margin-top:10px"><a class="linkbtn" target="_blank" rel="noopener" href="'+dealUrl(p)+'">Open the deal in HubSpot</a></div>'
                     : '<p style="font-size:12px;color:var(--text-soft);margin:10px 0 0">No deal ID on file for this record yet.</p>')
+      : elDocOnly(p)
+        ? '<dl class="kv"><dt>Status</dt><dd><b style="color:var(--hi-vis)">EL signed, CRM behind</b></dd>'+
+          '<dt>Signed</dt><dd>'+fmtDate(p.el.d)+'</dd>'+
+          (p.elDoc? '<dt>Signed as</dt><dd>'+esc(p.elDoc.entity)+
+            (p.elDoc.target? ' <span style="font-size:12.5px;color:var(--text-soft)">&middot; engaged for '+esc(p.elDoc.target)+'</span>':'')+'</dd>':'')+
+          '<dt>Pipeline stage</dt><dd>'+esc(p.el.stage)+'</dd></dl>'+
+          '<p style="margin:10px 0 0;font-size:13.5px;color:var(--hi-vis)">An executed engagement letter is on file, but the deal has not been moved to Closed&nbsp;Won, so this partner is missing from every Closed-Won roster.</p>'+
+          '<div class="linkrow" style="margin-top:10px"><a class="linkbtn" target="_blank" rel="noopener" href="'+dealUrl(p)+'">Open the deal in HubSpot</a></div>'
       : elApproved(p)
         ? '<dl class="kv"><dt>Status</dt><dd><b style="color:var(--hi-vis)">Approved, not signed</b></dd>'+
           '<dt>EL approved</dt><dd>'+fmtDate(p.el.approved)+'</dd>'+
