@@ -7,351 +7,315 @@
 <title>Cigar Crate</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Four hand-picked premium cigars at your door every month. From $42 a month. A portion of every crate supports Cigars for Warriors.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Stardos+Stencil:wght@400;700&family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: a packed shipping crate. Dark walnut bands carry the story, one kraft-paper band
-   carries the price tags, one olive-drab band carries the troops. Stencil type only where a
-   crate would be stencilled. */
+/* Layout: a modern lounge. Warm near-black ground, soft rounded panels, one bone-paper band
+   for the plans and one olive panel for the troops. Heavy tight grotesk for headlines,
+   mono for spec labels (count, price per stick, wrapper shade). */
 :root {
   color-scheme: dark;
-  --char: #17110c;        /* charred walnut, page ground */
-  --walnut: #231911;      /* raised band */
-  --plank: #3b2a1b;       /* crate wood */
-  --plank-hi: #5a412a;
-  --leaf: #8a5a2b;        /* tobacco leaf */
-  --brass: #c9a35a;       /* cigar band, rules */
-  --ember: #e2632a;       /* the lit end: calls to action only */
-  --ember-hot: #f08a3c;
-  --kraft: #d9c29c;       /* shipping-tag paper */
-  --kraft-deep: #c4a97e;
-  --kraft-ink: #2a1d12;
-  --olive: #3d452b;       /* olive drab */
-  --olive-deep: #2b311e;
-  --bone: #efe4cf;        /* text on dark */
-  --muted: #b9a88b;
-  --line: rgba(201, 163, 90, .28);
+  --ink: #0e0c0a;          /* page ground, warm black */
+  --panel: #181411;        /* raised panel */
+  --panel-2: #211b16;
+  --line: rgba(239, 228, 207, .12);
+  --bone: #f2ece1;         /* text on dark */
+  --muted: #a89c8a;
+  --brass: #cfa967;        /* band gold, spec labels */
+  --ember: #f0642b;        /* the lit end: calls to action only */
+  --ember-hot: #ff8546;
+  --leaf: #8a5a2b;         /* tobacco */
+  --olive: #3a4229;        /* olive drab panel */
+  --olive-hi: #4b5535;
+  --olive-text: #e6e3cf;
+  --paper: #f1eadf;        /* light band */
+  --paper-card: #fbf8f2;
+  --paper-ink: #17120d;
+  --paper-muted: #5f5547;
+  --paper-line: rgba(23, 18, 13, .14);
 
-  --f-stencil: "Stardos Stencil", "Rockwell", "Courier New", serif;
-  --f-body: "Zilla Slab", "Rockwell", Georgia, serif;
-  --f-label: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --f-display: "Archivo", "Helvetica Neue", "Arial Narrow", Arial, sans-serif;
+  --f-body: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.55' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --r-lg: 28px;
+  --r-md: 20px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   margin: 0;
-  background: var(--char);
+  background: var(--ink);
   color: var(--bone);
   font-family: var(--f-body);
-  font-size: 1.125rem;
-  line-height: 1.55;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--ink); }
 a { color: inherit; }
-a:focus-visible, summary:focus-visible { outline: 3px solid var(--ember-hot); outline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--ember-hot); outline-offset: 3px; border-radius: 6px; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { text-wrap: balance; }
 
 .wrap {
-  max-width: 1120px;
+  max-width: 1160px;
   margin-inline: auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.band { padding-block: clamp(3.25rem, 7vw, 5.5rem); }
-.band--walnut { background: var(--walnut) var(--grain); background-size: 600px 300px; }
+.band { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 
 .label {
-  font-family: var(--f-label);
-  font-weight: 600;
-  font-size: .95rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--brass);
+  font-family: var(--f-mono); font-weight: 500; font-size: .8rem;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--brass);
 }
 .h2 {
-  font-family: var(--f-stencil);
-  font-weight: 700;
-  font-size: clamp(2rem, 4.6vw, 3.1rem);
-  line-height: 1.05;
-  letter-spacing: .02em;
-  text-transform: uppercase;
+  font-family: var(--f-display); font-weight: 800; font-stretch: 92%;
+  font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -.03em;
 }
-.lede { color: var(--muted); max-width: 60ch; }
-.head { display: grid; gap: .75rem; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+.lede { color: var(--muted); max-width: 56ch; font-size: 1.125rem; }
+.head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  font-family: var(--f-label); font-weight: 700; font-size: 1.15rem;
-  letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
-  padding: .85rem 1.6rem;
-  background: var(--ember); color: var(--char);
-  border: 2px solid var(--ember);
-  border-radius: 3px;
-  transition: background .15s, transform .15s;
+  font-family: var(--f-display); font-weight: 700; font-size: 1rem; letter-spacing: -.005em;
+  text-decoration: none; white-space: nowrap;
+  padding: .9rem 1.5rem; border-radius: 999px;
+  background: var(--ember); color: var(--ink); border: 1px solid var(--ember);
+  transition: background .18s, border-color .18s, transform .18s;
 }
-.btn:hover { background: var(--ember-hot); border-color: var(--ember-hot); transform: translateY(-1px); }
+.btn::after { content: "\2192"; transition: transform .18s; }
+.btn:hover { background: var(--ember-hot); border-color: var(--ember-hot); }
+.btn:hover::after { transform: translateX(3px); }
 .btn--ghost { background: transparent; color: var(--bone); border-color: var(--line); }
-.btn--ghost:hover { background: rgba(201,163,90,.12); border-color: var(--brass); }
-.btn--ink { background: var(--kraft-ink); border-color: var(--kraft-ink); color: var(--kraft); }
-.btn--ink:hover { background: var(--char); border-color: var(--char); }
+.btn--ghost::after { content: none; }
+.btn--ghost:hover { background: rgba(239,228,207,.07); border-color: rgba(239,228,207,.3); }
+.btn--ink { background: var(--paper-ink); border-color: var(--paper-ink); color: var(--paper); }
+.btn--ink:hover { background: #2c231a; border-color: #2c231a; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .btn::after { transition: none; } }
 
-/* ---------- top strip + header ---------- */
-.strip {
-  background: var(--olive-deep);
-  font-family: var(--f-label); font-weight: 600; font-size: .9rem;
-  letter-spacing: .14em; text-transform: uppercase;
+/* ---------- header ---------- */
+.strip { background: var(--olive); color: var(--olive-text); font-family: var(--f-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.strip .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: .15rem 1.5rem; padding-block: .55rem; text-align: center; }
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: rgba(14, 12, 10, .78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
-.strip .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; padding-block: .5rem; text-align: center; }
-.strip b { color: var(--brass); font-weight: 700; }
-
-.top { border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1rem; }
-.mark {
-  font-family: var(--f-stencil); font-weight: 700; font-size: 1.6rem; letter-spacing: .08em;
-  text-transform: uppercase; text-decoration: none; line-height: 1;
-  border: 2px solid var(--brass); padding: .35rem .6rem .25rem; color: var(--bone);
-}
-.nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
-.nav a {
-  font-family: var(--f-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-  font-size: 1rem; text-decoration: none; color: var(--muted); padding-block: .35rem;
-}
-.nav a:hover { color: var(--bone); }
-.nav .btn { color: var(--char); font-size: 1rem; padding: .55rem 1.1rem; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem; }
+.mark { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--f-display); font-weight: 800; font-stretch: 110%; font-size: 1.05rem; letter-spacing: .06em; text-transform: uppercase; }
+.mark i { width: 26px; height: 10px; border-radius: 999px 2px 2px 999px; background: linear-gradient(90deg, var(--leaf) 0 30%, var(--brass) 30% 46%, var(--leaf) 46% 88%, var(--ember) 88%); flex: none; }
+.nav { display: flex; align-items: center; gap: 1.75rem; }
+.nav a:not(.btn) { font-size: .95rem; font-weight: 500; text-decoration: none; color: var(--muted); transition: color .15s; }
+.nav a:not(.btn):hover { color: var(--bone); }
+.nav .btn { padding: .55rem 1.1rem; font-size: .95rem; }
 
 /* ---------- hero ---------- */
-.hero { background: var(--char) var(--grain); background-size: 600px 300px; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.hero-copy { display: grid; gap: 1.25rem; min-width: 0; }
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(60rem 34rem at 82% 30%, rgba(240, 100, 43, .2), transparent 62%),
+    radial-gradient(40rem 26rem at 8% 100%, rgba(207, 169, 103, .1), transparent 65%),
+    var(--ink);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero-copy { display: grid; gap: 1.5rem; min-width: 0; justify-items: start; }
+.pill { display: inline-flex; align-items: center; gap: .6rem; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem; background: rgba(239,228,207,.04); }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 10px var(--ember); }
 .hero h1 {
-  font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase;
-  font-size: clamp(2.7rem, 7.4vw, 5.2rem); line-height: .96; letter-spacing: .01em;
+  font-family: var(--f-display); font-weight: 850; font-stretch: 90%;
+  font-size: clamp(3rem, 8.2vw, 6.25rem); line-height: .92; letter-spacing: -.04em;
 }
 .hero h1 em { font-style: normal; color: var(--ember); }
-.hero .lede { font-size: 1.25rem; color: var(--bone); max-width: 34ch; }
-.price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; }
-.price-line strong { font-family: var(--f-stencil); font-size: 2.4rem; line-height: 1; color: var(--brass); font-variant-numeric: tabular-nums; }
-.price-line span { font-family: var(--f-label); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; }
-.motto { font-family: var(--f-label); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-size: .95rem; }
+.hero .lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--bone); opacity: .86; max-width: 36ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-family: var(--f-mono); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hero-meta b { color: var(--brass); font-weight: 500; }
 
-/* the crate */
-.crate {
-  min-width: 0;
-  background: var(--plank) var(--grain); background-size: 420px 160px;
-  border: 3px solid #1b130c;
-  box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,220,160,.06);
-  padding: 14px; border-radius: 4px;
-  transform: rotate(-1.2deg);
+/* the tray */
+.tray {
+  min-width: 0; border-radius: var(--r-lg); border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(42, 33, 26, .92), rgba(19, 15, 12, .96));
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.06);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem); display: grid; gap: clamp(1rem, 2.4vw, 1.5rem);
 }
-.crate-rail {
-  display: flex; justify-content: space-between; align-items: center; gap: .75rem;
-  font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
-  color: #17100a; font-size: clamp(.95rem, 2vw, 1.2rem);
-  padding: .5rem .75rem; background: linear-gradient(180deg, var(--plank-hi), #4a3523);
-  border: 2px solid #1b130c; position: relative;
-}
-.crate-rail::before, .crate-rail::after {
-  content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none;
-  background: radial-gradient(circle at 35% 35%, #9a9a94, #2c2c2a 70%);
-}
-.crate-rail span { flex: 1; text-align: center; min-width: 0; }
-.bed {
-  margin-block: 12px;
-  background: linear-gradient(180deg, #0c0806, #150e09);
-  box-shadow: inset 0 10px 24px rgba(0,0,0,.8);
-  border: 2px solid #1b130c;
-  padding: clamp(14px, 3vw, 24px) clamp(12px, 2.5vw, 20px);
-  display: grid; gap: clamp(12px, 2.4vw, 18px);
-}
-.stick { display: grid; grid-template-columns: minmax(0, 1fr) 5.2rem; align-items: center; gap: .75rem; }
-.stick small { font-family: var(--f-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-size: .85rem; }
+.tray-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; font-family: var(--f-mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tray-row b { color: var(--bone); font-weight: 500; }
+.tray-row .price { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; color: var(--bone); text-transform: none; font-variant-numeric: tabular-nums; }
+.bed { display: grid; gap: clamp(14px, 2.6vw, 22px); padding: clamp(1rem, 2.6vw, 1.6rem); border-radius: var(--r-md); background: #0a0806; box-shadow: inset 0 12px 30px rgba(0,0,0,.9); border: 1px solid rgba(255,255,255,.04); }
+.stick { display: grid; grid-template-columns: minmax(0, 1fr) 5.4rem; align-items: center; gap: .9rem; }
+.stick small { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: right; }
 .cigar {
   --w: #8a5a2b;
-  height: clamp(26px, 4.6vw, 36px);
-  width: var(--len, 100%);
-  border-radius: 999px 5px 5px 999px;
+  height: clamp(24px, 4.2vw, 34px); width: var(--len, 100%);
+  border-radius: 999px 4px 4px 999px; position: relative;
   background:
-    repeating-linear-gradient(115deg, rgba(0,0,0,.09) 0 2px, transparent 2px 46px),
-    linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 38%, rgba(0,0,0,.42)),
+    repeating-linear-gradient(115deg, rgba(0,0,0,.08) 0 2px, transparent 2px 48px),
+    linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,0) 36%, rgba(0,0,0,.45)),
     var(--w);
-  position: relative;
-  box-shadow: 0 6px 10px rgba(0,0,0,.6);
+  box-shadow: 0 8px 14px rgba(0,0,0,.7);
 }
-.cigar::before { /* the band */
-  content: ""; position: absolute; top: 0; bottom: 0; left: 15%; width: clamp(26px, 5vw, 40px);
+.cigar::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 15%; width: clamp(24px, 4.6vw, 38px);
   background:
-    linear-gradient(180deg, rgba(255,255,255,.3), transparent 40%, rgba(0,0,0,.35)),
-    linear-gradient(90deg, var(--brass) 0 14%, #7d1d14 14% 86%, var(--brass) 86%);
+    linear-gradient(180deg, rgba(255,255,255,.32), transparent 40%, rgba(0,0,0,.35)),
+    linear-gradient(90deg, var(--brass) 0 14%, #14100c 14% 86%, var(--brass) 86%);
 }
-.cigar::after { /* the foot */
-  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 7px; border-radius: 0 5px 5px 0;
+.cigar::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 6px; border-radius: 0 4px 4px 0;
   background: repeating-linear-gradient(0deg, #5b3d22 0 2px, #2c1c0f 2px 4px);
 }
 .cigar.lit::after {
-  width: 9px;
-  background: radial-gradient(circle at 70% 50%, #ffd27a, var(--ember) 45%, #7a2a0c 90%);
-  box-shadow: 0 0 14px 3px rgba(226, 99, 42, .65);
+  width: 9px; background: radial-gradient(circle at 70% 50%, #ffd9a0, var(--ember) 45%, #7a2a0c 90%);
   animation: draw 3.6s ease-in-out infinite;
 }
-@keyframes draw { 0%, 100% { box-shadow: 0 0 10px 2px rgba(226,99,42,.45); } 50% { box-shadow: 0 0 22px 6px rgba(240,138,60,.85); } }
-@media (prefers-reduced-motion: reduce) { .cigar.lit::after { animation: none; } .btn { transition: none; } }
+@keyframes draw { 0%, 100% { box-shadow: 0 0 12px 2px rgba(240,100,43,.5); } 50% { box-shadow: 0 0 30px 8px rgba(255,133,70,.9); } }
+@media (prefers-reduced-motion: reduce) { .cigar.lit::after { animation: none; box-shadow: 0 0 18px 4px rgba(240,100,43,.7); } }
 
 /* ---------- facts ---------- */
-.facts { border-block: 1px solid var(--line); background: var(--char); }
-.facts .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.fact { padding: 1.4rem 1rem; text-align: center; border-left: 1px solid var(--line); display: grid; gap: .2rem; }
+.facts .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); padding-inline: 0; }
+.fact { padding: 1.75rem 1.25rem; display: grid; gap: .35rem; border-left: 1px solid var(--line); min-width: 0; }
 .fact:first-child { border-left: 0; }
-.fact b { font-family: var(--f-stencil); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1; color: var(--brass); font-variant-numeric: tabular-nums; }
-.fact span { font-family: var(--f-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-size: .9rem; }
+.fact b { font-family: var(--f-display); font-weight: 800; font-stretch: 92%; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.fact span { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
-/* ---------- what's in the crate ---------- */
-.inside { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.inside > div { background: var(--char); padding: 1.5rem 1.25rem; display: grid; gap: .5rem; align-content: start; min-width: 0; }
-.inside h3 { font-family: var(--f-body); font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
-.inside p { color: var(--muted); font-size: 1.05rem; }
+/* ---------- panels ---------- */
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.card {
+  min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 1.5rem; display: grid; gap: .65rem; align-content: start;
+  transition: border-color .2s, background .2s;
+}
+.card:hover { border-color: rgba(207,169,103,.4); background: var(--panel-2); }
+.card h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; line-height: 1.15; letter-spacing: -.015em; }
+.card p:not(.label) { color: var(--muted); font-size: 1rem; }
+.card .num { font-family: var(--f-mono); font-size: .8rem; color: var(--ember); letter-spacing: .1em; }
+.steps .card { padding: 1.75rem; gap: .8rem; }
+.steps .card h3 { font-size: 1.5rem; }
+.dates { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.dates span { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .45rem .9rem; }
+.dates b { color: var(--brass); font-weight: 500; }
 
-/* ---------- how it works ---------- */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); list-style: none; margin: 0; padding: 0; counter-reset: s; }
-.steps li { counter-increment: s; display: grid; gap: .6rem; align-content: start; border-top: 3px solid var(--brass); padding-top: 1rem; min-width: 0; }
-.steps li::before { content: "0" counter(s); font-family: var(--f-stencil); font-size: 2.6rem; line-height: 1; color: var(--ember); }
-.steps h3 { font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
-.steps p { color: var(--muted); }
-.dates { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-family: var(--f-label); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--bone); }
-.dates b { color: var(--brass); }
+/* ---------- plans (paper band) ---------- */
+.plans-band { background: var(--paper); color: var(--paper-ink); border-radius: clamp(24px, 4vw, 44px); margin-inline: clamp(0px, 1.5vw, 20px); }
+.plans-band .label { color: #a04a1c; }
+.plans-band .lede { color: var(--paper-muted); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+.plan {
+  position: relative; min-width: 0; background: var(--paper-card); border: 1px solid var(--paper-line);
+  border-radius: 24px; padding: 1.75rem; display: grid; gap: 1rem; grid-template-rows: auto auto auto 1fr auto;
+}
+.plan h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; }
+.plan .amt { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.plan .amt b { font-family: var(--f-display); font-weight: 850; font-stretch: 90%; font-size: clamp(3rem, 6vw, 4rem); line-height: .95; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.plan .amt span { color: var(--paper-muted); font-size: .95rem; }
+.plan .per { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #a04a1c; }
+.plan ul { margin: 0; padding: 1rem 0 0; list-style: none; display: grid; gap: .55rem; align-content: start; border-top: 1px solid var(--paper-line); font-size: 1rem; }
+.plan li { padding-left: 1.6rem; position: relative; }
+.plan li::before { content: ""; position: absolute; left: .15rem; top: .42em; width: .7rem; height: .38rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); opacity: .7; }
+.plan .btn { width: 100%; }
+.plan--best { background: var(--paper-ink); color: var(--bone); border-color: var(--paper-ink); box-shadow: 0 30px 60px -30px rgba(23,18,13,.7); }
+.plan--best .amt span { color: var(--muted); }
+.plan--best .per { color: var(--ember-hot); }
+.plan--best ul { border-top-color: var(--line); }
+.badge { position: absolute; top: 1.4rem; right: 1.4rem; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; background: var(--ember); color: var(--ink); border-radius: 999px; padding: .3rem .7rem; font-weight: 600; }
+.fine { margin-top: 1.5rem; font-size: .9rem; color: var(--paper-muted); max-width: 75ch; }
 
-/* ---------- plans (kraft band) ---------- */
-.plans-band { background: linear-gradient(rgba(217,194,156,.82), rgba(217,194,156,.82)), var(--grain), var(--kraft); background-size: auto, 700px 500px, auto; color: var(--kraft-ink); }
-.plans-band .label { color: #7a3d14; }
-.plans-band .lede { color: #4d3a26; }
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); align-items: stretch; }
-.tag {
-  position: relative; min-width: 0;
-  background: #ead8b6; border: 2px solid var(--kraft-ink);
-  padding: 3.25rem 1.5rem 1.5rem; display: grid; gap: .9rem; align-content: start;
-  grid-template-rows: auto auto auto 1fr auto;
-  box-shadow: 6px 6px 0 rgba(42, 29, 18, .28);
+/* ---------- troops ---------- */
+.troops-panel {
+  border-radius: clamp(24px, 4vw, 40px); overflow: hidden; color: var(--olive-text);
+  background: radial-gradient(50rem 30rem at 100% 0%, var(--olive-hi), transparent 60%), var(--olive);
+  padding: clamp(1.75rem, 5vw, 4rem);
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 4rem); align-items: center;
 }
-.tag::before { /* punched hole */
-  content: ""; position: absolute; top: 1rem; left: 50%; width: 20px; height: 20px; margin-left: -10px;
-  border-radius: 50%; background: var(--kraft); border: 2px solid var(--kraft-ink);
-  box-shadow: inset 0 2px 3px rgba(0,0,0,.35);
-}
-.tag h3 { font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase; font-size: 1.5rem; letter-spacing: .04em; line-height: 1.1; }
-.tag .amt { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
-.tag .amt b { font-family: var(--f-stencil); font-size: clamp(2.8rem, 6vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
-.tag .amt span { font-family: var(--f-label); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.tag .per { font-family: var(--f-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #7a3d14; }
-.tag ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; align-content: start; border-top: 2px dashed rgba(42,29,18,.4); padding-top: .9rem; font-size: 1.05rem; }
-.tag li { padding-left: 1.3rem; position: relative; }
-.tag li::before { content: ""; position: absolute; left: 0; top: .55em; width: .6rem; height: .28rem; background: var(--kraft-ink); }
-.tag .btn { width: 100%; }
-.tag--best { background: var(--kraft-ink); color: var(--kraft); border-color: var(--kraft-ink); }
-.tag--best::before { background: var(--kraft); }
-.tag--best .per { color: var(--ember-hot); }
-.tag--best ul { border-top-color: rgba(217,194,156,.4); }
-.tag--best li::before { background: var(--brass); }
-.stamp {
-  position: absolute; top: .9rem; right: .9rem; transform: rotate(6deg);
-  font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .95rem;
-  color: var(--ember-hot); border: 2px solid var(--ember-hot); padding: .1rem .5rem 0; line-height: 1.4;
-}
-.fine { margin-top: 1.75rem; font-size: 1rem; color: #4d3a26; max-width: 75ch; }
-
-/* ---------- troops (olive band) ---------- */
-.troops { background: var(--olive) var(--grain); background-size: 600px 300px; }
-.troops .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.troops .copy { display: grid; gap: 1.1rem; min-width: 0; }
-.troops .label { color: var(--kraft); }
-.troops p { max-width: 56ch; }
-.stencil-block {
-  min-width: 0; border: 3px solid var(--kraft); padding: clamp(1.25rem, 3vw, 2rem);
-  font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase; color: var(--kraft);
-  display: grid; gap: .6rem; text-align: center;
-}
-.stencil-block .stars { letter-spacing: .5em; font-size: 1.2rem; padding-left: .5em; }
-.stencil-block .big { font-size: clamp(1.9rem, 4.4vw, 2.9rem); line-height: 1; letter-spacing: .03em; }
-.stencil-block .small { font-family: var(--f-label); font-weight: 600; letter-spacing: .18em; font-size: .95rem; }
+.troops-panel .copy { display: grid; gap: 1.25rem; min-width: 0; justify-items: start; }
+.troops-panel .label { color: var(--brass); }
+.troops-panel p:not(.label) { max-width: 52ch; opacity: .9; }
+.troops-panel .btn--ghost { color: var(--olive-text); border-color: rgba(230,227,207,.3); }
+.salute { min-width: 0; display: grid; gap: 1rem; border-left: 1px solid rgba(230,227,207,.25); padding-left: clamp(1.25rem, 3vw, 2.5rem); }
+.salute .stars { font-size: 1rem; letter-spacing: .5em; color: var(--brass); }
+.salute .big { font-family: var(--f-display); font-weight: 850; font-stretch: 88%; font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: .95; letter-spacing: -.03em; text-transform: uppercase; }
+.salute .small { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
 
 /* ---------- guarantee + reviews ---------- */
-.guar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: center; border: 1px solid var(--line); padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--char); }
-.seal {
-  width: clamp(110px, 18vw, 150px); aspect-ratio: 1; border-radius: 50%;
-  border: 3px double var(--brass); display: grid; place-content: center; text-align: center; gap: .1rem;
-  color: var(--brass); font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase;
-}
-.seal b { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1; }
-.seal span { font-family: var(--f-label); font-weight: 700; letter-spacing: .14em; font-size: .8rem; }
-.guar .copy { display: grid; gap: .6rem; min-width: 0; }
-.guar h3 { font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; }
-.guar p { color: var(--muted); max-width: 62ch; }
+.guar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.5rem, 4vw, 3rem); }
+.seal { width: clamp(110px, 16vw, 150px); aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center; gap: .2rem; border: 1px solid var(--brass); box-shadow: inset 0 0 0 6px var(--panel), inset 0 0 0 7px rgba(207,169,103,.4); color: var(--brass); }
+.seal b { font-family: var(--f-display); font-weight: 850; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1; letter-spacing: -.03em; }
+.seal span { font-family: var(--f-mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
+.guar .copy { display: grid; gap: .75rem; min-width: 0; }
+.guar h3 { font-family: var(--f-display); font-weight: 800; font-stretch: 92%; font-size: clamp(1.5rem, 3.2vw, 2.25rem); line-height: 1.05; letter-spacing: -.025em; }
+.guar p:not(.label) { color: var(--muted); max-width: 60ch; }
 
-.reviews { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
-.quote { margin: 0; display: grid; gap: .9rem; align-content: start; min-width: 0; }
-.quote p { font-style: italic; font-weight: 500; }
-.quote--lead p { font-size: clamp(1.3rem, 2.6vw, 1.65rem); line-height: 1.4; }
-.quote footer { font-family: var(--f-label); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); font-size: .95rem; }
-.quote-stack { display: grid; gap: 1.5rem; align-content: start; min-width: 0; }
-.quote-stack .quote { border-left: 3px solid var(--leaf); padding-left: 1rem; }
+.reviews { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+.quote { margin: 0; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.5rem; display: grid; gap: 1rem; align-content: space-between; }
+.quote p { font-size: 1.05rem; }
+.quote--lead { padding: clamp(1.5rem, 3.5vw, 2.5rem); }
+.quote--lead p { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.3rem, 2.5vw, 1.75rem); line-height: 1.25; letter-spacing: -.015em; }
+.quote--lead div { display: grid; gap: 1rem; }
+.quote footer { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
+.quote-stack { display: grid; gap: 1rem; min-width: 0; }
 
 /* ---------- faq ---------- */
-.faq { display: grid; gap: 0; max-width: 820px; border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary {
-  cursor: pointer; list-style: none; padding: 1.1rem 2.5rem 1.1rem 0; position: relative;
-  font-weight: 700; font-size: 1.25rem; line-height: 1.3;
-}
+.faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+.faq-grid .head { margin-bottom: 0; }
+.faq { display: grid; gap: .6rem; min-width: 0; }
+.faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding-inline: 1.25rem; }
+.faq details[open] { border-color: rgba(207,169,103,.35); }
+.faq summary { cursor: pointer; list-style: none; padding: 1.05rem 2.25rem 1.05rem 0; position: relative; font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; line-height: 1.3; letter-spacing: -.01em; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; position: absolute; right: .25rem; top: .85rem; font-family: var(--f-label); font-size: 1.8rem; line-height: 1; color: var(--ember); }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: .8rem; font-family: var(--f-mono); font-size: 1.4rem; line-height: 1; color: var(--ember); }
 .faq details[open] summary::after { content: "\2212"; }
-.faq details p { color: var(--muted); padding-bottom: 1.25rem; max-width: 66ch; }
+.faq details p { color: var(--muted); padding-bottom: 1.15rem; max-width: 62ch; font-size: 1rem; }
 
 /* ---------- close + footer ---------- */
-.close { background: var(--char) var(--grain); background-size: 600px 300px; text-align: center; border-top: 1px solid var(--line); }
-.close .wrap { display: grid; gap: 1.25rem; justify-items: center; }
-.close .h2 { font-size: clamp(2.2rem, 6vw, 4rem); }
-.close p { color: var(--muted); max-width: 46ch; }
+.close { text-align: center; background: radial-gradient(46rem 22rem at 50% 100%, rgba(240,100,43,.22), transparent 65%), var(--ink); border-top: 1px solid var(--line); }
+.close .wrap { display: grid; gap: 1.5rem; justify-items: center; }
+.close .h2 { font-size: clamp(2.6rem, 8vw, 5.5rem); font-weight: 850; letter-spacing: -.04em; line-height: .92; }
+.close p { color: var(--muted); max-width: 44ch; font-size: 1.125rem; }
 
-.foot { background: #0f0a07; border-top: 1px solid var(--line); font-size: 1rem; color: var(--muted); }
-.foot .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; padding-block: 2.5rem; }
-.foot h3 { font-family: var(--f-label); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .95rem; color: var(--brass); margin-bottom: .5rem; }
-.foot p { overflow-wrap: anywhere; }
-.foot .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1.25rem; font-size: .95rem; }
+.foot { border-top: 1px solid var(--line); font-size: .95rem; color: var(--muted); }
+.foot .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1.5rem 2rem; padding-block: 3rem; }
+.foot h3 { font-family: var(--f-mono); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; font-size: .75rem; color: var(--bone); margin-bottom: .6rem; }
+.foot p { overflow-wrap: anywhere; max-width: 36ch; }
+.foot .legal { grid-column: 1 / -1; max-width: none; border-top: 1px solid var(--line); padding-top: 1.25rem; font-size: .85rem; }
 
-/* phone order bar */
 .bar { display: none; }
 
-@media (max-width: 860px) {
-  .hero .wrap, .troops .wrap, .reviews { grid-template-columns: minmax(0, 1fr); }
-  .crate { transform: none; }
-  .inside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plans, .steps { grid-template-columns: minmax(0, 1fr); }
-  .tag--best { order: -1; }
+@media (max-width: 900px) {
+  .hero .wrap, .troops-panel, .reviews, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3, .plans { grid-template-columns: minmax(0, 1fr); }
+  .plan--best { order: -1; }
+  .salute { border-left: 0; padding-left: 0; border-top: 1px solid rgba(230,227,207,.25); padding-top: 1.5rem; }
   .foot .wrap { grid-template-columns: minmax(0, 1fr); }
+  .facts .wrap { margin-inline: 0; }
 }
 @media (max-width: 640px) {
-  body { font-size: 1.0625rem; padding-bottom: 4.75rem; }
+  body { padding-bottom: 4.75rem; }
   .nav a:not(.btn) { display: none; }
   .facts .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fact:nth-child(3) { border-left: 0; }
   .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .inside { grid-template-columns: minmax(0, 1fr); }
+  .grid-4 { grid-template-columns: minmax(0, 1fr); }
   .guar { grid-template-columns: minmax(0, 1fr); justify-items: start; }
-  .stick { grid-template-columns: minmax(0, 1fr) 4.4rem; }
+  .stick { grid-template-columns: minmax(0, 1fr) 4.6rem; }
+  .cta-row .btn { flex: 1 1 auto; }
   .bar {
     display: flex; align-items: center; justify-content: space-between; gap: .75rem;
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-    background: #0f0a07; border-top: 2px solid var(--brass);
-    padding-top: .6rem;
-    padding-bottom: calc(.6rem + env(safe-area-inset-bottom, 0px));
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    background: rgba(14,12,10,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    padding-top: .65rem;
+    padding-bottom: calc(.65rem + env(safe-area-inset-bottom, 0px));
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
-  .bar span { font-family: var(--f-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; line-height: 1.2; font-size: .95rem; }
-  .bar span b { color: var(--brass); }
-  .bar .btn { padding: .6rem 1.1rem; font-size: 1rem; flex: none; }
+  .bar span { font-size: .85rem; line-height: 1.25; color: var(--muted); }
+  .bar span b { display: block; font-family: var(--f-display); font-weight: 800; font-size: 1.1rem; color: var(--bone); letter-spacing: -.01em; }
+  .bar .btn { padding: .7rem 1.2rem; flex: none; }
 }
 </style>
 <!--/PAGE-HEAD-->
@@ -360,14 +324,14 @@ h1, h2, h3 { text-wrap: balance; }
 <!--PAGE-BODY-->
 <div class="strip">
   <div class="wrap">
-    <span><b>21+</b> only</span>
-    <span>A portion of every crate supports <b>Cigars for Warriors</b></span>
+    <span>★ A portion of every crate supports Cigars for Warriors</span>
+    <span>21+ only</span>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top">Cigar Crate</a>
+    <a class="mark" href="#top"><i aria-hidden="true"></i>Cigar Crate</a>
     <nav class="nav" aria-label="Main">
       <a href="#crate">The crate</a>
       <a href="#plans">Plans</a>
@@ -382,29 +346,29 @@ h1, h2, h3 { text-wrap: balance; }
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="label">Monthly cigar club · Est. 2016 · Tennessee</p>
+        <p class="pill label">Monthly cigar club · Est. 2016</p>
         <h1>Four good cigars. Every month. <em>No junk.</em></h1>
         <p class="lede">Hand-picked premium sticks at your door. Big names and boutique blends, and you never get the same smoke twice.</p>
-        <div class="price-line">
-          <strong>From $42/mo</strong>
-          <span>About $10.50 a stick</span>
-        </div>
         <div class="cta-row">
           <a class="btn" href="https://www.cigarcrate.com/subscribe">Claim your crate</a>
           <a class="btn btn--ghost" href="#plans">See the plans</a>
         </div>
-        <p class="motto">No fluff. No filler. All quality.</p>
+        <p class="hero-meta">
+          <span>From <b>$42/mo</b></span>
+          <span>About <b>$10.50</b> a stick</span>
+          <span>Cancel anytime</span>
+        </p>
       </div>
 
-      <div class="crate" role="img" aria-label="An open wooden crate holding four cigars in different wrapper shades, from light Claro to dark Oscuro">
-        <div class="crate-rail"><span>Cigar Crate</span></div>
+      <div class="tray" role="img" aria-label="Four cigars in different wrapper shades, from light Claro to dark Oscuro">
+        <div class="tray-row"><span>The crate</span><b>4 ct · Ships monthly</b></div>
         <div class="bed">
           <div class="stick"><div class="cigar" style="--w:#b98a4e; --len:88%"></div><small>Claro</small></div>
           <div class="stick"><div class="cigar" style="--w:#8a5a2b; --len:100%"></div><small>Colorado</small></div>
           <div class="stick"><div class="cigar lit" style="--w:#57351b; --len:80%"></div><small>Maduro</small></div>
           <div class="stick"><div class="cigar" style="--w:#2e1c10; --len:94%"></div><small>Oscuro</small></div>
         </div>
-        <div class="crate-rail"><span>Standard issue · 4 ct · Ships monthly</span></div>
+        <div class="tray-row"><span>No fluff. No filler. All quality.</span><span class="price">from $42</span></div>
       </div>
     </div>
   </section>
@@ -425,23 +389,23 @@ h1, h2, h3 { text-wrap: balance; }
         <h2 class="h2">The four-cigar experience</h2>
         <p class="lede">Every month we pack four cigars worth your time. You do the smoking. We do the hunting.</p>
       </div>
-      <div class="inside">
-        <div>
+      <div class="grid-4">
+        <div class="card">
           <p class="label">Four sticks</p>
           <h3>Hand-picked by our team</h3>
           <p>Each cigar is chosen by the Cigar Crate team. Nothing lands in the crate because it was cheap to buy.</p>
         </div>
-        <div>
+        <div class="card">
           <p class="label">The mix</p>
           <h3>Favorites and boutique finds</h3>
           <p>Well-known premium cigars packed next to small-batch brands you would not have found on your own.</p>
         </div>
-        <div>
+        <div class="card">
           <p class="label">The range</p>
           <h3>Mild to full, sweet to smoky</h3>
           <p>Different strengths, flavor profiles and countries of origin, so your palate keeps moving.</p>
         </div>
-        <div>
+        <div class="card">
           <p class="label">The rule</p>
           <h3>Never the same cigar twice</h3>
           <p>Every shipment is completely different from the last one. That is the whole point.</p>
@@ -450,28 +414,31 @@ h1, h2, h3 { text-wrap: balance; }
     </div>
   </section>
 
-  <section class="band band--walnut" id="how">
+  <section class="band" id="how" style="padding-top:0">
     <div class="wrap">
       <div class="head">
         <p class="label">How it works</p>
         <h2 class="h2">Three steps. One of them is lighting up.</h2>
       </div>
-      <ol class="steps">
-        <li>
+      <ol class="grid-3 steps">
+        <li class="card">
+          <span class="num">01</span>
           <h3>Pick your plan</h3>
           <p>Go month to month, or prepay 6 or 12 months and pay less per crate. Sign-up is the only work you do.</p>
         </li>
-        <li>
+        <li class="card">
+          <span class="num">02</span>
           <h3>We pack your crate</h3>
           <p>Four cigars, picked for quality and variety, boxed up and shipped to your door.</p>
         </li>
-        <li>
+        <li class="card">
+          <span class="num">03</span>
           <h3>Cut, light, enjoy</h3>
           <p>Sit back and find your next favorite. A new lineup shows up next month.</p>
         </li>
       </ol>
       <p class="dates">
-        <span>Order by the <b>21st</b> to get next month's crate</span>
+        <span>Order by the <b>21st</b> for next month's crate</span>
         <span>Renewals bill on the <b>10th</b></span>
       </p>
     </div>
@@ -485,7 +452,7 @@ h1, h2, h3 { text-wrap: balance; }
         <p class="lede">Same four-cigar crate on every plan. The longer you commit, the less each stick costs.</p>
       </div>
       <div class="plans">
-        <article class="tag">
+        <article class="plan">
           <h3>Month to month</h3>
           <p class="amt"><b>$49.99</b><span>/ month</span></p>
           <p class="per">About $12.50 a stick</p>
@@ -496,8 +463,8 @@ h1, h2, h3 { text-wrap: balance; }
           </ul>
           <a class="btn btn--ink" href="https://www.cigarcrate.com/subscribe">Start monthly</a>
         </article>
-        <article class="tag tag--best">
-          <span class="stamp">Best price</span>
+        <article class="plan plan--best">
+          <span class="badge">Best price</span>
           <h3>12 months</h3>
           <p class="amt"><b>$42</b><span>/ month, prepaid</span></p>
           <p class="per">About $10.50 a stick</p>
@@ -508,7 +475,7 @@ h1, h2, h3 { text-wrap: balance; }
           </ul>
           <a class="btn" href="https://www.cigarcrate.com/subscribe">Get 12 months</a>
         </article>
-        <article class="tag">
+        <article class="plan">
           <h3>6 months</h3>
           <p class="amt"><b>$45</b><span>/ month, prepaid</span></p>
           <p class="per">About $11.25 a stick</p>
@@ -524,27 +491,29 @@ h1, h2, h3 { text-wrap: balance; }
     </div>
   </section>
 
-  <section class="band troops" id="troops">
+  <section class="band" id="troops">
     <div class="wrap">
-      <div class="copy">
-        <p class="label">Support our troops</p>
-        <h2 class="h2">Every crate sends a cigar downrange</h2>
-        <p>A portion of our proceeds is donated to Cigars for Warriors. Their mission is to get premium cigars and accessories into the hands of our troops.</p>
-        <p>It gives the men and women who serve a well-earned moment to sit down, light up and relax. Your membership helps pay for it.</p>
-        <div class="cta-row">
-          <a class="btn" href="https://www.cigarcrate.com/subscribe">Join and give back</a>
-          <a class="btn btn--ghost" href="https://www.cigarsforwarriors.org/" rel="noopener">About Cigars for Warriors</a>
+      <div class="troops-panel">
+        <div class="copy">
+          <p class="label">Support our troops</p>
+          <h2 class="h2">Every crate sends a cigar downrange</h2>
+          <p>A portion of our proceeds is donated to Cigars for Warriors. Their mission is to get premium cigars and accessories into the hands of our troops.</p>
+          <p>It gives the men and women who serve a well-earned moment to sit down, light up and relax. Your membership helps pay for it.</p>
+          <div class="cta-row">
+            <a class="btn" href="https://www.cigarcrate.com/subscribe">Join and give back</a>
+            <a class="btn btn--ghost" href="https://www.cigarsforwarriors.org/" rel="noopener">About Cigars for Warriors</a>
+          </div>
         </div>
-      </div>
-      <div class="stencil-block" aria-hidden="true">
-        <span class="stars">★ ★ ★</span>
-        <span class="big">They earned a good smoke</span>
-        <span class="small">Proud supporter of Cigars for Warriors</span>
+        <div class="salute" aria-hidden="true">
+          <span class="stars">★★★</span>
+          <span class="big">They earned a good smoke.</span>
+          <span class="small">Proud supporter of Cigars for Warriors</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band band--walnut" id="guarantee">
+  <section class="band" id="guarantee" style="padding-top:0">
     <div class="wrap">
       <div class="guar">
         <div class="seal" aria-hidden="true"><b>100%</b><span>Discovery<br>Guarantee</span></div>
@@ -557,8 +526,10 @@ h1, h2, h3 { text-wrap: balance; }
 
       <div class="reviews">
         <blockquote class="quote quote--lead">
-          <p>“I keep renewing my Cigar Crate for the quality, size of cigars, and the timely manner in which I receive them being located in Australia.”</p>
-          <p>“‘No Fluff. No Fillers. All Quality’ is exactly what you get!”</p>
+          <div>
+            <p>“I keep renewing my Cigar Crate for the quality, size of cigars, and the timely manner in which I receive them being located in Australia.”</p>
+            <p>“‘No Fluff. No Fillers. All Quality’ is exactly what you get!”</p>
+          </div>
           <footer>Liam, Australia · four-time 6-month member</footer>
         </blockquote>
         <div class="quote-stack">
@@ -579,11 +550,12 @@ h1, h2, h3 { text-wrap: balance; }
     </div>
   </section>
 
-  <section class="band" id="faq">
-    <div class="wrap">
+  <section class="band" id="faq" style="padding-top:0">
+    <div class="wrap faq-grid">
       <div class="head">
         <p class="label">FAQ</p>
         <h2 class="h2">Straight answers</h2>
+        <p class="lede">Still have a question? Call or text 865-548-5569.</p>
       </div>
       <div class="faq">
         <details open>
@@ -620,7 +592,7 @@ h1, h2, h3 { text-wrap: balance; }
 
   <section class="band close">
     <div class="wrap">
-      <h2 class="h2">Your next four are waiting</h2>
+      <h2 class="h2">Your next four are waiting.</h2>
       <p>Four premium cigars a month, from $42. Order by the 21st and you are in the next shipment.</p>
       <a class="btn" href="https://www.cigarcrate.com/subscribe">Claim your crate</a>
     </div>
@@ -646,7 +618,7 @@ h1, h2, h3 { text-wrap: balance; }
 </footer>
 
 <div class="bar">
-  <span>4 cigars a month<br><b>from $42</b></span>
+  <span>4 cigars a month<b>from $42</b></span>
   <a class="btn" href="https://www.cigarcrate.com/subscribe">Claim your crate</a>
 </div>
 <!--/PAGE-BODY-->
