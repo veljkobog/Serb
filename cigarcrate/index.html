@@ -318,6 +318,25 @@ h1, h2, h3 { text-wrap: balance; }
   .bar .btn { padding: .7rem 1.2rem; flex: none; }
 }
 
+/* ---------- brands, value math, gift, discount ---------- */
+.brands { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 2rem; margin-bottom: 1.5rem; padding-block: 1.1rem; border-block: 1px solid var(--line); }
+.brands ul { display: flex; flex-wrap: wrap; gap: .4rem 2rem; list-style: none; margin: 0; padding: 0; }
+.brands li { font-family: var(--f-display); font-size: clamp(1.3rem, 2.6vw, 1.8rem); line-height: 1.1; color: var(--bone); }
+.math { margin-top: 1rem; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.5rem, 4vw, 2.75rem); }
+.math > div { display: grid; gap: .6rem; min-width: 0; }
+.math .fig { font-family: var(--f-display); font-size: clamp(2.8rem, 7vw, 4.75rem); line-height: 1; color: var(--muted); display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; font-variant-numeric: tabular-nums; }
+.math .fig span { font-family: var(--f-body); font-size: 1rem; line-height: 1.4; color: var(--muted); }
+.math .fig--ember { color: var(--ember); }
+.math .vs { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .5rem .8rem; }
+.gift { margin-top: 1.5rem; font-size: 1.05rem; }
+.gift + .fine { margin-top: .6rem; }
+.salute .discount { font-size: 1rem; line-height: 1.5; border-top: 1px solid rgba(230,227,207,.25); padding-top: 1rem; overflow-wrap: anywhere; }
+.salute .discount b { color: var(--brass); }
+@media (max-width: 640px) {
+  .math { grid-template-columns: minmax(0, 1fr); }
+  .math .vs { justify-self: start; }
+}
+
 /* ---------- type roles ---------- */
 .hero h1, .h2, .fact b, .plan .amt b, .salute .big, .seal b, .guar h3, .quote--lead p, .close .h2, .tray-row .price, .mark, .card .num {
   font-family: var(--f-display); font-weight: 400; font-stretch: normal; letter-spacing: -.012em;
@@ -345,7 +364,8 @@ h1, h2, h3 { text-wrap: balance; }
 <!--PAGE-BODY-->
 <div class="strip">
   <div class="wrap">
-    <span>★ A portion of every crate supports Cigars for Warriors</span>
+    <span>★ Supporting Cigars for Warriors</span>
+    <span>Military discount available</span>
     <span>21+ only</span>
   </div>
 </div>
@@ -369,7 +389,7 @@ h1, h2, h3 { text-wrap: balance; }
       <div class="hero-copy">
         <p class="pill label">Monthly cigar club · Est. 2016</p>
         <h1>Four good cigars. Every month. <em>No junk.</em></h1>
-        <p class="lede">Hand-picked premium sticks at your door. Big names and boutique blends, hand-picked every month.</p>
+        <p class="lede">Premium sticks that easily run $15 or more at your local cigar shop, hand-picked and at your door from $10.50 each.</p>
         <div class="cta-row">
           <a class="btn" href="https://www.cigarcrate.com/subscribe">Claim your crate</a>
           <a class="btn btn--ghost" href="#plans">See the plans</a>
@@ -377,6 +397,7 @@ h1, h2, h3 { text-wrap: balance; }
         <p class="hero-meta">
           <span>From <b>$42/mo</b></span>
           <span>About <b>$10.50</b> a stick</span>
+          <span>Plus shipping</span>
           <span>Cancel anytime</span>
         </p>
       </div>
@@ -398,8 +419,8 @@ h1, h2, h3 { text-wrap: balance; }
     <div class="wrap">
       <div class="fact"><b>4</b><span>Cigars in every crate</span></div>
       <div class="fact"><b>$10.50</b><span>A stick on the 12-month plan</span></div>
-      <div class="fact"><b>100%</b><span>First-crate money-back guarantee</span></div>
-      <div class="fact"><b>2016</b><span>Shipping crates since</span></div>
+      <div class="fact"><b>1,000s</b><span>Of crates shipped since 2016</span></div>
+      <div class="fact"><b>1st week</b><span>Your crate lands every month</span></div>
     </div>
   </div>
 
@@ -410,6 +431,15 @@ h1, h2, h3 { text-wrap: balance; }
         <h2 class="h2">The four-cigar experience</h2>
         <p class="lede">Every month we pack four cigars worth your time. You do the smoking. We do the hunting.</p>
       </div>
+      <div class="brands">
+        <span class="label">Brands we have shipped</span>
+        <ul>
+          <li>Padrón</li>
+          <li>Oliva</li>
+          <li>Foundation</li>
+          <li>My Father</li>
+        </ul>
+      </div>
       <div class="grid-4">
         <div class="card">
           <p class="label">Four sticks</p>
@@ -419,7 +449,7 @@ h1, h2, h3 { text-wrap: balance; }
         <div class="card">
           <p class="label">The mix</p>
           <h3>Favorites and boutique finds</h3>
-          <p>Well-known premium cigars packed next to small-batch brands you would not have found on your own.</p>
+          <p>Names like Padrón and My Father packed next to small-batch brands you would not have found on your own.</p>
         </div>
         <div class="card">
           <p class="label">The range</p>
@@ -427,9 +457,20 @@ h1, h2, h3 { text-wrap: balance; }
           <p>Different strengths, flavor profiles and countries of origin, so your palate keeps moving.</p>
         </div>
         <div class="card">
-          <p class="label">The price</p>
-          <h3>From $10.50 a stick</h3>
-          <p>Four premium cigars for $42 to $49.99 a month, depending on the plan you pick.</p>
+          <p class="label">Your vote</p>
+          <h3>Favorites come back</h3>
+          <p>When a cigar shows up again, it is because members voted for it and told us they wanted more.</p>
+        </div>
+      </div>
+      <div class="math">
+        <div>
+          <p class="label">At your local cigar shop</p>
+          <p class="fig">$15+<span>a stick</span></p>
+        </div>
+        <span class="vs" aria-hidden="true">vs</span>
+        <div>
+          <p class="label">In your crate</p>
+          <p class="fig fig--ember">$10.50<span>a stick on the 12-month plan, plus shipping</span></p>
         </div>
       </div>
     </div>
@@ -450,16 +491,17 @@ h1, h2, h3 { text-wrap: balance; }
         <li class="card">
           <span class="num">02</span>
           <h3>We pack your crate</h3>
-          <p>Four cigars, picked for quality and variety, boxed up and shipped to your door.</p>
+          <p>Four cigars, picked for quality and variety, in a plain cardboard box. We spend the money on the cigars, not the packaging.</p>
         </li>
         <li class="card">
           <span class="num">03</span>
           <h3>Cut, light, enjoy</h3>
-          <p>Sit back and find your next favorite. Another crate shows up next month.</p>
+          <p>Sit back and find your next favorite. Another crate lands the first week of next month.</p>
         </li>
       </ol>
       <p class="dates">
         <span>Order by the <b>21st</b> for next month's crate</span>
+        <span>Crates arrive the <b>first week</b> of the month</span>
         <span>Renewals bill on the <b>10th</b></span>
       </p>
     </div>
@@ -508,7 +550,8 @@ h1, h2, h3 { text-wrap: balance; }
           <a class="btn btn--ink" href="https://www.cigarcrate.com/subscribe">Get 6 months</a>
         </article>
       </div>
-      <p class="fine">Subscriptions renew automatically until you cancel. You must be 21 or older to order. Your first month is refundable under the Discovery Guarantee.</p>
+      <p class="gift"><b>Buying for someone else?</b> Gift subscriptions are available at checkout.</p>
+      <p class="fine">Prices do not include shipping, which is added at checkout. Subscriptions renew automatically until you cancel. You must be 21 or older to order. Your first month is refundable under the Discovery Guarantee.</p>
     </div>
   </section>
 
@@ -517,18 +560,19 @@ h1, h2, h3 { text-wrap: balance; }
       <div class="troops-panel">
         <div class="copy">
           <p class="label">Support our troops</p>
-          <h2 class="h2">Every crate sends a cigar downrange</h2>
-          <p>A portion of our proceeds is donated to Cigars for Warriors. Their mission is to get premium cigars and accessories into the hands of our troops.</p>
+          <h2 class="h2">Good cigars for the people who serve</h2>
+          <p>A portion of our proceeds goes to Cigars for Warriors, and we donate cigars every year. Their mission is to get premium cigars and accessories into the hands of our troops.</p>
           <p>It gives the men and women who serve a well-earned moment to sit down, light up and relax. Your membership helps pay for it.</p>
           <div class="cta-row">
             <a class="btn" href="https://www.cigarcrate.com/subscribe">Join and give back</a>
             <a class="btn btn--ghost" href="https://www.cigarsforwarriors.org/" rel="noopener">About Cigars for Warriors</a>
           </div>
         </div>
-        <div class="salute" aria-hidden="true">
+        <div class="salute">
           <span class="stars">★★★</span>
           <span class="big">They earned a good smoke.</span>
           <span class="small">Proud supporter of Cigars for Warriors</span>
+          <span class="discount"><b>Military discount.</b> Served or serving? Ask us before you check out: 865-548-5569 or thecigarcrate@gmail.com.</span>
         </div>
       </div>
     </div>
@@ -576,7 +620,7 @@ h1, h2, h3 { text-wrap: balance; }
       <div class="head">
         <p class="label">FAQ</p>
         <h2 class="h2">Straight answers</h2>
-        <p class="lede">Still have a question? Call or text 865-548-5569.</p>
+        <p class="lede">Still have a question? Call 865-548-5569.</p>
       </div>
       <div class="faq">
         <details open>
@@ -584,8 +628,28 @@ h1, h2, h3 { text-wrap: balance; }
           <p>The Cigar Crate team picks each one. Every shipment mixes high-quality, well-known cigars with boutique brands that stand out to us. We never want you second-guessing the value you get from month to month.</p>
         </details>
         <details>
-          <summary>When does my crate ship?</summary>
-          <p>Order by the 21st to get next month's crate. Orders placed after the 21st ship the month after.</p>
+          <summary>Will I get repeat cigars?</summary>
+          <p>Sometimes. Repeats are decided by member votes and feedback, so a cigar only comes back when members ask for it.</p>
+        </details>
+        <details>
+          <summary>When does my crate arrive?</summary>
+          <p>Crates arrive the first week of every month. Order by the 21st to get next month's crate. Orders placed after the 21st ship the month after.</p>
+        </details>
+        <details>
+          <summary>Is shipping included?</summary>
+          <p>No. Shipping is added at checkout.</p>
+        </details>
+        <details>
+          <summary>What does it come in?</summary>
+          <p>A plain cardboard box. We put the money into the cigars, not the packaging.</p>
+        </details>
+        <details>
+          <summary>Can I send it as a gift?</summary>
+          <p>Yes. Gift subscriptions are available at checkout.</p>
+        </details>
+        <details>
+          <summary>Do you offer a military discount?</summary>
+          <p>Yes. Ask us before you check out. Call 865-548-5569 or email thecigarcrate@gmail.com.</p>
         </details>
         <details>
           <summary>When will I be billed?</summary>
