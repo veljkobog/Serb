@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--PAGE-HEAD-->
+<title>Cigar Crate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Four hand-picked premium cigars at your door every month. From $42 a month. A portion of every crate supports Cigars for Warriors.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Stardos+Stencil:wght@400;700&family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<style>
+/* Layout: a packed shipping crate. Dark walnut bands carry the story, one kraft-paper band
+   carries the price tags, one olive-drab band carries the troops. Stencil type only where a
+   crate would be stencilled. */
+:root {
+  color-scheme: dark;
+  --char: #17110c;        /* charred walnut, page ground */
+  --walnut: #231911;      /* raised band */
+  --plank: #3b2a1b;       /* crate wood */
+  --plank-hi: #5a412a;
+  --leaf: #8a5a2b;        /* tobacco leaf */
+  --brass: #c9a35a;       /* cigar band, rules */
+  --ember: #e2632a;       /* the lit end: calls to action only */
+  --ember-hot: #f08a3c;
+  --kraft: #d9c29c;       /* shipping-tag paper */
+  --kraft-deep: #c4a97e;
+  --kraft-ink: #2a1d12;
+  --olive: #3d452b;       /* olive drab */
+  --olive-deep: #2b311e;
+  --bone: #efe4cf;        /* text on dark */
+  --muted: #b9a88b;
+  --line: rgba(201, 163, 90, .28);
+
+  --f-stencil: "Stardos Stencil", "Rockwell", "Courier New", serif;
+  --f-body: "Zilla Slab", "Rockwell", Georgia, serif;
+  --f-label: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.55' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--char);
+  color: var(--bone);
+  font-family: var(--f-body);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--ember-hot); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.band { padding-block: clamp(3.25rem, 7vw, 5.5rem); }
+.band--walnut { background: var(--walnut) var(--grain); background-size: 600px 300px; }
+
+.label {
+  font-family: var(--f-label);
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.h2 {
+  font-family: var(--f-stencil);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.6vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.lede { color: var(--muted); max-width: 60ch; }
+.head { display: grid; gap: .75rem; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  font-family: var(--f-label); font-weight: 700; font-size: 1.15rem;
+  letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+  padding: .85rem 1.6rem;
+  background: var(--ember); color: var(--char);
+  border: 2px solid var(--ember);
+  border-radius: 3px;
+  transition: background .15s, transform .15s;
+}
+.btn:hover { background: var(--ember-hot); border-color: var(--ember-hot); transform: translateY(-1px); }
+.btn--ghost { background: transparent; color: var(--bone); border-color: var(--line); }
+.btn--ghost:hover { background: rgba(201,163,90,.12); border-color: var(--brass); }
+.btn--ink { background: var(--kraft-ink); border-color: var(--kraft-ink); color: var(--kraft); }
+.btn--ink:hover { background: var(--char); border-color: var(--char); }
+
+/* ---------- top strip + header ---------- */
+.strip {
+  background: var(--olive-deep);
+  font-family: var(--f-label); font-weight: 600; font-size: .9rem;
+  letter-spacing: .14em; text-transform: uppercase;
+}
+.strip .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; padding-block: .5rem; text-align: center; }
+.strip b { color: var(--brass); font-weight: 700; }
+
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1rem; }
+.mark {
+  font-family: var(--f-stencil); font-weight: 700; font-size: 1.6rem; letter-spacing: .08em;
+  text-transform: uppercase; text-decoration: none; line-height: 1;
+  border: 2px solid var(--brass); padding: .35rem .6rem .25rem; color: var(--bone);
+}
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
+.nav a {
+  font-family: var(--f-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  font-size: 1rem; text-decoration: none; color: var(--muted); padding-block: .35rem;
+}
+.nav a:hover { color: var(--bone); }
+.nav .btn { color: var(--char); font-size: 1rem; padding: .55rem 1.1rem; }
+
+/* ---------- hero ---------- */
+.hero { background: var(--char) var(--grain); background-size: 600px 300px; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.hero-copy { display: grid; gap: 1.25rem; min-width: 0; }
+.hero h1 {
+  font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(2.7rem, 7.4vw, 5.2rem); line-height: .96; letter-spacing: .01em;
+}
+.hero h1 em { font-style: normal; color: var(--ember); }
+.hero .lede { font-size: 1.25rem; color: var(--bone); max-width: 34ch; }
+.price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; }
+.price-line strong { font-family: var(--f-stencil); font-size: 2.4rem; line-height: 1; color: var(--brass); font-variant-numeric: tabular-nums; }
+.price-line span { font-family: var(--f-label); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.motto { font-family: var(--f-label); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-size: .95rem; }
+
+/* the crate */
+.crate {
+  min-width: 0;
+  background: var(--plank) var(--grain); background-size: 420px 160px;
+  border: 3px solid #1b130c;
+  box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,220,160,.06);
+  padding: 14px; border-radius: 4px;
+  transform: rotate(-1.2deg);
+}
+.crate-rail {
+  display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+  font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+  color: #17100a; font-size: clamp(.95rem, 2vw, 1.2rem);
+  padding: .5rem .75rem; background: linear-gradient(180deg, var(--plank-hi), #4a3523);
+  border: 2px solid #1b130c; position: relative;
+}
+.crate-rail::before, .crate-rail::after {
+  content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 35%, #9a9a94, #2c2c2a 70%);
+}
+.crate-rail span { flex: 1; text-align: center; min-width: 0; }
+.bed {
+  margin-block: 12px;
+  background: linear-gradient(180deg, #0c0806, #150e09);
+  box-shadow: inset 0 10px 24px rgba(0,0,0,.8);
+  border: 2px solid #1b130c;
+  padding: clamp(14px, 3vw, 24px) clamp(12px, 2.5vw, 20px);
+  display: grid; gap: clamp(12px, 2.4vw, 18px);
+}
+.stick { display: grid; grid-template-columns: minmax(0, 1fr) 5.2rem; align-items: center; gap: .75rem; }
+.stick small { font-family: var(--f-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-size: .85rem; }
+.cigar {
+  --w: #8a5a2b;
+  height: clamp(26px, 4.6vw, 36px);
+  width: var(--len, 100%);
+  border-radius: 999px 5px 5px 999px;
+  background:
+    repeating-linear-gradient(115deg, rgba(0,0,0,.09) 0 2px, transparent 2px 46px),
+    linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 38%, rgba(0,0,0,.42)),
+    var(--w);
+  position: relative;
+  box-shadow: 0 6px 10px rgba(0,0,0,.6);
+}
+.cigar::before { /* the band */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 15%; width: clamp(26px, 5vw, 40px);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.3), transparent 40%, rgba(0,0,0,.35)),
+    linear-gradient(90deg, var(--brass) 0 14%, #7d1d14 14% 86%, var(--brass) 86%);
+}
+.cigar::after { /* the foot */
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 7px; border-radius: 0 5px 5px 0;
+  background: repeating-linear-gradient(0deg, #5b3d22 0 2px, #2c1c0f 2px 4px);
+}
+.cigar.lit::after {
+  width: 9px;
+  background: radial-gradient(circle at 70% 50%, #ffd27a, var(--ember) 45%, #7a2a0c 90%);
+  box-shadow: 0 0 14px 3px rgba(226, 99, 42, .65);
+  animation: draw 3.6s ease-in-out infinite;
+}
+@keyframes draw { 0%, 100% { box-shadow: 0 0 10px 2px rgba(226,99,42,.45); } 50% { box-shadow: 0 0 22px 6px rgba(240,138,60,.85); } }
+@media (prefers-reduced-motion: reduce) { .cigar.lit::after { animation: none; } .btn { transition: none; } }
+
+/* ---------- facts ---------- */
+.facts { border-block: 1px solid var(--line); background: var(--char); }
+.facts .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fact { padding: 1.4rem 1rem; text-align: center; border-left: 1px solid var(--line); display: grid; gap: .2rem; }
+.fact:first-child { border-left: 0; }
+.fact b { font-family: var(--f-stencil); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1; color: var(--brass); font-variant-numeric: tabular-nums; }
+.fact span { font-family: var(--f-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-size: .9rem; }
+
+/* ---------- what's in the crate ---------- */
+.inside { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.inside > div { background: var(--char); padding: 1.5rem 1.25rem; display: grid; gap: .5rem; align-content: start; min-width: 0; }
+.inside h3 { font-family: var(--f-body); font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
+.inside p { color: var(--muted); font-size: 1.05rem; }
+
+/* ---------- how it works ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; gap: .6rem; align-content: start; border-top: 3px solid var(--brass); padding-top: 1rem; min-width: 0; }
+.steps li::before { content: "0" counter(s); font-family: var(--f-stencil); font-size: 2.6rem; line-height: 1; color: var(--ember); }
+.steps h3 { font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+.steps p { color: var(--muted); }
+.dates { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-family: var(--f-label); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--bone); }
+.dates b { color: var(--brass); }
+
+/* ---------- plans (kraft band) ---------- */
+.plans-band { background: linear-gradient(rgba(217,194,156,.82), rgba(217,194,156,.82)), var(--grain), var(--kraft); background-size: auto, 700px 500px, auto; color: var(--kraft-ink); }
+.plans-band .label { color: #7a3d14; }
+.plans-band .lede { color: #4d3a26; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); align-items: stretch; }
+.tag {
+  position: relative; min-width: 0;
+  background: #ead8b6; border: 2px solid var(--kraft-ink);
+  padding: 3.25rem 1.5rem 1.5rem; display: grid; gap: .9rem; align-content: start;
+  grid-template-rows: auto auto auto 1fr auto;
+  box-shadow: 6px 6px 0 rgba(42, 29, 18, .28);
+}
+.tag::before { /* punched hole */
+  content: ""; position: absolute; top: 1rem; left: 50%; width: 20px; height: 20px; margin-left: -10px;
+  border-radius: 50%; background: var(--kraft); border: 2px solid var(--kraft-ink);
+  box-shadow: inset 0 2px 3px rgba(0,0,0,.35);
+}
+.tag h3 { font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase; font-size: 1.5rem; letter-spacing: .04em; line-height: 1.1; }
+.tag .amt { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
+.tag .amt b { font-family: var(--f-stencil); font-size: clamp(2.8rem, 6vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.tag .amt span { font-family: var(--f-label); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.tag .per { font-family: var(--f-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #7a3d14; }
+.tag ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; align-content: start; border-top: 2px dashed rgba(42,29,18,.4); padding-top: .9rem; font-size: 1.05rem; }
+.tag li { padding-left: 1.3rem; position: relative; }
+.tag li::before { content: ""; position: absolute; left: 0; top: .55em; width: .6rem; height: .28rem; background: var(--kraft-ink); }
+.tag .btn { width: 100%; }
+.tag--best { background: var(--kraft-ink); color: var(--kraft); border-color: var(--kraft-ink); }
+.tag--best::before { background: var(--kraft); }
+.tag--best .per { color: var(--ember-hot); }
+.tag--best ul { border-top-color: rgba(217,194,156,.4); }
+.tag--best li::before { background: var(--brass); }
+.stamp {
+  position: absolute; top: .9rem; right: .9rem; transform: rotate(6deg);
+  font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .95rem;
+  color: var(--ember-hot); border: 2px solid var(--ember-hot); padding: .1rem .5rem 0; line-height: 1.4;
+}
+.fine { margin-top: 1.75rem; font-size: 1rem; color: #4d3a26; max-width: 75ch; }
+
+/* ---------- troops (olive band) ---------- */
+.troops { background: var(--olive) var(--grain); background-size: 600px 300px; }
+.troops .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.troops .copy { display: grid; gap: 1.1rem; min-width: 0; }
+.troops .label { color: var(--kraft); }
+.troops p { max-width: 56ch; }
+.stencil-block {
+  min-width: 0; border: 3px solid var(--kraft); padding: clamp(1.25rem, 3vw, 2rem);
+  font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase; color: var(--kraft);
+  display: grid; gap: .6rem; text-align: center;
+}
+.stencil-block .stars { letter-spacing: .5em; font-size: 1.2rem; padding-left: .5em; }
+.stencil-block .big { font-size: clamp(1.9rem, 4.4vw, 2.9rem); line-height: 1; letter-spacing: .03em; }
+.stencil-block .small { font-family: var(--f-label); font-weight: 600; letter-spacing: .18em; font-size: .95rem; }
+
+/* ---------- guarantee + reviews ---------- */
+.guar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: center; border: 1px solid var(--line); padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--char); }
+.seal {
+  width: clamp(110px, 18vw, 150px); aspect-ratio: 1; border-radius: 50%;
+  border: 3px double var(--brass); display: grid; place-content: center; text-align: center; gap: .1rem;
+  color: var(--brass); font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase;
+}
+.seal b { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1; }
+.seal span { font-family: var(--f-label); font-weight: 700; letter-spacing: .14em; font-size: .8rem; }
+.guar .copy { display: grid; gap: .6rem; min-width: 0; }
+.guar h3 { font-family: var(--f-stencil); font-weight: 700; text-transform: uppercase; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; }
+.guar p { color: var(--muted); max-width: 62ch; }
+
+.reviews { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.quote { margin: 0; display: grid; gap: .9rem; align-content: start; min-width: 0; }
+.quote p { font-style: italic; font-weight: 500; }
+.quote--lead p { font-size: clamp(1.3rem, 2.6vw, 1.65rem); line-height: 1.4; }
+.quote footer { font-family: var(--f-label); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); font-size: .95rem; }
+.quote-stack { display: grid; gap: 1.5rem; align-content: start; min-width: 0; }
+.quote-stack .quote { border-left: 3px solid var(--leaf); padding-left: 1rem; }
+
+/* ---------- faq ---------- */
+.faq { display: grid; gap: 0; max-width: 820px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 1.1rem 2.5rem 1.1rem 0; position: relative;
+  font-weight: 700; font-size: 1.25rem; line-height: 1.3;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: .25rem; top: .85rem; font-family: var(--f-label); font-size: 1.8rem; line-height: 1; color: var(--ember); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--muted); padding-bottom: 1.25rem; max-width: 66ch; }
+
+/* ---------- close + footer ---------- */
+.close { background: var(--char) var(--grain); background-size: 600px 300px; text-align: center; border-top: 1px solid var(--line); }
+.close .wrap { display: grid; gap: 1.25rem; justify-items: center; }
+.close .h2 { font-size: clamp(2.2rem, 6vw, 4rem); }
+.close p { color: var(--muted); max-width: 46ch; }
+
+.foot { background: #0f0a07; border-top: 1px solid var(--line); font-size: 1rem; color: var(--muted); }
+.foot .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; padding-block: 2.5rem; }
+.foot h3 { font-family: var(--f-label); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .95rem; color: var(--brass); margin-bottom: .5rem; }
+.foot p { overflow-wrap: anywhere; }
+.foot .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1.25rem; font-size: .95rem; }
+
+/* phone order bar */
+.bar { display: none; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .troops .wrap, .reviews { grid-template-columns: minmax(0, 1fr); }
+  .crate { transform: none; }
+  .inside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans, .steps { grid-template-columns: minmax(0, 1fr); }
+  .tag--best { order: -1; }
+  .foot .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  body { font-size: 1.0625rem; padding-bottom: 4.75rem; }
+  .nav a:not(.btn) { display: none; }
+  .facts .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(3) { border-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .inside { grid-template-columns: minmax(0, 1fr); }
+  .guar { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .stick { grid-template-columns: minmax(0, 1fr) 4.4rem; }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: #0f0a07; border-top: 2px solid var(--brass);
+    padding-top: .6rem;
+    padding-bottom: calc(.6rem + env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .bar span { font-family: var(--f-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; line-height: 1.2; font-size: .95rem; }
+  .bar span b { color: var(--brass); }
+  .bar .btn { padding: .6rem 1.1rem; font-size: 1rem; flex: none; }
+}
+</style>
+<!--/PAGE-HEAD-->
+</head>
+<body>
+<!--PAGE-BODY-->
+<div class="strip">
+  <div class="wrap">
+    <span><b>21+</b> only</span>
+    <span>A portion of every crate supports <b>Cigars for Warriors</b></span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Cigar Crate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#crate">The crate</a>
+      <a href="#plans">Plans</a>
+      <a href="#troops">Our troops</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="https://www.cigarcrate.com/subscribe">Join</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="label">Monthly cigar club · Est. 2016 · Tennessee</p>
+        <h1>Four good cigars. Every month. <em>No junk.</em></h1>
+        <p class="lede">Hand-picked premium sticks at your door. Big names and boutique blends, and you never get the same smoke twice.</p>
+        <div class="price-line">
+          <strong>From $42/mo</strong>
+          <span>About $10.50 a stick</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="https://www.cigarcrate.com/subscribe">Claim your crate</a>
+          <a class="btn btn--ghost" href="#plans">See the plans</a>
+        </div>
+        <p class="motto">No fluff. No filler. All quality.</p>
+      </div>
+
+      <div class="crate" role="img" aria-label="An open wooden crate holding four cigars in different wrapper shades, from light Claro to dark Oscuro">
+        <div class="crate-rail"><span>Cigar Crate</span></div>
+        <div class="bed">
+          <div class="stick"><div class="cigar" style="--w:#b98a4e; --len:88%"></div><small>Claro</small></div>
+          <div class="stick"><div class="cigar" style="--w:#8a5a2b; --len:100%"></div><small>Colorado</small></div>
+          <div class="stick"><div class="cigar lit" style="--w:#57351b; --len:80%"></div><small>Maduro</small></div>
+          <div class="stick"><div class="cigar" style="--w:#2e1c10; --len:94%"></div><small>Oscuro</small></div>
+        </div>
+        <div class="crate-rail"><span>Standard issue · 4 ct · Ships monthly</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b>4</b><span>Cigars in every crate</span></div>
+      <div class="fact"><b>$10.50</b><span>A stick on the 12-month plan</span></div>
+      <div class="fact"><b>0</b><span>Repeat cigars, ever</span></div>
+      <div class="fact"><b>2016</b><span>Shipping crates since</span></div>
+    </div>
+  </div>
+
+  <section class="band" id="crate">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">What's in the crate</p>
+        <h2 class="h2">The four-cigar experience</h2>
+        <p class="lede">Every month we pack four cigars worth your time. You do the smoking. We do the hunting.</p>
+      </div>
+      <div class="inside">
+        <div>
+          <p class="label">Four sticks</p>
+          <h3>Hand-picked by our team</h3>
+          <p>Each cigar is chosen by the Cigar Crate team. Nothing lands in the crate because it was cheap to buy.</p>
+        </div>
+        <div>
+          <p class="label">The mix</p>
+          <h3>Favorites and boutique finds</h3>
+          <p>Well-known premium cigars packed next to small-batch brands you would not have found on your own.</p>
+        </div>
+        <div>
+          <p class="label">The range</p>
+          <h3>Mild to full, sweet to smoky</h3>
+          <p>Different strengths, flavor profiles and countries of origin, so your palate keeps moving.</p>
+        </div>
+        <div>
+          <p class="label">The rule</p>
+          <h3>Never the same cigar twice</h3>
+          <p>Every shipment is completely different from the last one. That is the whole point.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--walnut" id="how">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">How it works</p>
+        <h2 class="h2">Three steps. One of them is lighting up.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Pick your plan</h3>
+          <p>Go month to month, or prepay 6 or 12 months and pay less per crate. Sign-up is the only work you do.</p>
+        </li>
+        <li>
+          <h3>We pack your crate</h3>
+          <p>Four cigars, picked for quality and variety, boxed up and shipped to your door.</p>
+        </li>
+        <li>
+          <h3>Cut, light, enjoy</h3>
+          <p>Sit back and find your next favorite. A new lineup shows up next month.</p>
+        </li>
+      </ol>
+      <p class="dates">
+        <span>Order by the <b>21st</b> to get next month's crate</span>
+        <span>Renewals bill on the <b>10th</b></span>
+      </p>
+    </div>
+  </section>
+
+  <section class="band plans-band" id="plans">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Choose your plan</p>
+        <h2 class="h2">Good cigars at a fair price</h2>
+        <p class="lede">Same four-cigar crate on every plan. The longer you commit, the less each stick costs.</p>
+      </div>
+      <div class="plans">
+        <article class="tag">
+          <h3>Month to month</h3>
+          <p class="amt"><b>$49.99</b><span>/ month</span></p>
+          <p class="per">About $12.50 a stick</p>
+          <ul>
+            <li>4 premium cigars every month</li>
+            <li>Pay as you go</li>
+            <li>Cancel anytime</li>
+          </ul>
+          <a class="btn btn--ink" href="https://www.cigarcrate.com/subscribe">Start monthly</a>
+        </article>
+        <article class="tag tag--best">
+          <span class="stamp">Best price</span>
+          <h3>12 months</h3>
+          <p class="amt"><b>$42</b><span>/ month, prepaid</span></p>
+          <p class="per">About $10.50 a stick</p>
+          <ul>
+            <li>4 premium cigars every month</li>
+            <li>2 bonus cigars in your first crate</li>
+            <li>Lowest price per crate</li>
+          </ul>
+          <a class="btn" href="https://www.cigarcrate.com/subscribe">Get 12 months</a>
+        </article>
+        <article class="tag">
+          <h3>6 months</h3>
+          <p class="amt"><b>$45</b><span>/ month, prepaid</span></p>
+          <p class="per">About $11.25 a stick</p>
+          <ul>
+            <li>4 premium cigars every month</li>
+            <li>1 bonus cigar in your first crate</li>
+            <li>Save about $5 a crate</li>
+          </ul>
+          <a class="btn btn--ink" href="https://www.cigarcrate.com/subscribe">Get 6 months</a>
+        </article>
+      </div>
+      <p class="fine">Subscriptions renew automatically until you cancel. You must be 21 or older to order. Your first month is refundable under the Discovery Guarantee.</p>
+    </div>
+  </section>
+
+  <section class="band troops" id="troops">
+    <div class="wrap">
+      <div class="copy">
+        <p class="label">Support our troops</p>
+        <h2 class="h2">Every crate sends a cigar downrange</h2>
+        <p>A portion of our proceeds is donated to Cigars for Warriors. Their mission is to get premium cigars and accessories into the hands of our troops.</p>
+        <p>It gives the men and women who serve a well-earned moment to sit down, light up and relax. Your membership helps pay for it.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://www.cigarcrate.com/subscribe">Join and give back</a>
+          <a class="btn btn--ghost" href="https://www.cigarsforwarriors.org/" rel="noopener">About Cigars for Warriors</a>
+        </div>
+      </div>
+      <div class="stencil-block" aria-hidden="true">
+        <span class="stars">★ ★ ★</span>
+        <span class="big">They earned a good smoke</span>
+        <span class="small">Proud supporter of Cigars for Warriors</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--walnut" id="guarantee">
+    <div class="wrap">
+      <div class="guar">
+        <div class="seal" aria-hidden="true"><b>100%</b><span>Discovery<br>Guarantee</span></div>
+        <div class="copy">
+          <p class="label">Our promise</p>
+          <h3>Not happy with your first crate? You get your money back.</h3>
+          <p>We stand behind the quality and selection of every cigar we send. Your first month is refundable if you are not completely happy. Just ask before your second month renews.</p>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <blockquote class="quote quote--lead">
+          <p>“I keep renewing my Cigar Crate for the quality, size of cigars, and the timely manner in which I receive them being located in Australia.”</p>
+          <p>“‘No Fluff. No Fillers. All Quality’ is exactly what you get!”</p>
+          <footer>Liam, Australia · four-time 6-month member</footer>
+        </blockquote>
+        <div class="quote-stack">
+          <blockquote class="quote">
+            <p>“Honestly the best cigar selections I've received from a cigar club!”</p>
+            <footer>Vincette G.</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“I couldn't be more satisfied with the cigar quality … and its only my first month. I will be in this club for the long run!”</p>
+            <footer>Darian H.</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“Great first experience - I look forward to what next month has in store.”</p>
+            <footer>Matthew D.</footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">FAQ</p>
+        <h2 class="h2">Straight answers</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Will I ever get the same cigars twice?</summary>
+          <p>No. Every month's shipment is completely different.</p>
+        </details>
+        <details>
+          <summary>How are the cigars selected?</summary>
+          <p>The Cigar Crate team picks each one. Every shipment mixes high-quality, well-known cigars with boutique brands that stand out to us. We never want you second-guessing the value you get from month to month.</p>
+        </details>
+        <details>
+          <summary>When does my crate ship?</summary>
+          <p>Order by the 21st to get next month's crate. Orders placed after the 21st ship the month after.</p>
+        </details>
+        <details>
+          <summary>When will I be billed?</summary>
+          <p>Renewals are billed on the 10th of the month. That is the day we count final orders for the next month. If you want to cancel, do it before the 10th.</p>
+        </details>
+        <details>
+          <summary>Can I cancel?</summary>
+          <p>Yes, anytime. Email thecigarcrate@gmail.com and we will take care of it.</p>
+        </details>
+        <details>
+          <summary>What is the refund policy?</summary>
+          <p>Your first month is refundable if you are not completely happy. Request the refund before your subscription renews for the second month. After that, all sales are final.</p>
+        </details>
+        <details>
+          <summary>Do I have to be 21?</summary>
+          <p>Yes. By checking out you confirm you are 21 or older and agree that your subscription renews automatically until you cancel.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band close">
+    <div class="wrap">
+      <h2 class="h2">Your next four are waiting</h2>
+      <p>Four premium cigars a month, from $42. Order by the 21st and you are in the next shipment.</p>
+      <a class="btn" href="https://www.cigarcrate.com/subscribe">Claim your crate</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h3>Cigar Crate</h3>
+      <p>The monthly cigar club with no fluff and no filler. Founded in Tennessee in 2016.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>865-548-5569<br>thecigarcrate@gmail.com</p>
+    </div>
+    <div>
+      <h3>Giving back</h3>
+      <p>A portion of proceeds is donated to Cigars for Warriors.</p>
+    </div>
+    <p class="legal">For adults 21 and older. Subscriptions renew automatically until cancelled. © 2026 Cigar Crate LLC.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <span>4 cigars a month<br><b>from $42</b></span>
+  <a class="btn" href="https://www.cigarcrate.com/subscribe">Claim your crate</a>
+</div>
+<!--/PAGE-BODY-->
+</body>
+</html>
