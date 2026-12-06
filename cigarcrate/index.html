@@ -210,7 +210,8 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
 /* ---------- close ---------- */
 .end { position: relative; overflow: hidden; background: var(--ink-1); }
 .end .ph { position: absolute; inset: 0; background: transparent; }
-.end .ph:has(img)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 16 13 / .9), rgb(20 16 13 / .35)); background: linear-gradient(90deg in oklch, oklch(17% 0.012 60 / .92), oklch(17% 0.012 60 / .35)); }
+.end .ph img { object-position: right center; }
+.end .ph:has(img)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 16 13 / .9), rgb(20 16 13 / 0) 70%); background: linear-gradient(90deg in oklch, oklch(17% 0.012 60 / .92), oklch(17% 0.012 60 / 0) 70%); }
 .end .wrap { position: relative; display: grid; gap: var(--s3); justify-items: start; padding-block: var(--s5); }
 .end h2 { font-size: clamp(2.5rem, 7vw, 5.25rem); line-height: 1.02; max-width: 12ch; }
 .end p { max-width: 40ch; color: var(--on-dark-muted); font-size: 1.125rem; }
@@ -265,7 +266,8 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
 </head>
 <body>
 <!--PAGE-BODY-->
-<!-- PHOTOS: each <div class="ph" data-shot="..."> is a photo block. Put <img src="..." alt="..."> inside it and the image fills the block.
+<!-- FILLER PHOTOS: the images in img/ are AI-generated stand-ins, not real Cigar Crate photos. Replace every one before launch.
+     PHOTOS: each <div class="ph" data-shot="..."> is a photo block. Put <img src="..." alt="..."> inside it and the image fills the block.
      For a product shot on a white background, add class="cutout" to the img.
      Shots: hero = open box from overhead, four cigars, dark wood (portrait). lineup = four cigars side by side, bands up, light to dark (portrait).
      troops = yearly donation boxed to ship, or service members with cigars, with permission (wide). step-1 = phone or laptop on a bar top, checkout open.
@@ -310,7 +312,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
         </p>
       </div>
       <figure class="hero-photo">
-        <div class="ph" data-shot="hero"></div>
+        <div class="ph" data-shot="hero"><img src="img/hero.jpg" alt="Four cigars in an open cardboard box on a dark wood bar top"></div>
         <figcaption>
           <span><b>The crate</b> · 4 ct · Ships monthly · from $42</span>
           <span>No fluff. No filler. All quality.</span>
@@ -331,7 +333,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
     <div class="wrap">
       <div class="plate">
         <figure>
-          <div class="ph" data-shot="lineup"></div>
+          <div class="ph" data-shot="lineup"><img src="img/lineup.jpg" alt="Four cigars side by side, light wrapper to dark"></div>
           <ul class="shades small" aria-label="Wrapper shades, light to dark">
             <li>Claro</li>
             <li>Colorado</li>
@@ -393,7 +395,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
   </section>
 
   <section class="band dark troops" id="troops">
-    <div class="ph" data-shot="troops"></div>
+    <div class="ph" data-shot="troops"><img src="img/troops.jpg" alt="Boxes of cigars packed and ready to ship"></div>
     <div class="wrap">
       <div class="troops-head">
         <p class="label">Support our troops</p>
@@ -425,19 +427,19 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
       </div>
       <ol class="steps">
         <li>
-          <div class="ph" data-shot="step-1"></div>
+          <div class="ph" data-shot="step-1"><img src="img/step-1.jpg" alt="Laptop on a bar top beside a cigar"></div>
           <span class="n">01</span>
           <h3>Pick your plan</h3>
           <p>Go month to month, or prepay 6 or 12 months and pay less per crate. Sign-up is the only work you do.</p>
         </li>
         <li>
-          <div class="ph" data-shot="step-2"></div>
+          <div class="ph" data-shot="step-2"><img src="img/step-2.jpg" alt="Hands packing four cigars into a cardboard box"></div>
           <span class="n">02</span>
           <h3>We pack your crate</h3>
           <p>Four cigars, picked for quality and variety, in a plain cardboard box. We spend the money on the cigars, not the packaging.</p>
         </li>
         <li>
-          <div class="ph" data-shot="step-3"></div>
+          <div class="ph" data-shot="step-3"><img src="img/step-3.jpg" alt="A cigar being lit"></div>
           <span class="n">03</span>
           <h3>Cut, light, enjoy</h3>
           <p>Sit back and find your next favorite. Another crate lands the first week of next month.</p>
@@ -596,7 +598,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
   </section>
 
   <section class="band dark end">
-    <div class="ph" data-shot="close"></div>
+    <div class="ph" data-shot="close"><img src="img/close.jpg" alt="A lit cigar resting in an ashtray"></div>
     <div class="wrap">
       <h2>Your next four are waiting.</h2>
       <p>Four premium cigars a month, from $42. Order by the 21st and you are in the next shipment.</p>
