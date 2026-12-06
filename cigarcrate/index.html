@@ -390,6 +390,57 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; }
   .bar span b { display: block; font-family: var(--f-display); font-weight: 400; font-style: normal; font-size: 1.35rem; color: var(--gold-hi); }
   .bar .btn { flex: none; padding: .75rem 1rem; font-size: .8rem; background: var(--cream); color: var(--ink); border-color: var(--ink); box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 4px var(--ink); }
 }
+
+/* ---------- grouping, alignment and consistency pass ---------- */
+/* one heading scale for every section title */
+.plate-copy h2, .plans-head h2, .steps-head h2, .faq-head h2 { font-size: clamp(2.2rem, 4.8vw, 3.5rem); }
+/* hero: headline + lede read together; price terms belong to the buttons */
+.lid-copy { gap: 0; }
+.hero .lede { margin-top: 1.1rem; }
+.lid-copy .cta-row { margin-top: 2rem; }
+.lid-copy .terms { margin-top: .75rem; }
+.legend { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: .35rem 3.5rem; }
+.legend span:not(:last-child)::after { content: none; }
+/* non-interactive ribbons and seals no longer share the button's red */
+.ribbon { background: var(--green); }
+.oval .burst { background: var(--gold); color: var(--ink); }
+.oval .burst > span { border-color: var(--ink); }
+.oval .burst i { color: var(--red); }
+.oval .burst > span { border: 0; }
+.oval .burst i { line-height: .85; }
+/* crate legend: label sits beside its whole entry, title and text stay tight */
+.key li { grid-template-columns: 7.5rem minmax(0, 1fr); row-gap: .2rem; }
+.key .k { grid-row: 1 / span 2; }
+/* rectangular objects sit square on the grid */
+.ticket, .troops-photo .shot, .coupon { transform: none; }
+.coupon { margin-top: 1.75rem; }
+/* dates: three equal cells, no dangling separators */
+.stamp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: center; }
+.stamp span { padding: .15rem 1rem; }
+.stamp span + span { border-left: 1px solid rgba(29,58,42,.45); }
+.stamp span:not(:last-child)::after { content: none; }
+/* plans: heading shares the card's centre axis; name + price + per-stick are one unit */
+.plans-head { text-align: center; margin-inline: auto; justify-items: center; }
+.col { gap: 0; }
+.col h3 { margin-bottom: .3rem; }
+.col .per { margin-top: .55rem; }
+.col ul { margin-top: 1.4rem; }
+.col .btn { margin-top: 1.4rem; }
+/* reviews: both columns start on the same line */
+.notes blockquote:first-child { padding-top: 0; }
+.lead::before { top: -.12em; }
+/* footer: everything on the centre axis */
+.foot .legal { text-align: center; }
+@media (max-width: 900px) {
+  .stamp { grid-template-columns: minmax(0, 1fr); }
+  .stamp span + span { border-left: 0; border-top: 1px solid rgba(29,58,42,.45); }
+  .notes blockquote:first-child { padding-top: 1.25rem; }
+}
+@media (max-width: 640px) {
+  .legend { grid-template-columns: minmax(0, 1fr); }
+  .key li { grid-template-columns: minmax(0, 1fr); }
+  .key .k { grid-row: auto; padding-top: 0; }
+}
 </style>
 <!--/PAGE-HEAD-->
 </head>
