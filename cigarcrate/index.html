@@ -37,6 +37,25 @@
   --tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.1  0 0 0 0.22 -0.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 }
 
+/* Palette in OKLCH where supported; the hex values above are the fallback. */
+@supports (color: oklch(0% 0 0)) {
+  :root {
+    --cream: oklch(93.5% 0.039 89.1);
+    --cream-2: oklch(89.1% 0.054 89.5);
+    --ink: oklch(20.5% 0.021 62.9);
+    --ink-soft: oklch(38.3% 0.033 68.4);
+    --red: oklch(38.1% 0.135 28.4);
+    --red-hi: oklch(45.8% 0.159 29.7);
+    --green: oklch(32.0% 0.046 158.3);
+    --green-deep: oklch(26.2% 0.036 158.7);
+    --gold: oklch(69.8% 0.123 82.8);
+    --gold-hi: oklch(89.6% 0.089 92.9);
+    --gold-lo: oklch(51.9% 0.096 78.7);
+    --cedar: oklch(51.3% 0.084 57.9);
+    --cedar-deep: oklch(33.9% 0.055 57.8);
+  }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
@@ -80,6 +99,8 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; }
 .shot b { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; background: var(--ink); color: var(--cream); padding: .2rem .5rem; justify-self: center; }
 .shot span { max-width: 30ch; }
 .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shot:has(img.cutout) { background: var(--cream) var(--tooth); }
+.shot img.cutout { object-fit: contain; mix-blend-mode: multiply; }
 
 /* 12-point printed seal */
 .burst { position: relative; isolation: isolate; display: grid; place-content: center; text-align: center; aspect-ratio: 1; background: var(--red); color: var(--cream); }
@@ -288,8 +309,12 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; }
 .faq-list details { border-bottom: 1px solid var(--ink); }
 .faq-list summary { cursor: pointer; list-style: none; padding: 1rem 2.25rem 1rem 0; position: relative; font-weight: 700; font-size: 1.3rem; line-height: 1.25; }
 .faq-list summary::-webkit-details-marker { display: none; }
-.faq-list summary::after { content: "+"; position: absolute; right: .2rem; top: .75rem; font-family: var(--f-display); font-size: 1.6rem; line-height: 1; color: var(--red); }
-.faq-list details[open] summary::after { content: "\2212"; }
+.faq-list summary::before, .faq-list summary::after { position: absolute; right: .2rem; top: .75rem; font-family: var(--f-display); font-size: 1.6rem; line-height: 1; color: var(--red); transition: opacity .22s ease, filter .22s ease, transform .22s ease; }
+.faq-list summary::before { content: "+"; }
+.faq-list summary::after { content: "\2212"; opacity: 0; filter: blur(4px); transform: scale(.7); }
+.faq-list details[open] summary::before { opacity: 0; filter: blur(4px); transform: rotate(90deg) scale(.7); }
+.faq-list details[open] summary::after { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .faq-list summary::before, .faq-list summary::after { transition: none; } }
 .faq-list details p { padding: 0 0 1.15rem; max-width: 60ch; color: var(--ink-soft); }
 
 /* ---------- close: the box end, banded ---------- */
@@ -311,6 +336,14 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; }
 .foot p { overflow-wrap: anywhere; }
 .foot .rule { width: 100%; height: 5px; border-block: 1px solid var(--gold-lo); }
 .foot .legal { background: var(--cream); color: var(--ink); border: 2px solid var(--ink); outline: 2px solid var(--cream); padding: .8rem 1.1rem; font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: .82rem; line-height: 1.35; text-align: left; }
+
+/* Gradients interpolated in OKLCH where supported, so the foil and cedar blends stay clean. */
+@supports (background: linear-gradient(in oklch, red, blue)) {
+  :root { --foil: linear-gradient(118deg in oklch, oklch(51.9% 0.096 78.7) 0%, oklch(87.6% 0.092 92.0) 20%, oklch(66.3% 0.121 80.6) 42%, oklch(92.4% 0.074 94.0) 60%, oklch(59.9% 0.113 77.6) 80%, oklch(84.0% 0.106 90.3) 100%); }
+  .cedar { background: var(--grain), linear-gradient(90deg in oklch, #7a4b29, #97643a 28%, #83522e 55%, #9b693e 80%, #7e4f2c); background-size: 600px 300px, auto; }
+  .cedar-deep { background: var(--grain), linear-gradient(90deg in oklch, #45290f, #573518 35%, #4a2d14 70%, #5a371a); background-size: 600px 300px, auto; }
+  .wax { background: radial-gradient(circle at 34% 28% in oklch, #c9402f, #93201a 48%, #5e100c 92%); }
+}
 
 .bar { display: none; }
 
@@ -362,7 +395,7 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; }
 </head>
 <body>
 <!--PAGE-BODY-->
-<!-- PHOTOS: each <figure class="shot"> is a slot. To fill one, add <img src="..." alt="..."> inside it; the image covers the placeholder. -->
+<!-- PHOTOS: each <figure class="shot"> is a slot. To fill one, add <img src="..." alt="..."> inside it; the image covers the placeholder. For a product shot on a white background, add class="cutout" to the img and the white disappears into the page. -->
 <div class="strip">
   <div class="wrap sc">
     <span>★ Supporting Cigars for Warriors</span>
