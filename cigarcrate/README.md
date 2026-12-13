@@ -1,6 +1,6 @@
 # Cigar Crate landing page
 
-One static page (`index.html`) plus seven photos in `img/`. No build step.
+One static page (`index.html`) plus six photos in `img/`. No build step.
 
 ## Checkout
 
@@ -20,13 +20,12 @@ subject near the centre.
 
 | File | Slot | Shape | Suggested size |
 | --- | --- | --- | --- |
-| `img/hero.jpg` | Hero, right half | Portrait 4:5 | 1400 px wide |
-| `img/lineup.jpg` | What's in the crate | Portrait 4:5 | 1200 px wide |
-| `img/troops.jpg` | Top of the troops section | Wide 21:8 | 2000 px wide |
-| `img/step-1.jpg` | Step 01, pick your plan | 4:3 | 1000 px wide |
-| `img/step-2.jpg` | Step 02, we pack your crate | 4:3 | 1000 px wide |
-| `img/step-3.jpg` | Step 03, cut, light, enjoy | 4:3 | 1000 px wide |
-| `img/close.jpg` | Behind the closing headline | Wide 21:9, dark, subject on the right | 2000 px wide |
+| `img/hero.jpg` | Full-bleed behind the hero headline | Wide 16:9, dark, subject on the right | 2000 px wide |
+| `img/lineup.jpg` | Four-cigar flight | 3:2 | 1600 px wide |
+| `img/troops.jpg` | Top of the troops section (largest photo) | Wide 16:9 | 2000 px wide |
+| `img/step-1.jpg` | Beside the three steps | Portrait 4:5 | 1200 px wide |
+| `img/guarantee.jpg` | Beside the Discovery Guarantee | Portrait 4:5 | 1200 px wide |
+| `img/close.jpg` | Beside the closing headline | 3:2, bright | 1600 px wide |
 
 For a product shot on a white background, add `class="cutout"` to that `<img>` in `index.html`.
 
