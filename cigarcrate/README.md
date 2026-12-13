@@ -1,6 +1,6 @@
 # Cigar Crate landing page
 
-One static page (`index.html`) plus six photos in `img/`. No build step.
+One static page (`index.html`) plus six photos and the logo in `img/`. No build step.
 
 ## Checkout
 
@@ -34,3 +34,7 @@ For a product shot on a white background, add `class="cutout"` to that `<img>` i
 Netlify, publishing this folder (see `netlify.toml` at the repo root). `_redirects` sends the
 old Wix page addresses (`/subscribe`, `/faq`, `/about` and others) to the matching part of this
 page, because the Cratejoy checkout header still links to them.
+
+## Logo
+
+`img/logo.png`, `favicon.png` and `apple-touch-icon.png` are the original Cigar Crate badge from the Wix site media, cropped and resized only.

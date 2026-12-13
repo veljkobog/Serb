@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!--PAGE-HEAD-->
 <title>Cigar Crate</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -10,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&display=swap">
 <style>
 /* Direction: a private cigar lounge that happens to sell subscriptions.
-   Fraunces appears only in the logo, the hero headline and one display line per section.
+   Fraunces appears only in the hero headline and one display line per section.
    Everything else, prices and stats included, is Inter with tabular figures.
    Walnut, cedar and cigar-box paper; oxblood is a rare accent (one button, one tag, links).
    Every section has its own layout; several elements sit off the grid on purpose. */
@@ -26,7 +28,7 @@
   --line-dark: rgb(255 255 255 / 0.14);
   --f-head: "Fraunces", "Iowan Old Style", Georgia, serif;
   --f-body: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem; --s6: clamp(4.5rem, 9vw, 7.5rem);
+  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s5: 2.75rem; --s6: clamp(3rem, 5vw, 4.25rem);
   --r: 4px;
   --gut: max(20px, env(safe-area-inset-left, 0px));
   --gut-r: max(20px, env(safe-area-inset-right, 0px));
@@ -86,8 +88,9 @@ img { display: block; max-width: 100%; }
 .strip { background: var(--ink); color: var(--on-dark-2); font-size: .8125rem; border-bottom: 1px solid var(--line-dark); }
 .strip .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem var(--s4); padding-block: .5rem; text-align: center; }
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--ink); color: var(--on-dark); border-bottom: 1px solid var(--line-dark); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding-block: .8rem; }
-.mark { font-family: var(--f-head); font-weight: 600; font-size: 1.3rem; text-decoration: none; line-height: 1; white-space: nowrap; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding-block: .3rem; }
+.mark { display: block; line-height: 0; }
+.mark img { height: 4rem; width: auto; }
 .nav { display: flex; align-items: center; gap: var(--s4); font-size: .9375rem; }
 .nav a { text-decoration: none; color: var(--on-dark-2); transition: color .15s; }
 .nav a:hover { color: var(--on-dark); }
@@ -95,7 +98,7 @@ img { display: block; max-width: 100%; }
 .nav .join:hover { background: var(--on-dark); color: var(--ink); }
 
 /* ---------- hero: headline set over a full-bleed photograph ---------- */
-.hero { position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; min-height: min(calc(100dvh - 6.4rem), 900px); }
+.hero { position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; min-height: min(calc(100dvh - 6.4rem), 700px); }
 .hero > .ph { position: absolute; inset: 0; z-index: -1; }
 .hero > .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(23 17 13 / 0) 55%, rgb(23 17 13 / .8)), linear-gradient(90deg, rgb(23 17 13 / .88), rgb(23 17 13 / .15) 75%); background: linear-gradient(in oklch, oklch(17% 0.018 55 / 0) 55%, oklch(17% 0.018 55 / .82)), linear-gradient(90deg in oklch, oklch(17% 0.018 55 / .9), oklch(17% 0.018 55 / .55) 42%, oklch(17% 0.018 55 / .05) 80%); }
 .hero-copy { align-self: end; display: grid; justify-items: start; padding: var(--s5) var(--edge-r) var(--s5) var(--edge); max-width: calc(var(--edge) + 40rem); }
@@ -116,28 +119,26 @@ img { display: block; max-width: 100%; }
 .facts b { font-size: 1.75rem; line-height: 1.1; color: var(--on-dark); }
 
 /* ---------- the crate: a tasting flight ---------- */
-.flight { padding-top: var(--s6); }
-.flight-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-left: var(--edge); }
+.flight { padding-block: var(--s6); }
+.flight-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 3.5rem); align-items: stretch; padding-left: var(--edge); }
+.flight-copy { display: grid; gap: var(--s3); align-content: center; }
 .flight-intro { display: grid; gap: var(--s2); }
 .flight-intro h2 { font-size: clamp(1.75rem, 3.1vw, 2.5rem); }
 .flight-intro .lede { max-width: 30ch; }
-.flight-top .ph { aspect-ratio: 3 / 2; }
-.shades { grid-column: 1 / -1; margin-top: var(--s4); margin-right: var(--edge-r); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.shades li { padding: var(--s3) var(--s3) 0; border-left: 1px solid var(--line); font-size: 1rem; line-height: 1.5; color: var(--text-2); }
-.shades li:first-child { border-left: 0; padding-left: 0; }
-.shades b { display: block; margin-bottom: .25rem; font-size: 1.125rem; color: var(--text); }
-.key { margin-top: var(--s5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 6vw, 5rem); border-top: 1px solid var(--line); }
-.key li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--s2); row-gap: .25rem; padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+.flight-side { display: grid; grid-template-rows: minmax(16rem, 1fr) auto; gap: var(--s2); min-width: 0; }
+.key { display: grid; border-top: 1px solid var(--line); }
+.key li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--s2); row-gap: .15rem; padding-block: var(--s2); border-bottom: 1px solid var(--line); }
+.key li:last-child { border-bottom: 0; padding-bottom: 0; }
 .key .k { grid-row: 1 / span 2; font-size: .875rem; color: var(--text-2); padding-top: .2rem; }
 .key h3 { font-size: 1.125rem; line-height: 1.35; }
 .key p { grid-column: 2; font-size: 1.0625rem; color: var(--text-2); }
-.ledger { margin-top: var(--s4); margin-bottom: var(--s6); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--paper-2); border-radius: var(--r); }
-.brands { padding: var(--s3) var(--s4) var(--s3) var(--s3); display: grid; gap: .35rem; align-content: center; }
+.ledger { margin-right: var(--edge-r); display: grid; background: var(--paper-2); border-radius: var(--r); }
+.brands { padding: var(--s2) var(--s3); display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem var(--s3); }
 .brands ul { display: flex; flex-wrap: wrap; gap: .1rem 0; font-weight: 500; }
 .brands li { white-space: nowrap; }
 .brands li:not(:last-child)::after { content: "\00b7"; margin-inline: .6em; color: var(--text-2); }
-.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 1px solid var(--line); }
-.compare > div { padding: var(--s3); display: grid; gap: .15rem; align-content: center; }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.compare > div { padding: var(--s2) var(--s3); display: grid; gap: .15rem; align-content: center; }
 .compare > div + div { border-left: 1px solid var(--line); }
 .compare .vs { display: none; }
 .compare .fig { font-weight: 500; font-size: 2rem; line-height: 1.15; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; color: var(--text-2); }
@@ -147,17 +148,17 @@ img { display: block; max-width: 100%; }
 
 /* ---------- troops: the centerpiece ---------- */
 .troops { background: var(--ink); padding-bottom: calc(var(--s6) + 2rem); }
-.troops > .ph { height: min(78dvh, 46rem); min-height: 20rem; }
+.troops > .ph { height: min(64dvh, 36rem); min-height: 20rem; }
 .troops > .ph::after { content: ""; position: absolute; inset: 25% 0 0; background: linear-gradient(rgb(23 17 13 / 0), rgb(23 17 13 / .7) 60%, rgb(23 17 13 / 1)); background: linear-gradient(in oklch, oklch(17% 0.018 55 / 0), oklch(17% 0.018 55 / .7) 60%, oklch(17% 0.018 55)); }
 .troops-head { position: relative; margin-top: clamp(-19rem, -23vw, -9.5rem); display: grid; gap: var(--s2); }
 .earned { font-family: var(--f-head); font-weight: 500; font-size: clamp(3.1rem, 9vw, 7.5rem); line-height: 1; text-wrap: balance; max-width: 11ch; }
-.troops-body { margin-top: var(--s5); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s4) clamp(2rem, 6vw, 5.5rem); align-items: start; }
+.troops-body { margin-top: var(--s4); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s4) clamp(2rem, 6vw, 5.5rem); align-items: start; }
 .give { font-size: clamp(1.375rem, 2.3vw, 1.75rem); line-height: 1.4; color: var(--on-dark); max-width: 26ch; }
 .troops-copy { display: grid; gap: var(--s2); justify-items: start; padding-top: .4rem; }
 .troops-copy h2 { font-size: 1.125rem; color: var(--cedar); }
 .troops-copy p { color: var(--on-dark-2); }
 .troops-copy .cta-row { margin-top: var(--s2); }
-.salute { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line-dark); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s2) clamp(2rem, 6vw, 5.5rem); align-items: end; }
+.salute { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line-dark); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s2) clamp(2rem, 6vw, 5.5rem); align-items: end; }
 .salute p:first-child { font-size: 1.25rem; line-height: 1.5; max-width: 34ch; overflow-wrap: anywhere; }
 .salute p:first-child b { color: var(--cedar); }
 
@@ -192,12 +193,13 @@ img { display: block; max-width: 100%; }
 .plan ul { font-size: 1.0625rem; }
 .plan li { padding-block: .65rem; }
 .plan--best { grid-row: 1 / span 2; background: var(--walnut); color: var(--on-dark); padding: var(--s4); gap: var(--s3); align-content: space-between; }
-.plan--best .amt b { font-size: clamp(3.5rem, 7vw, 5rem); }
+.plan--best .amt b { font-size: clamp(3.75rem, 8vw, 6.5rem); line-height: 1; }
+.plan--best li { padding-block: .9rem; font-size: 1.125rem; }
 .plan--best .amt span, .plan--best .per { color: var(--on-dark-2); }
 .plan--best .per b { color: var(--on-dark); }
 .plan--best ul { border-top: 1px solid var(--line-dark); }
 .plan--best li { border-bottom: 1px solid var(--line-dark); }
-.plan--best .btn { justify-self: start; min-width: 14rem; }
+.plan--best .btn { padding-block: 1.1rem; }
 .plan--side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s2) var(--s3); border: 1px solid var(--line); padding: var(--s3); }
 .plan--side h3 { grid-column: 1 / -1; }
 .plan--side .price { display: grid; gap: .4rem; align-content: start; }
@@ -222,13 +224,15 @@ img { display: block; max-width: 100%; }
 /* ---------- reviews ---------- */
 .letters { background: var(--walnut); color: var(--on-dark); padding-block: var(--s6); }
 .stars { font-size: .875rem; letter-spacing: .18em; color: var(--cedar); line-height: 1; }
-.lead { display: grid; gap: var(--s3); max-width: 46rem; margin-left: clamp(0rem, 8vw, 7rem); }
+.lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s3) clamp(2rem, 6vw, 5.5rem); }
+.lead > div { display: grid; gap: var(--s2); align-content: start; }
+.lead > div + div { align-content: end; }
 .lead .big { font-family: var(--f-head); font-weight: 500; font-size: clamp(1.5rem, 2.7vw, 2.125rem); line-height: 1.3; text-wrap: pretty; }
 .lead .more { font-size: 1.0625rem; color: var(--on-dark-2); max-width: 62ch; }
 .who { display: grid; gap: .1rem; font-size: 1rem; }
 .who b { color: var(--on-dark); }
 .who span { color: var(--on-dark-2); font-size: .9375rem; }
-.notes { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line-dark); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s4) clamp(2rem, 6vw, 5.5rem); }
+.notes { margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--line-dark); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s4) clamp(2rem, 6vw, 5.5rem); }
 .notes blockquote { display: grid; gap: var(--s2); align-content: start; }
 .notes .wide { grid-column: 1; grid-row: 1 / span 2; }
 .notes .tall, .notes .short { grid-column: 2; }
@@ -259,13 +263,13 @@ img { display: block; max-width: 100%; }
 .end-copy { display: grid; gap: var(--s3); align-content: center; justify-items: start; padding: var(--s6) var(--s4) var(--s6) var(--edge); }
 .end h2 { font-family: var(--f-head); font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.08; max-width: 11ch; text-wrap: balance; }
 .end p { max-width: 32ch; color: var(--on-dark-2); }
-.end .ph { min-height: 24rem; }
+.end .ph { min-height: 19rem; }
 
 /* ---------- footer ---------- */
 .foot { border-top: 1px solid var(--line-dark); font-size: .9375rem; color: var(--on-dark-2); }
 .foot .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--s4); padding-block: var(--s5); }
 .foot h3 { font-size: .9375rem; color: var(--on-dark); margin-bottom: .4rem; }
-.foot .wrap > div:first-child h3 { font-family: var(--f-head); font-weight: 600; font-size: 1.3rem; }
+.foot .logo { height: 5.5rem; width: auto; margin-bottom: var(--s2); }
 .foot p { overflow-wrap: anywhere; max-width: 36ch; }
 .foot .legal { grid-column: 1 / -1; max-width: none; border-top: 1px solid var(--line-dark); padding-top: var(--s3); font-size: .8125rem; }
 
@@ -285,11 +289,11 @@ img { display: block; max-width: 100%; }
   .facts li:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
   .flight-top { grid-template-columns: minmax(0, 1fr); padding-left: 0; gap: var(--s3); }
   .flight-intro { padding-inline: var(--gut) var(--gut-r); }
-  .shades { margin: 0 var(--gut-r) 0 var(--gut); grid-template-columns: minmax(0, 1fr); }
-  .shades li, .shades li:first-child { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--s2); align-items: baseline; padding: var(--s2) 0; border-left: 0; }
-  .shades li + li { border-top: 1px solid var(--line); }
-  .shades b { margin: 0; }
-  .flight-intro { grid-row: auto; }
+  .flight-copy { display: contents; }
+  .flight-side { display: contents; }
+  .flight-top .ph { order: 2; aspect-ratio: 3 / 2; }
+  .flight-top .ledger { order: 4; margin-inline: var(--gut) var(--gut-r); }
+  .flight-top .key { order: 3; margin-inline: var(--gut) var(--gut-r); }
   .key, .ledger, .troops-body, .salute, .plans-head, .imprint, .tariff, .notes { grid-template-columns: minmax(0, 1fr); }
   .compare { border-left: 0; border-top: 1px solid var(--line); }
   .troops > .ph { height: 62dvh; }
@@ -303,7 +307,7 @@ img { display: block; max-width: 100%; }
   .promise { grid-template-columns: minmax(0, 1fr); }
   .promise .ph { min-height: 0; aspect-ratio: 5 / 4; }
   .promise-copy { padding: var(--s5) var(--gut-r) var(--s5) var(--gut); }
-  .lead { margin-left: 0; }
+  .lead { grid-template-columns: minmax(0, 1fr); }
   .terms { flex-direction: column; gap: .15rem; }
   .terms .row + .row::before { content: none; }
   .notes .wide, .notes .tall, .notes .short { grid-column: auto; grid-row: auto; }
@@ -362,7 +366,7 @@ img { display: block; max-width: 100%; }
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top">Cigar Crate</a>
+    <a class="mark" href="#top"><img src="img/logo.png" alt="Cigar Crate" width="360" height="215"></a>
     <nav class="nav" aria-label="Main">
       <a href="#crate">The crate</a>
       <a href="#plans">Plans</a>
@@ -405,20 +409,12 @@ img { display: block; max-width: 100%; }
 
   <section class="flight" id="crate">
     <div class="flight-top">
+      <div class="flight-copy">
       <div class="flight-intro">
         <p class="kicker">What's in the crate</p>
         <h2 class="display">The four-cigar experience</h2>
         <p class="lede">Every month we pack four cigars worth your time. You do the smoking. We do the hunting.</p>
       </div>
-      <div class="ph" data-shot="lineup"><img src="img/lineup.jpg" alt="Four different cigars on a cedar tray, light wrapper to dark"></div>
-    <ul class="shades" aria-label="Wrapper shades, light to dark">
-      <li><b>Claro</b>Light tan leaf. The mild end of the range.</li>
-      <li><b>Colorado</b>Reddish brown. Medium body with some spice.</li>
-      <li><b>Maduro</b>Dark brown. Fuller, with a natural sweetness.</li>
-      <li><b>Oscuro</b>Near black. The boldest wrapper of the four.</li>
-    </ul>
-    </div>
-    <div class="wrap">
       <ul class="key">
         <li>
           <span class="k">Four sticks</span>
@@ -441,7 +437,9 @@ img { display: block; max-width: 100%; }
           <p>When a cigar shows up again, it is because members voted for it and told us they wanted more.</p>
         </li>
       </ul>
-
+      </div>
+      <div class="flight-side">
+      <div class="ph" data-shot="lineup"><img src="img/lineup.jpg" alt="Four different cigars on a cedar tray, light wrapper to dark"></div>
       <div class="ledger">
         <div class="brands">
           <span class="small">As featured in past crates</span>
@@ -463,6 +461,7 @@ img { display: block; max-width: 100%; }
             <p class="fig fig--new num">$10.50<span>a stick on the 12-month plan, plus shipping</span></p>
           </div>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -594,12 +593,16 @@ img { display: block; max-width: 100%; }
   <section class="letters">
     <div class="wrap">
       <blockquote class="lead">
+        <div>
         <p class="stars" aria-hidden="true">★★★★★</p>
         <p class="more">“I love Cigar Crate! I am currently about to renew my 4th 6-month subscription with the guy. I've tried a few monthly clubs but found them to be very ordinary.</p>
         <p class="big">I keep renewing my Cigar Crate for the quality, size of cigars, and the timely manner in which I receive them being located in Australia.</p>
+        </div>
+        <div>
         <p class="more">Cigar Crate stays up to date with new and exciting cigars as well as tried and tested quality cigars. I love that they engage with their members on social media and after seeing many posts of Cigar Crate through people I follow I finally signed up. I had plenty of questions for them but all answered in excellent fashion.</p>
         <p class="more">I happily recommend them to my fellow cigarians. “No Fluff. No Fillers. All Quality” is exactly what you get!”</p>
         <footer class="who"><b>Liam, Australia</b><span>four-time 6-month member</span></footer>
+        </div>
       </blockquote>
       <div class="notes">
         <blockquote class="wide">
@@ -690,7 +693,7 @@ img { display: block; max-width: 100%; }
 <footer class="foot dark">
   <div class="wrap">
     <div>
-      <h3>Cigar Crate</h3>
+      <img class="logo" src="img/logo.png" alt="Cigar Crate" width="360" height="215">
       <p>The monthly cigar club with no fluff and no filler. Founded in Tennessee in 2016.</p>
     </div>
     <div>
