@@ -99,8 +99,9 @@ img { display: block; max-width: 100%; }
 
 /* ---------- hero: headline set over a full-bleed photograph ---------- */
 .hero { position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; min-height: min(calc(100dvh - 6.4rem), 700px); }
-.hero > .ph { position: absolute; inset: 0; z-index: -1; }
-.hero > .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(23 17 13 / 0) 55%, rgb(23 17 13 / .8)), linear-gradient(90deg, rgb(23 17 13 / .88), rgb(23 17 13 / .15) 75%); background: linear-gradient(in oklch, oklch(17% 0.018 55 / 0) 55%, oklch(17% 0.018 55 / .82)), linear-gradient(90deg in oklch, oklch(17% 0.018 55 / .9), oklch(17% 0.018 55 / .55) 42%, oklch(17% 0.018 55 / .05) 80%); }
+.hero > .ph { position: absolute; inset: 0 0 0 auto; width: 64%; z-index: -1; }
+.hero > .ph img { object-position: center 30%; }
+.hero > .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(23 17 13 / .15), rgb(23 17 13 / .1) 55%, rgb(23 17 13 / .92)), linear-gradient(90deg, rgb(23 17 13 / 1), rgb(23 17 13 / .82) 22%, rgb(23 17 13 / .2) 55%, rgb(23 17 13 / 0)); }
 .hero-copy { align-self: end; display: grid; justify-items: start; padding: var(--s5) var(--edge-r) var(--s5) var(--edge); max-width: calc(var(--edge) + 40rem); }
 .hero h1 { font-family: var(--f-head); font-size: clamp(2.2rem, 4.3vw, 3.5rem); line-height: 1.08; margin-top: var(--s2); text-wrap: balance; }
 .hero h1 em { font-style: normal; }
@@ -149,6 +150,7 @@ img { display: block; max-width: 100%; }
 /* ---------- troops: the centerpiece ---------- */
 .troops { background: var(--ink); padding-bottom: calc(var(--s6) + 2rem); }
 .troops > .ph { height: min(64dvh, 36rem); min-height: 20rem; }
+.troops > .ph img { object-position: center 60%; }
 .troops > .ph::after { content: ""; position: absolute; inset: 25% 0 0; background: linear-gradient(rgb(23 17 13 / 0), rgb(23 17 13 / .7) 60%, rgb(23 17 13 / 1)); background: linear-gradient(in oklch, oklch(17% 0.018 55 / 0), oklch(17% 0.018 55 / .7) 60%, oklch(17% 0.018 55)); }
 .troops-head { position: relative; margin-top: clamp(-19rem, -23vw, -9.5rem); display: grid; gap: var(--s2); }
 .earned { font-family: var(--f-head); font-weight: 500; font-size: clamp(3.1rem, 9vw, 7.5rem); line-height: 1; text-wrap: balance; max-width: 11ch; }
@@ -283,8 +285,8 @@ img { display: block; max-width: 100%; }
 @media (max-width: 900px) {
   .hero { min-height: min(calc(100dvh - 7.5rem), 820px); }
   .hero > .ph::after { background: linear-gradient(rgb(23 17 13 / 0) 45%, rgb(23 17 13 / 1) 92%); background: linear-gradient(in oklch, oklch(17% 0.018 55 / 0) 42%, oklch(17% 0.018 55) 92%); }
-  .hero > .ph { inset: 0 0 auto; height: 24rem; }
-  .hero > .ph img { object-position: 76% center; }
+  .hero > .ph { inset: 0 0 auto; width: auto; height: 24rem; }
+  .hero > .ph img { object-position: center 45%; }
   .hero-copy { padding-block: 18.5rem var(--s4); max-width: none; }
   .hero-note { position: static; justify-items: start; text-align: left; padding: 0 var(--gut-r) var(--s3) var(--gut); }
   .hero { grid-template-rows: 1fr auto auto; }
@@ -296,7 +298,7 @@ img { display: block; max-width: 100%; }
   .flight-intro { padding-inline: var(--gut) var(--gut-r); }
   .flight-copy { display: contents; }
   .flight-side { display: contents; }
-  .flight-top .ph { order: 2; aspect-ratio: 3 / 2; }
+  .flight-top .ph { order: 2; aspect-ratio: 1 / 1; }
   .flight-top .ledger { order: 4; margin-inline: var(--gut) var(--gut-r); }
   .flight-top .key { order: 3; margin-inline: var(--gut) var(--gut-r); }
   .key, .ledger, .troops-body, .salute, .plans-head, .imprint, .tariff, .notes { grid-template-columns: minmax(0, 1fr); }
@@ -384,7 +386,7 @@ img { display: block; max-width: 100%; }
 
 <main id="top">
   <section class="hero dark">
-    <div class="ph" data-shot="hero"><img src="img/hero.jpg" alt="A lit cigar and drifting smoke in a dim lounge"></div>
+    <div class="ph" data-shot="hero"><img src="img/hero.jpg" alt="A lit Camacho cigar resting in front of a bottle of Tennessee whiskey and a Cigar Crate sticker"></div>
     <div class="hero-copy">
       <p class="kicker">Monthly cigar club · Est. 2016</p>
       <h1>Four good cigars. Every month. <em>No junk.</em></h1>
@@ -444,7 +446,7 @@ img { display: block; max-width: 100%; }
       </ul>
       </div>
       <div class="flight-side">
-      <div class="ph" data-shot="lineup"><img src="img/lineup.jpg" alt="Four different cigars on a cedar tray, light wrapper to dark"></div>
+      <div class="ph" data-shot="lineup"><img src="img/lineup.jpg" alt="Four banded cigars from a past crate laid side by side on stone"></div>
       <div class="ledger">
         <div class="brands">
           <span class="small">As featured in past crates</span>
@@ -472,7 +474,7 @@ img { display: block; max-width: 100%; }
   </section>
 
   <section class="troops dark" id="troops">
-    <div class="ph" data-shot="troops"><img src="img/troops.jpg" alt="Hands packing boxes of cigars and handwritten notes at a wooden table"></div>
+    <div class="ph" data-shot="troops"><img src="img/troops.jpg" alt="An open hand holding four cigars from a crate over green grass"></div>
     <div class="wrap">
       <div class="troops-head">
         <p class="kicker">Support our troops</p>
@@ -498,7 +500,7 @@ img { display: block; max-width: 100%; }
 
   <section class="menu" id="how">
     <div class="wrap">
-      <div class="ph" data-shot="step-1"><img src="img/step-1.jpg" alt="A hand choosing a cigar from a cedar humidor drawer"></div>
+      <div class="ph" data-shot="step-1"><img src="img/step-1.jpg" alt="An open Cigar Crate box with four cigars, the monthly info card and a Cigar Crate sticker"></div>
       <div class="menu-main">
         <p class="kicker">How it works</p>
         <h2 class="display">Three steps. One of them is lighting up.</h2>
@@ -586,7 +588,7 @@ img { display: block; max-width: 100%; }
   </section>
 
   <section class="promise" id="guarantee">
-    <div class="ph" data-shot="guarantee"><img src="img/guarantee.jpg" alt="An open crate of cigars with a cutter and matches on a bar top"></div>
+    <div class="ph" data-shot="guarantee"><img src="img/guarantee.jpg" alt="A lit cigar on an ashtray with leather cases, a lighter and a Cigar Crate sticker"></div>
     <div class="promise-copy">
       <p class="promise-tag"><span>Our promise</span><span>100% Discovery Guarantee</span></p>
       <h3>Not happy with your first crate? You get your money back.</h3>
@@ -701,7 +703,7 @@ img { display: block; max-width: 100%; }
       <p>Four premium cigars a month, from $42. Order by the 21st and you are in the next shipment.</p>
       <a class="btn" href="#plans" data-end-cta>Claim your crate</a>
     </div>
-    <div class="ph" data-shot="close"><img src="img/close.jpg" alt="A lit cigar resting in an ashtray beside a glass of bourbon"></div>
+    <div class="ph" data-shot="close"><img src="img/close.jpg" alt="A lit cigar resting on a leather case beside a cutter and a bottle of wine"></div>
   </section>
 </main>
 

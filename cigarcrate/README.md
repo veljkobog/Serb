@@ -14,18 +14,18 @@ Every other order button scrolls to the plans section.
 
 ## Photos
 
-The current photos are AI-generated fillers. Replace each before launch by saving the real
-photo over the file of the same name. Images are cropped to fill their slot, so keep the
-subject near the centre.
+These are the owner's real photos, saved as supplied. Cropping and the dark hero overlay are
+CSS only (`object-position` in `index.html`). To swap one, save the new photo over the file
+of the same name and keep the subject near the centre.
 
-| File | Slot | Shape | Suggested size |
+| File | Slot | Photo | Size |
 | --- | --- | --- | --- |
-| `img/hero.jpg` | Full-bleed behind the hero headline | Wide 16:9, dark, subject on the right | 2000 px wide |
-| `img/lineup.jpg` | Four-cigar flight | 3:2 | 1600 px wide |
-| `img/troops.jpg` | Top of the troops section (largest photo) | Wide 16:9 | 2000 px wide |
-| `img/step-1.jpg` | Beside the three steps | Portrait 4:5 | 1200 px wide |
-| `img/guarantee.jpg` | Beside the Discovery Guarantee | Portrait 4:5 | 1200 px wide |
-| `img/close.jpg` | Beside the closing headline | 3:2, bright | 1600 px wide |
+| `img/hero.jpg` | Right side of the hero, behind the headline | Camacho and Jack Daniel's with the Cigar Crate sticker | 1320 x 1320 |
+| `img/lineup.jpg` | Four-cigar section | Four cigars on stone | 1320 x 1320 |
+| `img/troops.jpg` | Top of the troops section (largest photo) | Hand holding four cigars over grass | 1320 x 1760 |
+| `img/step-1.jpg` | Beside the three steps | Open August crate with info card | 1320 x 1760 |
+| `img/guarantee.jpg` | Beside the Discovery Guarantee | Alec Bradley flat lay with leather cases | 1000 x 1000 |
+| `img/close.jpg` | Beside the closing headline | Rocky Patel Twentieth on a leather case with wine | 1000 x 1000 |
 
 For a product shot on a white background, add `class="cutout"` to that `<img>` in `index.html`.
 
