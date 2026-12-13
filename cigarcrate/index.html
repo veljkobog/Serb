@@ -47,6 +47,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--f-body); font-weight: 400; font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--ink); }
 a { color: inherit; }
+b, strong { font-weight: 500; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 3px; border-radius: 2px; }
 h1, h2, h3, p, ol, ul, figure, blockquote { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
@@ -91,8 +92,8 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
 .nav .btn { padding: .6rem 1.1rem; }
 
 /* ---------- hero ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(86dvh, 820px); }
-.hero-copy { display: grid; align-content: center; justify-items: start; padding-block: var(--s5); padding-left: max(20px, env(safe-area-inset-left, 0px), calc((100vw - 1200px) / 2 + 20px)); padding-right: var(--s5); min-width: 0; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(calc(100dvh - 12.75rem), 860px); }
+.hero-copy { display: grid; align-content: center; justify-items: start; padding-block: var(--s4); padding-left: max(20px, env(safe-area-inset-left, 0px), calc((100vw - 1200px) / 2 + 20px)); padding-right: var(--s5); min-width: 0; }
 .hero-copy::before { content: ""; width: 3rem; height: 1px; background: var(--gold); margin-bottom: var(--s3); }
 .hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.75rem); line-height: 1.03; margin-top: var(--s2); }
 .hero h1 em { font-style: normal; color: var(--accent-on-dark); }
@@ -267,6 +268,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
 <body>
 <!--PAGE-BODY-->
 <!-- FILLER PHOTOS: the images in img/ are AI-generated stand-ins, not real Cigar Crate photos. Replace every one before launch.
+     To swap: save the real photo over the file of the same name in img/ (hero.jpg, lineup.jpg, troops.jpg, step-1.jpg, step-2.jpg, step-3.jpg, close.jpg). See README.md in this folder.
      PHOTOS: each <div class="ph" data-shot="..."> is a photo block. Put <img src="..." alt="..."> inside it and the image fills the block.
      For a product shot on a white background, add class="cutout" to the img.
      Shots: hero = open box from overhead, four cigars, dark wood (portrait). lineup = four cigars side by side, bands up, light to dark (portrait).
@@ -288,7 +290,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
       <a href="#plans">Plans</a>
       <a href="#troops">Our troops</a>
       <a href="#faq">FAQ</a>
-      <a class="btn" href="https://www.cigarcrate.com/subscribe">Join</a>
+      <a class="btn" href="#plans">Join</a>
     </nav>
   </div>
 </header>
@@ -301,7 +303,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
         <h1>Four good cigars. Every month. <em>No junk.</em></h1>
         <p class="lede">Premium sticks that easily run $15 or more at your local cigar shop, hand-picked and at your door from $10.50 each.</p>
         <div class="cta-row">
-          <a class="btn" href="https://www.cigarcrate.com/subscribe">Claim your crate</a>
+          <a class="btn" href="#plans">Claim your crate</a>
           <a class="link" href="#plans">See the plans</a>
         </div>
         <p class="terms">
@@ -407,12 +409,12 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
           <p>A portion of our proceeds goes to Cigars for Warriors, and we donate cigars every year. Their mission is to get premium cigars and accessories into the hands of our troops.</p>
           <p>It gives the men and women who serve a well-earned moment to sit down, light up and relax. Your membership helps pay for it.</p>
           <div class="cta-row">
-            <a class="btn" href="https://www.cigarcrate.com/subscribe">Join and give back</a>
+            <a class="btn" href="#plans">Join and give back</a>
             <a class="link" href="https://www.cigarsforwarriors.org/" rel="noopener">About Cigars for Warriors</a>
           </div>
         </div>
         <div class="troops-side">
-          <p class="panel"><b>Military discount.</b> Served or serving? Ask us before you check out: 865-548-5569 or thecigarcrate@gmail.com.</p>
+          <p class="panel"><b>Military discount.</b> Served or serving? Ask us before you check out: 865-548-5569 or mail@cigarcrate.com.</p>
           <p class="small">Proud supporter of Cigars for Warriors</p>
         </div>
       </div>
@@ -470,7 +472,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
             <li>Pay as you go</li>
             <li>Cancel anytime</li>
           </ul>
-          <a class="btn" href="https://www.cigarcrate.com/subscribe">Start monthly</a>
+          <a class="btn" href="https://thecigarcrate.cratejoy.com/subscribe/273019298_month-to-month-membership">Start monthly</a>
         </article>
         <article class="col col--best">
           <h3>12 months <span>Best price</span></h3>
@@ -481,7 +483,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
             <li>2 bonus cigars in your first crate</li>
             <li>Lowest price per crate</li>
           </ul>
-          <a class="btn" href="https://www.cigarcrate.com/subscribe">Get 12 months</a>
+          <a class="btn" href="https://thecigarcrate.cratejoy.com/subscribe/786434590_12-month-prepaid-membership">Get 12 months</a>
         </article>
         <article class="col">
           <h3>6 months</h3>
@@ -492,7 +494,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
             <li>1 bonus cigar in your first crate</li>
             <li>Save about $5 a crate</li>
           </ul>
-          <a class="btn" href="https://www.cigarcrate.com/subscribe">Get 6 months</a>
+          <a class="btn" href="https://thecigarcrate.cratejoy.com/subscribe/290801267_6-month-prepaid-membership">Get 6 months</a>
         </article>
       </div>
       <div class="imprint">
@@ -575,7 +577,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
         </details>
         <details>
           <summary>Do you offer a military discount?</summary>
-          <p>Yes. Ask us before you check out. Call 865-548-5569 or email thecigarcrate@gmail.com.</p>
+          <p>Yes. Ask us before you check out. Call 865-548-5569 or email mail@cigarcrate.com.</p>
         </details>
         <details>
           <summary>When will I be billed?</summary>
@@ -583,7 +585,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
         </details>
         <details>
           <summary>Can I cancel?</summary>
-          <p>Yes, anytime. Email thecigarcrate@gmail.com and we will take care of it.</p>
+          <p>Yes, anytime. Email mail@cigarcrate.com and we will take care of it.</p>
         </details>
         <details>
           <summary>What is the refund policy?</summary>
@@ -602,7 +604,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
     <div class="wrap">
       <h2>Your next four are waiting.</h2>
       <p>Four premium cigars a month, from $42. Order by the 21st and you are in the next shipment.</p>
-      <a class="btn" href="https://www.cigarcrate.com/subscribe">Claim your crate</a>
+      <a class="btn" href="#plans">Claim your crate</a>
     </div>
   </section>
 </main>
@@ -615,7 +617,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
     </div>
     <div>
       <h3>Contact</h3>
-      <p>865-548-5569<br>thecigarcrate@gmail.com</p>
+      <p>865-548-5569<br>mail@cigarcrate.com</p>
     </div>
     <div>
       <h3>Giving back</h3>
@@ -627,7 +629,7 @@ h1, h2, h3 { font-family: var(--f-head); font-weight: 500; letter-spacing: norma
 
 <div class="bar">
   <span>4 cigars a month<b>from $42</b></span>
-  <a class="btn" href="https://www.cigarcrate.com/subscribe">Claim your crate</a>
+  <a class="btn" href="#plans">Claim your crate</a>
 </div>
 <!--/PAGE-BODY-->
 </body>
