@@ -1,0 +1,4 @@
+# Publishes the Cigar Crate landing page only. The EBITDA calculator at the repo root
+# keeps deploying to GitHub Pages and is not part of this site.
+[build]
+  publish = "cigarcrate"

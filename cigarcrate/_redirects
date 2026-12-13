@@ -1,0 +1,6 @@
+/subscribe      /#plans   301
+/faq            /#faq     301
+/about          /#crate   301
+/contact        /#faq     301
+/store-policy   /#faq     301
+https://www.cigarcrate.com/*   https://cigarcrate.com/:splat   301!
