@@ -14,8 +14,10 @@ Every other order button scrolls to the plans section.
 
 ## Photos
 
-These are the owner's real photos, saved as supplied. Cropping and the dark hero overlay are
-CSS only (`object-position` in `index.html`). To swap one, save the new photo over the file
+These are the owner's real photos. `step-1.jpg` is as supplied and is the reference look; the
+other five have a matching warm grade baked in (warmer white balance, warm shadows, highlights
+rolled off; `troops.jpg` also has its grass desaturated toward amber). Cropping and the dark
+hero overlay are CSS only (`object-position` in `index.html`). To swap one, save the new photo over the file
 of the same name and keep the subject near the centre.
 
 | File | Slot | Photo | Size |
