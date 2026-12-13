@@ -27,7 +27,7 @@ of the same name and keep the subject near the centre.
 | `img/troops.jpg` | Top of the troops section (largest photo) | Hand holding four cigars over grass | 1320 x 1760 |
 | `img/step-1.jpg` | Beside the three steps | Open August crate with info card | 1320 x 1760 |
 | `img/guarantee.jpg` | Beside the Discovery Guarantee | Alec Bradley flat lay with leather cases | 1000 x 1000 |
-| `img/close.jpg` | Beside the closing headline | Rocky Patel Twentieth on a leather case with wine | 1000 x 1000 |
+| `img/close.jpg` | Beside the closing headline | Camacho Ecuador on a café table with a red leather case and coffee | 1000 x 1000 |
 
 For a product shot on a white background, add `class="cutout"` to that `<img>` in `index.html`.
 
