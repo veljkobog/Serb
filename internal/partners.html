@@ -348,6 +348,14 @@ select,.filters input{
    Edit notes in the app (saved to your browser) then hit Export to get a
    merged JSON you can paste back into this file.
    ===================================================================== */
+// --- Roster scope -------------------------------------------------------
+// This dashboard shows partners we have actually signed an engagement letter with:
+// a Closed-Won record, an executed letter the CRM has not caught up with, or scope
+// through a parent's signed EL. Anything merely approved or in pipeline is held back
+// in EXCLUDED below and named under the result count, so the gap stays visible
+// without putting a non-partner on the roster.
+const hasSignedEL = p => !!(p.el && (p.el.d || p.el.via));
+
 const VERTICALS = {
   hvac:       {label:"HVAC", color:"#3f7cad"},
   plumbing:   {label:"Plumbing", color:"#2f8f8f"},
@@ -373,7 +381,7 @@ const VERTICALS = {
 // vertical dropdown. Anything thinner is grouped under "Thin coverage".
 const COVERAGE_THRESHOLD = 3;
 
-const PARTNERS = [
+const ALL_RECORDS = [
 {id:"apex", name:"Apex Service Partners", kind:"platform", el:{via:"Alpine Investors; Apex & Orion"}, hsId:37100145992, url:"https://apexservicepartners.com", hsLinkedin:"https://linkedin.com/company/apex-service-partners", hsVertical:"Capital Partners", hsName:"Apex Service Partners", hsLoc:"Tampa, Florida", sponsor:"Alpine Investors (Apollo minority, announced May 2026)",
  verticals:["hvac","plumbing","electrical"], hq:"Tampa, FL", founded:2019,
  footprint:"National — 75 brands across 46 states, ~13,000 employees, ~$1.3B revenue",
@@ -1026,6 +1034,10 @@ const PARTNERS = [
  footprint:"Broward and Palm Beach counties, Florida", states:["FL"], brands:[], buyBox:"Water damage restoration, black mold testing, fire restoration and leak detection, residential and commercial.", sourcingNotes:"Your roster lists this alongside Knox Lane and Any Hour, which suggests a connection, but nothing is documented — no vertical, geography or buy box. One call to Knox Lane would likely settle what this entity is and how deals should reach it.", deals:[], links:[], confidence:"unverified"}
 ];
 
+const PARTNERS = ALL_RECORDS.filter(hasSignedEL);
+const EXCLUDED = ALL_RECORDS.filter(p => !hasSignedEL(p));
+
+
 /* ---------- US tile-grid layout (col,row) ---------- */
 const TILES = {
   AK:[1,1], ME:[12,1],
@@ -1188,10 +1200,15 @@ function renderGrid(){
   const grid = document.getElementById("grid");
   const rl = document.getElementById("resultline");
   const vLabel = S.vertical==="all" ? "all verticals" : VERTICALS[S.vertical].label;
+  const held = EXCLUDED.length
+    ? '<div style="font-size:12px;color:var(--text-soft);margin-top:4px">Not on this roster: '+
+      EXCLUDED.map(p=>'<span style="color:var(--hi-vis)">'+esc(p.name)+'</span>'+
+        (p.el&&p.el.approved? ' (EL approved '+fmtDate(p.el.approved)+', never signed)':' (no signed EL)')).join(', ')+
+      '</div>' : '';
   rl.innerHTML = '<b>'+list.length+'</b> partner'+(list.length===1?"":"s")+' &middot; '+vLabel
     + (S.state? ' &middot; active in <b>'+S.state+'</b>':'')
     + (S.sponsor? ' &middot; backed by <b>'+esc(S.sponsor)+'</b>':'')
-    + (S.owner? ' &middot; owned by <b>'+esc(S.owner)+'</b>':'');
+    + (S.owner? ' &middot; owned by <b>'+esc(S.owner)+'</b>':'') + held;
 
   grid.innerHTML="";
   if(!list.length){

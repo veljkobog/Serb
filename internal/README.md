@@ -71,6 +71,24 @@ Plumbing *and* Electrical, so picking any one trade shows every buyer who will t
 that deal. Sponsors carry the verticals their platforms operate in, which is why
 Alpine shows up under HVAC, Commercial MEP and IT.
 
+### Roster scope — signed ELs only
+
+The dashboard is the signed-EL roster: a partner appears only if an engagement letter
+was actually signed. Three things qualify, and `hasSignedEL()` at the top of the script
+is the single rule:
+
+| | Count | |
+| --- | --- | --- |
+| Closed Won in the Client Pipeline | 78 | the normal case |
+| Executed letter on file, CRM behind | 3 | Kelvin Group, RAF Equity, Green Summit |
+| Scope through a parent's signed EL | 3 | Apex, Orion, Percheron |
+| **On the roster** | **84** | |
+
+Anything merely approved or still in pipeline is held in `EXCLUDED` and named in a line
+under the result count, so the gap stays visible without putting a non-partner on the
+roster. Currently that is **Heartland Paving Partners** alone — EL approved 14 Aug 2026,
+never signed. The record is kept, so restoring it is a one-line change if it gets signed.
+
 ### Engagement letters — the source of truth
 
 Partner status comes from the **HubSpot Client Pipeline, `Closed (Won)` stage**
