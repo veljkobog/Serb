@@ -74,8 +74,7 @@ Alpine shows up under HVAC, Commercial MEP and IT.
 ### Engagement letters — the source of truth
 
 Partner status comes from the **HubSpot Client Pipeline, `Closed (Won)` stage**
-(pipeline `772899739`, stage `1128447549`). As of **28 Oct 2026** that stage holds
-**74 deal records**, which the tool reconciles exactly.
+(pipeline `772899739`, stage `1128447549`). Last reconciled **15 Dec 2026**.
 
 Every partner carries one of three states, shown as a chip on the card and as the
 first section of the drawer:
@@ -124,7 +123,8 @@ client signed. Quote the signed date.
 letter exists but the deal never reached Closed Won, so the partner is missing from
 every Closed-Won roster. Currently **Kelvin Group** (signed 30 Jul), **RAF Equity**
 (27 Aug, as *RAF 2.0 LLC*), **Green Summit** (5 Oct, via *CPC Equity Advisors*) and
-**Flow Service Partners** (26 Oct, via *Quad-C Management*).
+**Green Summit** (5 Oct, via *CPC Equity Advisors*). Flow Service Partners was in this
+state and has since reached Closed Won.
 
 Some letters are **target-specific** rather than partner-level — Koa for Hawaii HVAC,
 CenterOak for Deep South Construction, RAF for ASD, Zone Climate for A&S Cooling.
